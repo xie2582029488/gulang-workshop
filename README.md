@@ -26,6 +26,8 @@
 ## 仓库里有什么
 
 ```
+AI-INSTALL.md        给 AI 的一键安装说明（一条命令装完，只剩三件人工事）
+install.ps1          一键安装脚本（UTF-8 BOM，Windows PowerShell 5.1 可跑）
 AGENTS.md            作业约定（发布版 v1.2，15 节）
 README.md            本文件
 docs/
@@ -40,6 +42,23 @@ mcp/
   cursor-mcp.json
 CHANGELOG.md         每次更新改了什么、为什么、怎么验证
 ```
+
+## AI 一键安装（推荐）
+
+不想一步步来，就把 [`AI-INSTALL.md`](AI-INSTALL.md) 交给你的 AI（Claude Code、Qoder、Cursor、豆包等能跑命令的宿主），它会照着一路装完。
+
+也可以自己跑：
+
+```powershell
+# 在仓库目录里
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -InstallDir 'E:\孤狼工坊' -WithMcai -ProjectRoot 'E:\你的模组工程'
+```
+
+脚本自动做七件事：下载解压主包 → 静默装概念魔盒 → 复制 Blockbench 并铺插件 → 装模组助手 MCP（1.68 GB 数据包）→ 装 12 个技能 → 落 `AGENTS.md` → 生成 `mcp-config.generated.json` 并自检。
+
+只剩三件必须人做的：**启动一次概念魔盒**（生成令牌）、**在 Blockbench 里 MCP → Start Server**、**把生成的配置合并进宿主客户端并重启**。三件的原话在 `AI-INSTALL.md` 第 4 节。
+
+先看计划不写盘：加 `-DryRun`。
 
 ## 怎么用（五步）
 

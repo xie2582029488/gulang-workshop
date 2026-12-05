@@ -1,3 +1,5 @@
 .release_id
-.upload.json
+.up*.json
 .upload_progress.txt
+.upload.json
+speedtest*

@@ -17,6 +17,7 @@
 7. 使用说明新增「八、写代码怎么走」，给三步接入、九类工具的用途表、三条硬规矩。
 8. 安装说明新增 1.3 节装 MCP，原 1.3 顺延为 1.4。
 9. 免责声明补一条：模组助手 MCP 由其作者发布，本包只做原始打包分发。
+10. **（仓库侧新增，未进 v1.2 压缩包，随 v1.3 打包）** 仓库根新增 `AI-INSTALL.md`（给 AI 的一键安装说明：一条命令 + 三件人工事 + 九项验证 + 失败对照）与 `install.ps1`（一键安装脚本：主包/概念魔盒/Blockbench/模组助手/技能/AGENTS.md/MCP 配置七步，带 `-DryRun`）；`docs\AGENTS.md` 同步一份到仓库根。
 
 **为什么**
 
@@ -25,10 +26,11 @@
 
 **验证方式**
 
-- 数据包 1.68 GB / 194,156 条目；源目录 `E:\mcai-mcp` 3.1 GB（含 `node_modules` 3,104.5 MB）。
-- 安装脚本 `node --check dist\index.js` 通过；`data\` 版本目录 80 个；`community_knowledge\` 在位。
-- Node 要求 >= 22.5，22.5–22.12 由脚本自动加 `--experimental-sqlite`。
-- 主包校验清单与 zip 重新生成，MD5 抽查一致。
+- 数据包 1.68 GB（1,763,831,840 字节，194,156 条目），SHA-256 `8219799ec42f9e4bb7a38ecee92ea5eb3cff3fb4ef029b3cabeaceb846daa63f`；源目录 `E:\mcai-mcp` 3.1 GB（含 `node_modules` 3,104.5 MB）。
+- 安装脚本在迷你包上跑通全流程（解压 → 拍平 → 改写 `run-mcp.cmd` → `node --check` → 打印配置）；`data\` 版本目录 80 个；`community_knowledge\` 在位。
+- Node 要求 >= 22.5，22.5–22.12 由脚本自动加 `--experimental-sqlite`；脚本存为 UTF-8 带 BOM，兼容 Windows PowerShell 5.1。
+- 主包 576 文件、369.4 MB，SHA-256 `e29fe8eca9ca618cac07706bb75aa1c0ba5419ab80705ed15ed6a764aeec83b0`，与 GitHub Release 附件 digest 一致。
+- `install.ps1` 在 Windows PowerShell 5.1 下 `-DryRun` 全流程通过（包根识别、七步计划、MCP 配置生成均正常）；文件头 BOM 字节 `239,187,191`；`AI-INSTALL.md` 的十条命令逐条与脚本参数对表。
 
 ---
 
