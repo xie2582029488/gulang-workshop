@@ -55,11 +55,11 @@ git clone https://github.com/xie2582029488/gulang-workshop.git
 
 - 概念魔盒：双击 `software\概念魔盒\概念魔盒_v1.0.3_离线安装包.exe`，默认装到 `%LOCALAPPDATA%\Programs\ConceptBox`，自带 MCP 与 Node 运行时。
 - Blockbench：直接运行 `software\Blockbench\Blockbench.exe`，插件已在 `plugins\`。
-- MC AI 模组助手 MCP：先装 **Node.js ≥ 22.5**（建议 22.13+），再跑
+- MC AI 模组助手 MCP：先装 **Node.js ≥ 22.5**（建议 22.13+），再跑安装脚本（发布包里在 `software\MC-AI模组助手MCP\`，只 clone 仓库时在 `mcp\mcai-mcp\`）：
   ```powershell
-  powershell -ExecutionPolicy Bypass -File .\software\MC-AI模组助手MCP\install-mcai-mcp.ps1 -InstallDir 'D:\mcai-mcp'
+  powershell -ExecutionPolicy Bypass -File .\mcp\mcai-mcp\install-mcai-mcp.ps1 -InstallDir 'D:\mcai-mcp' -PackageZip '下载目录\mcai-mcp_v2.3.1.zip'
   ```
-  脚本会解压、改写启动路径、自检，并打印可粘贴的 MCP 配置。
+  脚本会解压、改写启动路径、自检，并打印可粘贴的 MCP 配置。数据包 zip 放脚本同目录时可省掉 `-PackageZip`。
 
 ### 3. 配 MCP
 
