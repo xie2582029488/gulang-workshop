@@ -109,8 +109,20 @@ Copy-Item .\AGENTS.md 'E:\你的模组工程\AGENTS.md'
 
 这个仓库跟着发布包走，但**不是每次改动都推**：只在作者说"更新孤狼工坊"时同步一次，且每次必定更新 `docs/更新说明-用户版.md` 与 `docs/更新说明-AI版.md`（版本号、日期、改了什么、验证结果、已知限制）。
 
-## 许可与声明
+## 免责声明
 
-- 作业规则、说明文档、技能正文：署名 **孤独的狼**，转载或二次分发请注明出处。
-- 不含任何第三方游戏的模型、贴图、代码资源；技能里的代码片段仅作讲解载体。
-- Minecraft 是 Mojang 的商标，本项目与 Mojang 无关联。
+- **概念魔盒（ConceptBox）由 GNwork 团队制作**，版权归 GNwork 团队所有。本仓库与配套发布包只是转载离线安装包、编写安装与使用说明，方便同好部署，**不是概念魔盒的作者，与 GNwork 团队没有隶属、合作或授权关系**。安装包的版权、版本更新与最终解释权均归 GNwork 团队。
+- **Blockbench** 由 JannisX11 与社区贡献者开发，按其开源许可（GPL-3.0）分发；本包只做原样打包，未修改程序。
+- **Minecraft** 是 Mojang Studios 的商标与作品，本项目与 Mojang、Microsoft 无任何关联。
+- 本包**不含游戏本体、破解补丁或任何付费资源**，请支持正版。
+- 作业规则、说明文档、技能正文由 **孤独的狼** 编写，转载或二次分发请注明出处。
+- 本包按「现状」提供，不承诺适配所有环境；因使用本包造成的工程返工、数据丢失、时间损失，由使用者自行承担。装之前先备份工程。
+
+## Disclaimer
+
+- **ConceptBox is made by the GNwork team.** All rights belong to GNwork. This repository and its bundled package only redistribute the offline installer and provide installation and usage notes. We are **not the author of ConceptBox, and have no affiliation, partnership, or authorization from GNwork**. Copyright, updates, and final interpretation of ConceptBox belong to GNwork.
+- **Blockbench** is developed by JannisX11 and community contributors, distributed under its open-source license (GPL-3.0). This package redistributes it unmodified.
+- **Minecraft** is a trademark and work of Mojang Studios. This project is not affiliated with Mojang or Microsoft.
+- This package contains **no game client, crack, or paid assets**. Please support official copies.
+- The workflow rules, documentation, and skill bodies are written by **孤独的狼 (Lone Wolf)**. Please credit the source when redistributing.
+- Provided **"as is"**, with no guarantee of compatibility with any particular setup. Any rework, data loss, or time cost caused by using this package is borne by the user. Back up your project before installing.
