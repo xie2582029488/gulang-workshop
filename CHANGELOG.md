@@ -4,6 +4,34 @@
 
 ---
 
+## v1.2 · 2026-12-05
+
+**改了什么**
+
+1. 接入 **MC AI 模组助手 MCP v2.3.1**（`mc-ai-coding-assistant-tool`）：89 个工具、8 个平台档、80 个版本 API 库、16,474 个平台技能文件、61 个工作流模板、36 份常用库技能。
+2. 数据包独立分发：`mcai-mcp_v2.3.1.zip`（1.68 GB，194,156 条目），与主包同级。**不塞进主包**——合起来 2.05 GB，超过 GitHub 单文件 2 GB 上限。
+3. 包内新增 `software\MC-AI模组助手MCP\`：`install-mcai-mcp.ps1`（查 Node → 解压 → 改写 `run-mcp.cmd` 路径 → `node --check` 自检 → 打印宿主配置）、`说明.md`（安装、手动配置、Node 版本规则、数据补齐、四条常见问题）。
+4. `mcp\claude_desktop_config.json`、`cursor-mcp.json` 增加 `mcai-mcp` 条目。
+5. `AGENTS.md` 第三节新增事实来源：`detect_mod_project`、`diagnose_data_paths`、`activate_platform_pack`；写明工具不在位时退回官方文档、不许编。
+6. README 从"两条工具链"改为"三条"（建模 / 建筑 / 模组工程），新增四步上手、Node 与磁盘要求（≥6 GB）。
+7. 使用说明新增「八、写代码怎么走」，给三步接入、九类工具的用途表、三条硬规矩。
+8. 安装说明新增 1.3 节装 MCP，原 1.3 顺延为 1.4。
+9. 免责声明补一条：模组助手 MCP 由其作者发布，本包只做原始打包分发。
+
+**为什么**
+
+- 之前查 API、出骨架、排崩溃全靠 AI 自己找，容易凭记忆写错；这个 MCP 把"认平台 → 查 API → 出骨架 → 排错 → 发布体检"变成工具调用。
+- 数据包 1.68 GB 无法进仓库，也无法与主包合并，只能单独分发并在文档里写清装法。
+
+**验证方式**
+
+- 数据包 1.68 GB / 194,156 条目；源目录 `E:\mcai-mcp` 3.1 GB（含 `node_modules` 3,104.5 MB）。
+- 安装脚本 `node --check dist\index.js` 通过；`data\` 版本目录 80 个；`community_knowledge\` 在位。
+- Node 要求 >= 22.5，22.5–22.12 由脚本自动加 `--experimental-sqlite`。
+- 主包校验清单与 zip 重新生成，MD5 抽查一致。
+
+---
+
 ## v1.1 · 2026-12-05
 
 **改了什么**

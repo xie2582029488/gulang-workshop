@@ -34,9 +34,13 @@ src/main/resources/
 
 ## 三、事实来源（禁止凭记忆）
 
+下表工具大多来自 **MC AI 模组助手 MCP v2.3.1**（本地 stdio，89 个工具，覆盖 Forge / Fabric / NeoForge / Quilt / LiteLoader / Rift / ModLoader / 基岩版与 Paper/Spigot）。接新工程先 `detect_mod_project` 认平台与精确版本、`diagnose_data_paths` 体检数据、`activate_platform_pack` 注入该档规则与技能（先 dryRun）。没装这个 MCP 就查官方文档与源码；**只能靠猜时停下来告诉用户，不许编**。
+
 | 要查的东西 | 用什么 |
 |---|---|
 | 平台写法、边界 | 平台专题技能正文（`<平台>_<版本>` 对应条目） |
+| 平台与精确版本 | `detect_mod_project` |
+| 数据完备度 / 规则技能注入 | `diagnose_data_paths`、`activate_platform_pack` |
 | 类名 / 方法签名 / 参数名 | `query_api`（Vanilla）、`query_loader_api`（Forge/NeoForge/Fabric API），若装了 MC Skill MCP |
 | 官方文档原文 | `search_*_docs` → `get_*_doc_full`；没装就查对应版本官方文档 / 源码 |
 | 映射 / 混淆名 | `convert_mapping`、`lookup_obfuscated`；没装就查 MCP 映射表 |

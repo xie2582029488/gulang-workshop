@@ -1,5 +1,5 @@
 {
-  "_说明": "Cursor 用。放项目 .cursor\\mcp.json，或全局 MCP 设置里粘贴。令牌与路径按本机改。",
+  "_说明": "Cursor 用。放项目 .cursor\\mcp.json，或全局 MCP 设置里粘贴。令牌、Blockbench、mcai-mcp 路径按本机改。",
   "mcpServers": {
     "conceptbox": {
       "type": "http",
@@ -8,6 +8,10 @@
     "blockbench": {
       "type": "http",
       "url": "http://localhost:3000/bb-mcp"
+    },
+    "mcai-mcp": {
+      "command": "cmd",
+      "args": ["/c", "D:\\mcai-mcp\\run-mcp.cmd"]
     }
   }
 }

@@ -1,15 +1,55 @@
-# 孤狼工坊作业包 v1.1 更新说明（AI 版）
+# 孤狼工坊作业包 v1.2 更新说明（AI 版）
 
 更新日期：2026-12-05
 读取顺序：本文件 → `AGENTS.md` → `安装说明.md` → `使用说明.md`
 
 ---
 
-## 一、版本矩阵
+## 零、v1.2 变更（与 v1.1 的差异）
+
+**新增组件**
+
+| 组件 | 版本 | 位置 | 说明 |
+|---|---|---|---|
+| MC AI 模组助手 MCP | 2.3.1（`mc-ai-coding-assistant-tool`） | 数据包 `mcai-mcp_v2.3.1.zip`（1.68 GB），装到用户指定目录（建议 `D:\mcai-mcp`） | 本地 stdio，89 工具，Node >= 22.5 |
+| 安装脚本 | 1.0 | `software\MC-AI模组助手MCP\install-mcai-mcp.ps1` | 查 Node → 解压 → 改写 `run-mcp.cmd` → `node --check` → 打印配置 |
+| 说明 | — | `software\MC-AI模组助手MCP\说明.md` | 安装、手动配置、数据补齐、四条常见问题 |
+
+**不变量（v1.2 新增）**
+
+1. 数据包与主包**分开压、分开传**：合并 2.05 GB 超 GitHub 单文件 2 GB 上限，不许合并。
+2. MCP 启动路径必须由安装脚本改写：`MC_SKILL_DATA`、`MC_SKILL_COMMUNITY`、`node.exe`、`dist\index.js` 四处，缺一处启动失败。
+3. Node 22.5–22.12 必须带 `--experimental-sqlite`；22.13+ 不带。脚本按版本自动判断，不要手改回去。
+4. `activate_platform_pack` 默认 dryRun；真写要 `--dry-run=false --confirm`，且会改工程内 `.cursor\rules`、`CLAUDE.md`、`AGENTS.md`、`.claude\skills\` 等，属于会动用户工程的操作，先给用户看清单。
+5. `generate_*` 默认只返回文本不写盘，与既有「写盘要确认」规则一致。
+6. 数据只有 80 个版本目录时才算完备；缺档先 `diagnose_data_paths`，不许凭记忆补 API。
+
+**必须同步的文件（v1.2 已同步）**
+
+`README.md`（第三节三条链、四步上手、环境要求）、`安装说明.md`（1.3 节）、`使用说明.md`（八、写代码怎么走）、`AGENTS.md`（第三节事实来源）、`mcp\*.json`（加 `mcai-mcp` 条目）、`CHANGELOG.md`、本文件、用户版更新说明。
+
+**验证片段**
+
+```powershell
+node -v                                              # >= v22.5
+& 'D:\mcai-mcp\run-mcp.cmd'                          # 不立即退出即正常（stdio 等待）
+node --check 'D:\mcai-mcp\node_modules\mc-ai-coding-assistant-tool\dist\index.js'
+(Get-ChildItem 'D:\mcai-mcp\node_modules\mc-ai-coding-assistant-tool\data' -Directory).Count   # 期望 80
+```
+
+**已知坑**
+
+- 宿主配置里 `cmd /c` 要用 args 数组，路径含中文/空格时整条加引号。
+- 数据包解压后 3.1 GB，装到系统盘容易吃满；已有目录会被改名备份为 `<目录>.bak_时间戳`。
+- 上游包若升级，先看其 CHANGELOG，再决定是否替换 `mcai-mcp_v<版本>.zip` 与脚本里的版本号。
+
+---
+
+## 一、版本矩阵（v1.1 基线）
 
 | 组件 | 版本 | 位置 |
 |---|---|---|
-| 作业包 | v1.1 | `E:\BaiduNetdiskDownload\MCmod\孤狼工坊\` |
+| 作业包 | v1.2 | `E:\BaiduNetdiskDownload\MCmod\孤狼工坊\` |
 | AGENTS.md | v1.1（发布版） | 包根 + 工程根各一份，内容同源 |
 | 概念魔盒 | 1.0.3 / 界面补丁 v24 | 离线安装包在 `software\概念魔盒\`，默认装到 `%LOCALAPPDATA%\Programs\ConceptBox` |
 | 概念魔盒 MCP | 随安装包 | `<安装根>\MCP\conceptbox-mcp.mjs` + `<安装根>\node\node.exe` |
