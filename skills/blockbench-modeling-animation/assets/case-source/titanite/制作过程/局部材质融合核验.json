@@ -1,0 +1,121 @@
+{
+  "geometry_uv_hierarchy_animation_unchanged": true,
+  "original_atlas_unchanged": true,
+  "all_opaque": true,
+  "regions": [
+    {
+      "name": "收窄腹腰",
+      "face": "north",
+      "before_mean": 88.91,
+      "after_mean": 82.28
+    },
+    {
+      "name": "断颈刻文主体",
+      "face": "north",
+      "before_mean": 99.88,
+      "after_mean": 89.68
+    },
+    {
+      "name": "断颈刻文主体",
+      "face": "south",
+      "before_mean": 105.97,
+      "after_mean": 92.53
+    },
+    {
+      "name": "断颈刻文主体",
+      "face": "east",
+      "before_mean": 105.61,
+      "after_mean": 93.79
+    },
+    {
+      "name": "断颈刻文主体",
+      "face": "west",
+      "before_mean": 105.61,
+      "after_mean": 93.67
+    },
+    {
+      "name": "断颈刻文主体",
+      "face": "up",
+      "before_mean": 111.42,
+      "after_mean": 93.32
+    },
+    {
+      "name": "断颈刻文主体",
+      "face": "down",
+      "before_mean": 97.25,
+      "after_mean": 90.68
+    },
+    {
+      "name": "断颈收尖-1",
+      "face": "north",
+      "before_mean": 96.44,
+      "after_mean": 93.53
+    },
+    {
+      "name": "断颈收尖-1",
+      "face": "south",
+      "before_mean": 93.78,
+      "after_mean": 88.73
+    },
+    {
+      "name": "断颈收尖-1",
+      "face": "east",
+      "before_mean": 93.67,
+      "after_mean": 87.97
+    },
+    {
+      "name": "断颈收尖-1",
+      "face": "west",
+      "before_mean": 82.28,
+      "after_mean": 85.69
+    },
+    {
+      "name": "断颈收尖-1",
+      "face": "up",
+      "before_mean": 93.67,
+      "after_mean": 93.18
+    },
+    {
+      "name": "断颈收尖-1",
+      "face": "down",
+      "before_mean": 90.25,
+      "after_mean": 90.25
+    },
+    {
+      "name": "断颈收尖1",
+      "face": "north",
+      "before_mean": 95.5,
+      "after_mean": 92.95
+    },
+    {
+      "name": "断颈收尖1",
+      "face": "south",
+      "before_mean": 112.18,
+      "after_mean": 92.53
+    },
+    {
+      "name": "断颈收尖1",
+      "face": "east",
+      "before_mean": 112.56,
+      "after_mean": 96.11
+    },
+    {
+      "name": "断颈收尖1",
+      "face": "west",
+      "before_mean": 110.28,
+      "after_mean": 93.67
+    },
+    {
+      "name": "断颈收尖1",
+      "face": "up",
+      "before_mean": 113.69,
+      "after_mean": 93.18
+    },
+    {
+      "name": "断颈收尖1",
+      "face": "down",
+      "before_mean": 111.42,
+      "after_mean": 92.31
+    }
+  ]
+}

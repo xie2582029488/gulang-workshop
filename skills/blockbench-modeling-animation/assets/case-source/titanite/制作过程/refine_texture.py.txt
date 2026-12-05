@@ -1,0 +1,118 @@
+"""Repaint native pixel islands; preserve all geometry and skeleton fields."""
+from pathlib import Path
+import json,sys,math,io,base64,hashlib
+import numpy as np
+from PIL import Image,ImageDraw
+W=Path(__file__).resolve().parent;BASE=W.parents[2]
+sys.path.insert(0,str(BASE/'skill/weapon-mesh-to-cube/scripts'))
+from cube_math import obb,face_frame
+from mcp_client import Client
+from compare_snapshots import compare
+p=W/'楔形石恶魔_候选.bbmodel';m=json.loads(p.read_text('utf8'));design=json.loads((W/'制作设计.json').read_text('utf8'))
+tag=json.loads((W/'实时标签.json').read_text('utf8'));c=Client('http://127.0.0.1:3000/bb-mcp')
+code='(()=>{const p=ModelProject.all.find(p=>p.uuid==='+json.dumps(tag['uuid'])+');if(!p)throw Error("Target missing");p.select();return Codecs.project.compile({raw:true})})()'
+live=json.loads(next(x['text'] for x in c.tool('risky_eval',{'code':code})['content'] if x['type']=='text'))
+def clean(v):
+ if isinstance(v,dict):return {k:clean(x) for k,x in v.items() if k not in ['isOpen','selected','primary_selected']}
+ if isinstance(v,list):return [clean(x) for x in v]
+ return v
+assert not any(compare(clean(tag['raw']),clean(live)).values()),'New live edits must be merged before texture changes'
+def geometry(m):return json.dumps({'elements':[{k:v for k,v in e.items() if k!='faces'} for e in m['elements']],'outliner':m['outliner']},sort_keys=True,ensure_ascii=False)
+before=geometry(m)
+palette=np.array([[52,60,69],[66,75,84],[81,90,99],[95,105,112],[109,120,125],[124,135,138],[139,149,149],[154,163,159],[169,175,167],[183,187,176],[198,200,187],[212,213,199]],dtype=np.uint8)
+# Hand-placed broad mineral stains, in world coordinates. They continue across
+# adjacent cubes and never restart as the same miniature pattern on each block.
+lobes=[([0,77,-7],[15,12,8],16),([3,62,-3],[8,10,9],-12),([-15,83,0],[13,5,9],8),([26,80,2],[13,5,7],-13),([-36,81,2],[10,5,6],12),([-8,42,2],[6,9,6],11),([-8,25,3],[5,7,5],-13),([0,52,36],[8,5,24],9),([0,50,82],[6,4,24],-10),([0,50,131],[5,4,17],9),([-14,101,12],[7,9,7],-12),([11,111,12],[8,7,6],10)]
+def paint(e,side,w,h,su,sv):
+ center,half,R=obb(e);a,u,v=face_frame(side,half)
+ xx,yy=np.meshgrid(np.minimum((np.arange(w)+.5)/su,.9999),np.minimum((np.arange(h)+.5)/sv,.9999))
+ world=(a+xx[:,:,None]*u+yy[:,:,None]*v)@R.T+center
+ x,y,z=world[:,:,0],world[:,:,1],world[:,:,2];style=design['styles'][e['uuid']]
+ value=np.full((h,w),145.)
+ for C,S,V in lobes:value+=V*np.exp(-(((world-np.array(C))/S)**2).sum(2)*.8)
+ # Sparse faceted islands with graded interiors, each authored in its own
+ # shape; all work occurs at final pixel resolution, without filtering.
+ seed=int(hashlib.sha256((e['name']+side).encode()).hexdigest()[:8],16)
+ rng=np.random.default_rng(seed)
+ for k in range(2):
+  cx,cy=rng.uniform(.1,.9,2);rx=rng.uniform(.25,.48);ry=rng.uniform(.22,.48)
+  r=abs((xx-cx)/rx)*.68+abs((yy-cy)/ry)
+  amp=[-16,12][k]
+  value+=amp*np.maximum(0,1-r)
+ # Mild planar bevel light; narrow enough to read as a stone edge, not a frame.
+ edge=np.minimum(xx,1-xx)
+ if style in ['horn','tail','muscle','weapon']:
+  value+=7*np.clip((edge-.03)*6,0,1)-6*np.clip((.10-edge)*10,0,1)
+ if side=='up':value+=7
+ elif side=='down':value-=8
+ if style=='weapon':value-=12
+ index=np.clip(np.rint((value-52)/14),0,11).astype(int)
+ im=Image.fromarray(palette[index]);dr=ImageDraw.Draw(im)
+ def poly(points,level):dr.polygon([(round(x*(w-1)),round(y*(h-1))) for x,y in points],fill=tuple(palette[level]))
+ def line(points,level,width=1):dr.line([(round(x*(w-1)),round(y*(h-1))) for x,y in points],fill=tuple(palette[level]),width=width)
+ # Broken incisions: varied locations and lengths, restricted to large faces.
+ if min(w,h)>=5 and seed%3==0 and style not in ['pectoral','abdomen','horn']:
+  cx=.25+(seed%5)*.09;cy=.18+((seed//7)%4)*.12
+  shapes=[[(0,0),(.13,0),(.13,.09),(.21,.09),(.21,.24)],[(0,0),(0,.14),(-.1,.14),(-.1,.26),(-.17,.26)],[(0,0),(.12,0),(.12,-.1),(.25,-.1)],[(0,0),(.08,0),(.08,.08),(.17,.08),(.17,.17)],[(0,0),(.1,0),(.1,.15),(.03,.15),(.03,.22)],[(0,0),(0,.10),(.16,.10),(.16,.24)]]
+  path=[(cx+x,cy+y) for x,y in shapes[(seed//11)%len(shapes)]]
+  line([(x+.045,y+.055) for x,y in path],8)
+  line(path,4)
+  if min(w,h)>=10:line(path[:2],2)
+ if style=='pectoral' and side in ['north','south']:
+  poly([(.04,.15),(.85,.09),(.95,.30),(.84,.70),(.56,.85),(.21,.79),(.05,.51)],6)
+  poly([(.12,.20),(.75,.16),(.85,.31),(.76,.58),(.46,.67),(.18,.53)],7)
+  poly([(.20,.24),(.63,.23),(.72,.35),(.56,.46),(.24,.43)],8)
+  line([(.02,.65),(.21,.86),(.56,.92),(.85,.76),(.96,.52)],3)
+  line([(.18,.70),(.40,.77),(.69,.71)],5)
+  line([(.65,.18),(.65,.3),(.76,.3)],5)
+ elif style=='abdomen' and side=='north':
+  for cx,cy in [(.27,.23),(.69,.28),(.33,.66),(.65,.69)]:
+   poly([(cx-.18,cy-.17),(cx+.13,cy-.14),(cx+.16,cy+.04),(cx+.07,cy+.17),(cx-.13,cy+.13)],5)
+   poly([(cx-.12,cy-.11),(cx+.08,cy-.09),(cx+.09,cy+.04),(cx-.07,cy+.06)],7)
+   line([(cx-.12,cy+.17),(cx+.10,cy+.17)],3)
+ elif style=='back' and side=='south':
+  line([(.5,.1),(.5,.88)],3)
+  for xx in [.12,.70]:
+   poly([(xx,.2),(xx+.13,.07),(xx+.19,.3),(xx+.15,.72),(xx+.03,.6)],7)
+ elif style=='broken' and side in ['up','down']:
+  poly([(.15,.16),(.76,.10),(.86,.42),(.65,.81),(.21,.71),(.09,.44)],3)
+  poly([(.26,.27),(.63,.22),(.70,.44),(.50,.64),(.22,.51)],5)
+  line([(.48,.24),(.48,.43),(.69,.43)],2)
+ # Longitudinal mineral carving on horns instead of repeating checker patches.
+ if style=='horn' and min(w,h)>=3 and (e['name'].endswith('-1_1') or e['name'].endswith('1_3')):
+  path=[(.2,.13),(.2,.33),(.49,.33),(.49,.47)] if '-1_' in e['name'] else [(.67,.48),(.47,.48),(.47,.69),(.32,.69),(.32,.84)]
+  line(path,4);line([(x+.08,y) for x,y in path],8)
+ # Small chips are two-pixel clusters and are used sparingly, never spray noise.
+ if min(w,h)>=9 and seed%3==1:
+  px=int(w*.75);py=int(h*.74);dr.rectangle((px,py,min(w-1,px+1),py),fill=tuple(palette[8]))
+ return im.convert('RGBA')
+tiles=[];assign=[];keys={};density=design['density']
+for e in m['elements']:
+ _,half,_=obb(e)
+ for side,f in e['faces'].items():
+  if f.get('texture') is None:continue
+  a,u,v=face_frame(side,half);su=np.linalg.norm(u)*density;sv=np.linalg.norm(v)*density
+  t=paint(e,side,max(1,math.ceil(su)),max(1,math.ceil(sv)),su,sv);key=(t.size,hashlib.sha256(t.tobytes()).digest())
+  if key not in keys:keys[key]=len(tiles);tiles.append(t)
+  assign.append((e,side,keys[key],su,sv))
+best=None
+for width in [128,256,512]:
+ x=y=1;row=0;places={}
+ for i in sorted(range(len(tiles)),key=lambda j:-tiles[j].height):
+  t=tiles[i]
+  if x+t.width+1>width:x=1;y+=row+2;row=0
+  places[i]=(x,y);x+=t.width+2;row=max(row,t.height)
+ height=2**math.ceil(math.log2(y+row+1));score=width*height+abs(width-height)
+ if best is None or score<best[0]:best=(score,width,height,places)
+_,aw,ah,places=best;atlas=Image.new('RGBA',(aw,ah),tuple(palette[5])+(255,))
+for i,t in enumerate(tiles):
+ x,y=places[i];atlas.paste(Image.fromarray(np.pad(np.asarray(t),((1,1),(1,1),(0,0)),mode='edge')),(x-1,y-1))
+for e,side,i,su,sv in assign:
+ x,y=places[i];e['faces'][side]['uv']=[x,y,x+su,y+sv]
+bio=io.BytesIO();atlas.convert('P',palette=Image.Palette.ADAPTIVE,colors=32).save(bio,format='PNG',optimize=True)
+atlas.save(W/'MC像素图集.png',optimize=True);atlas.resize((aw*3,ah*3),Image.Resampling.NEAREST).save(W/'MC像素图集_放大.png')
+m['textures'][0].update(width=aw,height=ah,uv_width=aw,uv_height=ah,source='data:image/png;base64,'+base64.b64encode(bio.getvalue()).decode());m['resolution']={'width':aw,'height':ah}
+assert geometry(m)==before
+p.write_text(json.dumps(m,ensure_ascii=False,separators=(',',':')),'utf8')
+(W/'渐变返修记录.json').write_text(json.dumps({'geometry_and_skeleton_unchanged':True,'palette':palette.tolist(),'unique_islands':len(tiles),'density':density,'atlas':[aw,ah],'file_bytes':p.stat().st_size,'method':'原生像素：跨块世界坐标大色团、12档冷暖石灰、分部位低频矿物形状、局部刻痕；无高清降采样'},ensure_ascii=False,indent=2),'utf8')
+print('texture refined, geometry unchanged',aw,ah,p.stat().st_size)

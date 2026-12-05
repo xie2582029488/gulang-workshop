@@ -1,0 +1,113 @@
+from pathlib import Path
+import sys,json,math,io,base64,copy,uuid,time
+import numpy as np
+from PIL import Image,ImageDraw
+W=Path(__file__).resolve().parent;BASE=W.parents[2]
+sys.path.insert(0,str(BASE/'委托模型整理/菈妮_c2050_二次元重建/制作过程'));import session as S
+sys.path.insert(0,str(BASE/'skill/weapon-mesh-to-cube/scripts'));from cube_math import obb,face_frame
+S.W=W;ev=S.ev;uid=lambda:str(uuid.uuid4())
+def tex(im,name,uw=None,uh=None,**kw):
+ b=io.BytesIO();im.save(b,format='PNG',optimize=True)
+ return dict(uuid=uid(),name=name,source='data:image/png;base64,'+base64.b64encode(b.getvalue()).decode(),width=im.width,height=im.height,uv_width=uw or im.width,uv_height=uh or im.height,internal=True,render_sides='double',**kw)
+projects=ev('ModelProject.all.map(p=>({uuid:p.uuid,name:p.name,path:p.save_path}))');active=ev('Project.uuid');snapshots=[]
+for name in ['波尔多大锤_极简大像素版','独立玩家_右手绑定波尔多大锤']:
+ p=next(p for p in projects if p['name']==name)
+ raw=ev('(()=>{ModelProject.all.find(p=>p.uuid==='+json.dumps(p['uuid'])+').select();return Codecs.project.compile({raw:true})})()')
+ snapshots.append({'project':p,'raw':raw})
+ev('(()=>{ModelProject.all.find(p=>p.uuid==='+json.dumps(active)+').select();return true})()')
+(W/'冰霜制作前实时快照.json').write_text(json.dumps(snapshots,ensure_ascii=False),'utf8')
+weapon=copy.deepcopy(snapshots[0]['raw']);source=weapon['elements'];assert len(source)==51
+# Same whole-fin field for every segment. Extra grey-blue steps darken the steel without blackening it.
+polys=[]
+for e in source:
+ if e['name'].startswith('锤翼1_'):
+  c,h,R=obb(e);polys.append(np.array([c+R@np.array([x,y,0]) for x,y in [(-h[0],-h[1]),(h[0],-h[1]),(h[0],h[1]),(-h[0],h[1])]])[:,:2])
+def bound(y):
+ xs=[]
+ for p in polys:
+  for a,b in zip(p,np.roll(p,-1,axis=0)):
+   if min(a[1],b[1])-1e-6<=y<=max(a[1],b[1])+1e-6 and abs(b[1]-a[1])>1e-8:xs.append(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))
+ return (min(xs),max(xs)) if xs else (.25,1.6)
+pal=np.array([(25,32,44),(31,40,53),(39,49,63),(47,59,74),(58,72,87),(72,87,102),(89,105,119),(108,124,138),(129,146,159),(153,170,182),(179,195,204),(205,218,225)])
+old=Image.open(io.BytesIO(base64.b64decode(weapon['textures'][0]['source'].split(',')[1]))).convert('RGBA')
+tiles=[];keys={};assign=[]
+for e in source:
+ c,h,R=obb(e);fin=e['name'].startswith('锤翼')
+ if fin:j=int(e['name'].split('_')[0][2:])-1;n=np.array([math.cos(j*math.pi/4),0,math.sin(j*math.pi/4)])
+ for f,face in e['faces'].items():
+  if face.get('texture') is None:continue
+  p,u,v=face_frame(f,h);su=np.linalg.norm(u)*2;sv=np.linalg.norm(v)*2;ww=max(1,math.ceil(su-1e-8));hh=max(1,math.ceil(sv-1e-8));im=Image.new('RGBA',(ww,hh))
+  for yy in range(hh):
+   for xx in range(ww):
+    a=min(xx+.5,su-.001)/su;b=min(yy+.5,sv-.001)/sv;q=c+R@(p+u*a+v*b)
+    if fin:
+     rad=float(q@n);lo,hi=bound(q[1]);t=np.clip((rad-lo)/max(.3,hi-lo),0,1);lift=.5+.5*math.cos((q[1]-10.9)*.55)
+     gap=max(0,hi-rad);level=1.3+2.8*t+1.7*lift
+     if gap<.23:level=8.1+1.7*lift
+     elif gap<.48:level=6.5+1.3*lift
+     elif gap<.78:level=4.8+1.4*lift
+     color=pal[int(np.clip(round(level),0,11))]
+    else:
+     uv=face['uv'];tx=int(np.clip(uv[0]+a*(uv[2]-uv[0]),0,old.width-1));ty=int(np.clip(uv[1]+b*(uv[3]-uv[1]),0,old.height-1));rgb=np.array(old.getpixel((tx,ty))[:3]);color=np.round(rgb*np.array([.73,.74,.77]))
+    im.putpixel((xx,yy),tuple(map(int,color))+(255,))
+  key=(im.size,im.tobytes())
+  if key not in keys:keys[key]=len(tiles);tiles.append(im)
+  assign.append((e['name'],f,keys[key],su,sv))
+width=128;x=y=1;row=0;places={}
+for i,im in sorted(enumerate(tiles),key=lambda t:-t[1].height):
+ if x+im.width+1>width:x=1;y+=row+2;row=0
+ places[i]=(x,y);x+=im.width+2;row=max(row,im.height)
+height=2**math.ceil(math.log2(y+row+1));atlas=Image.new('RGBA',(width,height),(39,49,63,255))
+for i,im in enumerate(tiles):
+ x,y=places[i];atlas.paste(Image.fromarray(np.pad(np.array(im),((1,1),(1,1),(0,0)),mode='edge')),(x-1,y-1))
+uvs={}
+for name,f,i,su,sv in assign:
+ x,y=places[i];uvs.setdefault(name,{})[f]=[x,y,x+su,y+sv]
+steel=tex(atlas,'冷灰旧钢_整体连续十二阶像素');atlas.save(W/'冷灰钢像素图集.png')
+# Negative three-axis volume, matching Outline Creator's reversed endpoints/front-only material.
+shelltex=tex(Image.new('RGBA',(16,16),(155,211,246,55)),'淡蓝半透明_反向外壳');shelltex['render_sides']='front';shelltex['force_translucent']=True
+# 24-frame spritesheets, each 32x64 frame, 12fps. Motes descend and fade without a visible reset.
+frost=[];FRAMES=24
+for variant in range(2):
+ sheet=Image.new('RGBA',(64,128*FRAMES),(255,255,255,0));frames=[]
+ for frame in range(FRAMES):
+  im=Image.new('RGBA',(64,128),(255,255,255,0));d=ImageDraw.Draw(im)
+  for k in range(9):
+   phase=(frame/FRAMES+(k*.6180339+variant*.31))%1
+   yy=9+int(phase*111);xx=int(32+math.sin(k*2.41+variant)*(14+phase*8)+math.sin(phase*5.5+k)*2.5)
+   fade=min(1,phase/.13)*min(1,(1-phase)/.22);alpha=int(235*fade)
+   # Six real pixel spokes: vertical pair and four diagonal arms, never a four-point cross.
+   points=[(0,-4),(0,-3),(0,-2),(0,-1),(0,0),(0,1),(0,2),(0,3),(0,4),(-1,-1),(-2,-1),(-3,-2),(-4,-2),(1,-1),(2,-1),(3,-2),(4,-2),(-1,1),(-2,1),(-3,2),(-4,2),(1,1),(2,1),(3,2),(4,2)]
+   for dx,dy in points:d.point((xx+dx,yy+dy),fill=(255,255,255,alpha))
+  frames.append(im);sheet.paste(im,(0,frame*128))
+ t=tex(sheet,'洁白六角雪花_向下飘散_'+str(variant+1),64,128,fps=12,frame_time=2,frame_order_type='loop',frame_interpolate=False,force_translucent=True);frost.append(t)
+ sheet.save(W/('寒霜序列'+str(variant+1)+'.png'))
+ frames[0].save(W/('寒霜动态预览'+str(variant+1)+'.gif'),save_all=True,append_images=frames[1:],duration=83,loop=0,disposal=2)
+def node_for(nodes,key):
+ for n in nodes:
+  if isinstance(n,dict):
+   if n['uuid']==key:return n
+   v=node_for(n.get('children',[]),key)
+   if v:return v
+def addgroup(m,name,origin,parent):
+ g={'uuid':uid(),'name':name,'origin':origin,'rotation':[0,0,0],'visibility':True};m['groups'].append(g);n={'uuid':g['uuid'],'children':[]};parent['children'].append(n);return n
+for item in snapshots:
+ m=copy.deepcopy(item['raw']);combined=len(m['textures'])>1;steelidx=1 if combined else 0;oldid=m['textures'][steelidx]['uuid'];m['textures'][steelidx]=copy.deepcopy(steel);m['textures'][steelidx]['uuid']=oldid
+ shellidx=len(m['textures']);m['textures'].append(copy.deepcopy(shelltex));fxidx=len(m['textures']);m['textures'].extend(copy.deepcopy(frost))
+ originals=[e for e in m['elements'] if e['name'] in uvs]
+ group=next(g for g in m['groups'] if g['name'].startswith('weapon_') or (not combined and g['name']=='波尔多大锤_极简版'))
+ parent=node_for(m['outliner'],group['uuid']);origin=group['origin'];offset=np.array([-6,22,0]) if combined else np.zeros(3)
+ shellnode=addgroup(m,'寒气_负体积淡蓝外壳',origin,parent);fxnode=addgroup(m,'寒霜_三维交叉动态薄片',origin,parent)
+ for e in originals:
+  for f,uv in uvs[e['name']].items():e['faces'][f]['uv']=uv;e['faces'][f]['texture']=steelidx
+  shell=copy.deepcopy(e);shell['uuid']=uid();shell['name']='寒壳_'+e['name'];pad=.5
+  shell['from']=(np.array(e['to'])+pad).tolist();shell['to']=(np.array(e['from'])-pad).tolist();shell['render_order']='behind'
+  shell['faces']={f:{'texture':shellidx,'uv':[0,0,16,16],'rotation':180} for f in ['north','south','east','west','up','down']}
+  m['elements'].append(shell);shellnode['children'].append(shell['uuid'])
+ for i,angle in enumerate([0,45,90,135]):
+  p=offset+np.array([0,3,0]);lo=offset+np.array([-4,-8,0]);hi=offset+np.array([4,14,0])
+  e={'uuid':uid(),'name':'寒霜向下_交叉片'+str(i+1),'type':'cube','from':lo.tolist(),'to':hi.tolist(),'origin':p.tolist(),'rotation':[0,angle,0],'box_uv':False,'visibility':True,'render_order':'in_front','faces':{f:{'texture':None,'uv':[0,0,0,0]} for f in ['north','south','east','west','up','down']}}
+  e['faces']['north']={'texture':fxidx+i%2,'uv':[0,0,64,128]};m['elements'].append(e);fxnode['children'].append(e['uuid'])
+ path=W/(item['project']['name']+'_寒霜候选.bbmodel');path.write_text(json.dumps(m,ensure_ascii=False,separators=(',',':')),'utf8');item['candidate']=str(path)
+(W/'寒霜修改任务.json').write_text(json.dumps({'snapshots':snapshots,'active':active},ensure_ascii=False),'utf8')
+print({'weapon_solid':51,'negative_shells':51,'fx_cards':4,'frames':24,'fps':12,'atlas':[width,height]})

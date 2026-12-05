@@ -1,0 +1,66 @@
+{
+  "version": "1.3.0",
+  "usage": "只读教学参考；不自动复用；样件无来源人物身份信息",
+  "templates": [
+    {
+      "id": "01",
+      "file": "01_脸型概括.bbmodel",
+      "topic": "大脸面、颊颌收线与侧面厚度",
+      "cube_count": 14,
+      "pixel_pitch": 0.25,
+      "sha256": "d90f19251e01d7f4b573311163a94ddc430682dc1c42e29ffbd349ad9223c7a2",
+      "read_only": true,
+      "provenance": "独立重绘教学样件；不包含来源角色资源"
+    },
+    {
+      "id": "02",
+      "file": "02_眼型嘴型与表情.bbmodel",
+      "topic": "分层实体眼型、厚上眼睑与内藏嘴线；分组非运行时动画",
+      "cube_count": 41,
+      "pixel_pitch": 0.25,
+      "sha256": "517da2481eae6fbff26280332c9d722641f6ac77f263a4f6a54c1a3b3ba49da6",
+      "read_only": true,
+      "provenance": "独立重绘教学样件；不包含来源角色资源"
+    },
+    {
+      "id": "03",
+      "file": "03_发束帽缘衔接.bbmodel",
+      "topic": "共同头顶、直束卷束、帽下藏根与出帽恢复",
+      "cube_count": 26,
+      "pixel_pitch": 0.25,
+      "sha256": "4a218ff857f417e28b35a6bbc3814ea6567238fd932131ab08af77c8bcb6b151",
+      "read_only": true,
+      "provenance": "独立重绘教学样件；不包含来源角色资源"
+    },
+    {
+      "id": "04",
+      "file": "04_花边衣领与喇叭袖.bbmodel",
+      "topic": "连续领根、宽瓣藏根、袖口宽深同步外扩",
+      "cube_count": 18,
+      "pixel_pitch": 0.25,
+      "sha256": "2499a0ab75a72e4f9fb42c93eaf996b61b6f154f8aa3f2b499be353b0634117b",
+      "read_only": true,
+      "provenance": "独立重绘教学样件；不包含来源角色资源"
+    },
+    {
+      "id": "05",
+      "file": "05_身体曲线与关节.bbmodel",
+      "topic": "长斜面曲线、肩肘腕髋膝踝分层、内藏接口",
+      "cube_count": 14,
+      "pixel_pitch": 0.25,
+      "sha256": "0ee5a37168ef656705c0c25d87de33c14c687864b5941a9fb69283351066ff98",
+      "read_only": true,
+      "provenance": "独立重绘教学样件；不包含来源角色资源"
+    },
+    {
+      "id": "06",
+      "file": "06_衣帽硬折与整体明暗.bbmodel",
+      "topic": "宽衣片硬折、跨分段连续光影；色块非源贴图烘焙",
+      "cube_count": 12,
+      "pixel_pitch": 0.25,
+      "sha256": "2fe7f36b66eb3710045758ef6bd49a00952cdad65d90921faee05dc4c0d55d38",
+      "read_only": true,
+      "provenance": "独立重绘教学样件；不包含来源角色资源"
+    }
+  ]
+}

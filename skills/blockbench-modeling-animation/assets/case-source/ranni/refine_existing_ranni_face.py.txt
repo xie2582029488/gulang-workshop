@@ -1,0 +1,77 @@
+from session import *
+import copy,math
+from collections import defaultdict
+base=json.loads((W/'二次元脸调整_制作前.json').read_text('utf8'));m=copy.deepcopy(base['raw'])
+skin=next(e for e in m['elements'] if e['name'].startswith('头脸_'))
+feat=next(e for e in m['elements'] if e['name'].startswith('五官_'))
+def smooth(a,b,x):
+ t=np.clip((x-a)/(b-a),0,1);return t*t*(3-2*t)
+def deform(p):
+ x,y,z=np.array(p,float);dx=x-19.5;q=np.array(p,float)
+ front=1-smooth(7.6,9,z)
+ # Retain the existing facial character. Only reduce the angular nasal mass locally.
+ nasal=np.exp(-(dx/.72)**4-((y+2.02)/.95)**4)*front
+ q[0]-=dx*.16*nasal
+ tip=np.exp(-(dx/.58)**2-((y+2.30)/.54)**2)*front
+ q[2]+=.28*tip+.075*nasal
+ q[1]+=.10*tip
+ # Slightly taper the lower jaw; keep the temples, cranium and hair fit unchanged.
+ jaw=smooth(-1.8,-3.9,y)
+ q[0]=19.5+(q[0]-19.5)*(1-.065*jaw)
+ q[1]+=.14*smooth(-3.7,-4.85,y)
+ # Move eyelids, socket rim and eye surface with one continuous field.
+ for cx,cy,sx,sy in [(21.13,-.72,1.28,1.24),(17.89,-.85,1.16,1.0)]:
+  rx=(x-cx)/.68;ry=(y-cy)/.44
+  rr=math.sqrt(rx*rx+ry*ry)
+  w=1-smooth(.9,2.25,rr);w*=1-smooth(7.1,8.2,z)
+  q[0]+=(x-cx)*(sx-1)*w
+  q[1]+=(y-cy)*(sy-1)*w
+ # Narrow the existing lips and shorten the heavy philtrum transition.
+ mouth=np.exp(-(dx/1.25)**4-((y+3.39)/.45)**4)*front
+ q[0]-=dx*.13*mouth;q[1]+=.10*mouth
+ return q
+
+for e in [skin,feat]:e['vertices']={k:deform(p).tolist() for k,p in e['vertices'].items()}
+# Relax only the cheek/nasal transition, using the existing shared ring vertices.
+adj=defaultdict(set)
+for f in skin['faces'].values():
+ vs=f['vertices']
+ for i,k in enumerate(vs):adj[k].update([vs[i-1],vs[(i+1)%len(vs)]])
+for _ in range(2):
+ old={k:np.array(p) for k,p in skin['vertices'].items()}
+ for k,p in old.items():
+  x,y,z=p;dx=abs(x-19.5)
+  if not k.startswith('r') or not(-2.9<y<-.9 and .55<dx<2.2 and z<7.3):continue
+  w=.20*(1-smooth(1.6,2.2,dx));avg=np.mean([old[n] for n in adj[k]],0)
+  skin['vertices'][k][2]=float(p[2]*(1-w)+avg[2]*w)
+
+# The old lip surface protruded in front of its own line. Fit it back to that line.
+fv=feat['vertices'];line=np.array([fv[f'lip{i}_0'] for i in range(9)])
+for i,p in enumerate(line):
+ t=i/8;h=.045*math.sin(math.pi*t)
+ for sign in [-1,0,1]:
+  q=p.copy();q[1]+=h*sign;q[2]+=.018*abs(sign)
+  fv[f'lip{i}_{sign}']=q.tolist()
+# Seal the pre-existing socket at the same lip border; no copied reference vertices.
+upper=np.array([fv[f'lip{i}_1'] for i in range(9)]);lower=np.array([fv[f'lip{i}_-1'] for i in range(9)])
+for k,p in skin['vertices'].items():
+ if not k.startswith('seam1_'):continue
+ n=int(k.split('_')[1]);curve=upper if n<=7 or n==15 else lower
+ x=np.clip(p[0],curve[0,0],curve[-1,0]);skin['vertices'][k]=[float(x),float(np.interp(x,curve[:,0],curve[:,1])),float(np.interp(x,curve[:,0],curve[:,2]))]
+# Smooth the surrounding lip protrusion while retaining its original topology and texture.
+for k,p in skin['vertices'].items():
+ if not k.startswith('r'):continue
+ x,y,z=p;dx=x-19.5
+ if abs(dx)<1.2 and -3.8<y<-2.9 and z<7:
+  target=float(np.interp(np.clip(x,line[0,0],line[-1,0]),line[:,0],line[:,2]))+.06
+  w=.50*np.exp(-((y+3.28)/.30)**2-(dx/1.1)**4)
+  p[2]=float(z*(1-w)+target*w)
+
+for e in [skin,feat]:
+ e['vertices']={k:np.round(p,6).tolist() for k,p in e['vertices'].items()}
+ old=next(a for a in base['raw']['elements'] if a['uuid']==e['uuid'])
+ assert set(e['vertices'])==set(old['vertices']) and e['faces']==old['faces']
+assert m['textures']==base['raw']['textures']
+(W/'菈妮原脸_风格微雕候选.bbmodel').write_text(json.dumps(m,ensure_ascii=False,separators=(',',':')),'utf8')
+report={'project':base['uuid'],'mesh_ids':[skin['uuid'],feat['uuid']],'vertices':sum(len(e['vertices']) for e in [skin,feat]),'faces':sum(len(e['faces']) for e in [skin,feat]),'reference_geometry_used':False,'reference_textures_used':False,'topology_unchanged':True}
+(W/'菈妮原脸_风格微雕计划.json').write_text(json.dumps(report,ensure_ascii=False),'utf8');print(report)

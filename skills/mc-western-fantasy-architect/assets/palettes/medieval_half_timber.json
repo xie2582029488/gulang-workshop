@@ -1,0 +1,111 @@
+{
+  "name": "Half-timbered plaster and fired tile",
+  "mc_version": "1.21.4",
+  "fittings": {
+    "floor": "minecraft:oak_planks",
+    "boarding": "minecraft:spruce_planks",
+    "post": "minecraft:stripped_spruce_log[axis=y]",
+    "walkway": "minecraft:stone_bricks",
+    "doorstep": "minecraft:stone_brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+    "storage": "minecraft:barrel[facing=north,open=false]",
+    "counter": "minecraft:dark_oak_slab[type=bottom,waterlogged=false]",
+    "seat": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+    "bench": "minecraft:oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+    "table": "minecraft:spruce_slab[type=bottom,waterlogged=false]",
+    "wax_candle": "minecraft:candle[candles=1,lit=false,waterlogged=false]",
+    "bed": "minecraft:red_bed[facing=north,occupied=false,part=foot]",
+    "lamp": "minecraft:lantern[hanging=false,waterlogged=false]",
+    "chain": "minecraft:chain[axis=y,waterlogged=false]",
+    "sign_board": "minecraft:dark_oak_planks",
+    "sign_froth": "minecraft:white_wool",
+    "sign_ale": "minecraft:yellow_terracotta",
+    "sign_rim": "minecraft:yellow_wool",
+    "loft_glass": "minecraft:light_blue_stained_glass",
+    "hearth": "minecraft:bricks",
+    "hearth_fire": "minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]",
+    "chimney_cap": "minecraft:brick_slab[type=bottom,waterlogged=false]",
+    "flue": "minecraft:brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]",
+    "chimney_pot": "minecraft:flower_pot",
+    "railing": "minecraft:spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]",
+    "door": "minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false,powered=false]"
+  },
+  "roles": {
+    "foundation": {
+      "minecraft:cobblestone": 7,
+      "minecraft:andesite": 2,
+      "minecraft:mossy_cobblestone": 1
+    },
+    "plinth_cap": {
+      "minecraft:stone_bricks": 6,
+      "minecraft:andesite": 3
+    },
+    "wall": {
+      "minecraft:spruce_planks": 5,
+      "minecraft:oak_planks": 1
+    },
+    "upper_wall": {
+      "minecraft:smooth_quartz": 7,
+      "minecraft:calcite": 2
+    },
+    "trim": {
+      "minecraft:dark_oak_planks": 1
+    },
+    "timber": {
+      "minecraft:stripped_spruce_log[axis=y]": 1
+    },
+    "roof": {
+      "minecraft:bricks": 7,
+      "minecraft:polished_granite": 2
+    },
+    "roof_stair": {
+      "minecraft:brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 7,
+      "minecraft:polished_granite_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 2
+    },
+    "roof_slab": {
+      "minecraft:brick_slab[type=bottom,waterlogged=false]": 7,
+      "minecraft:polished_granite_slab[type=bottom,waterlogged=false]": 2
+    },
+    "masonry_stair": {
+      "minecraft:cobblestone_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 1
+    },
+    "masonry_slab": {
+      "minecraft:cobblestone_slab[type=bottom,waterlogged=false]": 1
+    },
+    "masonry_wall": {
+      "minecraft:cobblestone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "ridge": {
+      "minecraft:brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "finial": {
+      "minecraft:dark_oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]": 1
+    },
+    "window": {
+      "minecraft:glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]": 1
+    },
+    "window_accent": {
+      "minecraft:yellow_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]": 1
+    },
+    "shutter": {
+      "minecraft:spruce_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]": 1
+    },
+    "sill": {
+      "minecraft:spruce_slab[type=top,waterlogged=false]": 1
+    },
+    "planter": {
+      "minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]": 1
+    },
+    "floor": {
+      "minecraft:oak_planks": 1
+    },
+    "door": {
+      "minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false,powered=false]": 1
+    },
+    "accent": {
+      "minecraft:red_terracotta": 1
+    },
+    "light": {
+      "minecraft:lantern[hanging=true,waterlogged=false]": 1
+    }
+  }
+}

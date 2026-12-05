@@ -1,0 +1,4 @@
+interface:
+  display_name: "Western Fantasy Architect"
+  short_description: "Build, preview, and export Minecraft fantasy architecture"
+  default_prompt: "Use $mc-western-fantasy-architect to build a Gothic watchtower and export it for Minecraft Java 1.20.1."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "西幻建筑DLC 地形"
+  short_description: "Generate natural Minecraft terrain and realistic site-survey manifests for architecture skills"
+  default_prompt: "Use $mc-western-fantasy-terrain-dlc to generate a natural river valley terrain with site-survey manifest for Western fantasy buildings."

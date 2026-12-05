@@ -1,0 +1,13 @@
+{
+  "plugin_id": "k4_color",
+  "version": "1.2.0",
+  "sha256": "a7a917a05f6c7a26fe419c02da02a0d077f3ff84566f8a9095c8a5eabcd126be",
+  "file": "k4_color.js",
+  "original_attribution_retained": true,
+  "default_role": "固有色预处理、实时多光源、结构法线、色阶与手绘保护",
+  "excluded": "顶点绑定与捕捉插件",
+  "known_runtime_status": "工作区发布副本。已安装版本和当前会话加载状态以 Blockbench 的实时查询为准。",
+  "original_version": "1.0.0",
+  "original_sha256": "8b6bb3ddbaab0ec0919904e4b43e79d417fc31550f96c2d38ba75c6d2022ad7e",
+  "original_author": "DSH"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "White render, pale oak and dark reveals",
+  "mc_version": "1.21.4",
+  "fittings": {
+    "structure": "minecraft:smooth_quartz",
+    "wall": "minecraft:white_concrete",
+    "trim": "minecraft:black_concrete",
+    "floor": "minecraft:pale_oak_planks",
+    "ceiling": "minecraft:smooth_quartz",
+    "wood": "minecraft:stripped_pale_oak_log[axis=y]",
+    "glass": "minecraft:glass",
+    "pane": "minecraft:glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]",
+    "rail": "minecraft:light_gray_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]",
+    "metal": "minecraft:iron_block",
+    "accent": "minecraft:waxed_cut_copper",
+    "paving": "minecraft:smooth_stone",
+    "curb": "minecraft:smooth_stone_slab[type=bottom,waterlogged=false]",
+    "road": "minecraft:gray_concrete",
+    "marking": "minecraft:white_concrete",
+    "light": "minecraft:sea_lantern",
+    "leaves": "minecraft:birch_leaves[distance=7,persistent=true,waterlogged=false]",
+    "planting": "minecraft:azure_bluet",
+    "water": "minecraft:water[level=0]",
+    "soil": "minecraft:moss_block"
+  },
+  "roles": {
+    "plinth": {
+      "minecraft:smooth_stone": 9,
+      "minecraft:polished_andesite": 1
+    },
+    "garden_bed": {
+      "minecraft:moss_block": 8,
+      "minecraft:coarse_dirt": 2
+    }
+  }
+}

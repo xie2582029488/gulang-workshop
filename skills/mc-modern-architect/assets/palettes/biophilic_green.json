@@ -1,0 +1,37 @@
+{
+  "name": "Garden terraces, bamboo floors and patinated copper",
+  "mc_version": "1.21.4",
+  "fittings": {
+    "structure": "minecraft:stripped_oak_log[axis=y]",
+    "wall": "minecraft:smooth_sandstone",
+    "trim": "minecraft:waxed_weathered_cut_copper",
+    "floor": "minecraft:bamboo_mosaic",
+    "ceiling": "minecraft:birch_planks",
+    "wood": "minecraft:stripped_bamboo_block[axis=y]",
+    "glass": "minecraft:glass",
+    "pane": "minecraft:glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]",
+    "rail": "minecraft:oak_fence[east=true,north=false,south=false,waterlogged=false,west=true]",
+    "metal": "minecraft:waxed_oxidized_cut_copper",
+    "accent": "minecraft:green_terracotta",
+    "paving": "minecraft:tuff_bricks",
+    "curb": "minecraft:tuff_brick_slab[type=bottom,waterlogged=false]",
+    "road": "minecraft:gray_concrete",
+    "marking": "minecraft:white_concrete",
+    "light": "minecraft:verdant_froglight[axis=y]",
+    "leaves": "minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]",
+    "planting": "minecraft:fern",
+    "water": "minecraft:water[level=0]",
+    "soil": "minecraft:moss_block"
+  },
+  "roles": {
+    "terrace_plinth": {
+      "minecraft:tuff_bricks": 7,
+      "minecraft:polished_tuff": 3
+    },
+    "garden_bed": {
+      "minecraft:moss_block": 7,
+      "minecraft:rooted_dirt": 2,
+      "minecraft:coarse_dirt": 1
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-04",
+  "buildPolicy": {
+    "version": 1,
+    "updatedAt": "2026-12-05",
+    "policyFile": "BUILD_POLICY.md",
+    "requiredFirst": [
+      "minecraft-building-analysis",
+      "minecraft-vanilla-building"
+    ],
+    "text": "任何会改方块的建造任务，先读 minecraft-building-analysis（现状/参考拆解、构件与问题清单），再读 minecraft-vanilla-building（形体、比例、落块、做旧与验收），之后才读风格技能并动方块。只读风格技能或直接摆方块视为违规。",
+    "deliveryReview": {
+      "required": true,
+      "skill": "minecraft-building-analysis",
+      "references": [
+        "references/analysis.md",
+        "references/chinese-architecture-study.md"
+      ],
+      "text": "导出或最终交付前必须重读 minecraft-building-analysis，按现状拆解、构件清单、问题清单、改动范围重新列当前模型最严重的三个细节问题，逐面检查并修复；复检记录落 <主体>/自检/<名称>_交付自检.md，未复检不得导出或交付。",
+      "checkFaces": [
+        "正面",
+        "背面",
+        "左/右立面",
+        "俯视",
+        "主视点近景",
+        "山墙/檐口/台基/底座/云海"
+      ]
+    },
+    "order": [
+      "conceptbox_status",
+      "conceptbox_skills",
+      "minecraft-building-analysis",
+      "minecraft-vanilla-building",
+      "style-skill",
+      "build-brief",
+      "conceptbox_new_model",
+      "conceptbox_place_blocks / fill_box",
+      "conceptbox_model_info",
+      "conceptbox_screenshot",
+      "delivery-review: minecraft-building-analysis",
+      "conceptbox_export"
+    ]
+  },
+  "skills": [
+    {
+      "id": "minecraft-chinese-architecture",
+      "name": "minecraft-chinese-architecture",
+      "title": "Minecraft 中式建筑",
+      "titleCn": "中式建筑",
+      "category": "中式",
+      "version": "6.0.0",
+      "description": "在 Minecraft 中设计、复刻、实建或审阅中式建筑。先据中国古建形制和营造依赖建骨架，再按委托选原版方块或 Chisels & Bits 微雕，以目标宿主的材质、状态和成屋视角验收。",
+      "entry": "SKILL.md",
+      "files": 99,
+      "bytes": 3114533,
+      "tags": [
+        "中式",
+        "Minecraft",
+        "建筑"
+      ]
+    },
+    {
+      "id": "minecraft-building-analysis",
+      "name": "minecraft-building-analysis",
+      "title": "Minecraft 建筑分析与迁移",
+      "titleCn": "建筑分析",
+      "category": "分析",
+      "version": "",
+      "description": "【建造前置·第一本】任何会改方块的建造任务先读本技能，再读 minecraft-vanilla-building。从 Minecraft 建筑图片、视频、分层预览和方块模型逆向研究整栋或建筑群，拆解构件与 BlockState，提炼可复用规律、改进方案和原创变体。用于分析作品、学习教程或从参考迁移设计。中国古建筑联用中式建筑 Skill。",
+      "entry": "SKILL.md",
+      "files": 9,
+      "bytes": 39180,
+      "tags": [
+        "分析",
+        "Minecraft",
+        "建筑"
+      ]
+    },
+    {
+      "id": "mc-modern-architect",
+      "name": "mc-modern-architect",
+      "title": "Modern Minecraft Architect",
+      "titleCn": "现代建筑",
+      "category": "现代",
+      "version": "",
+      "description": "Design and export modern Minecraft Java villas, towers, bridges, transit stations, arenas and shopping streets. Covers curtain walls, interiors, green roofs, waterfronts and civic infrastructure in 1.21.4, 1.20.1 and 1.19.2.",
+      "entry": "SKILL.md",
+      "files": 17,
+      "bytes": 258946,
+      "tags": [
+        "现代",
+        "Minecraft",
+        "建筑"
+      ]
+    },
+    {
+      "id": "mc-western-fantasy-architect",
+      "name": "mc-western-fantasy-architect",
+      "title": "Western Fantasy Architect",
+      "titleCn": "西幻建筑",
+      "category": "西幻",
+      "version": "",
+      "description": "Design, validate and export Western fantasy Minecraft Java buildings and cities for 1.21.4, 1.20.1 and 1.19.2. Covers medieval streets, Gothic spires and castles, inhabited bridges, monumental approaches, mountain-carved citadels and acropolises, abbeys, academies and harbors, Greek temples and theatres, Santorini cliff towns, Nordic and Viking fjord settlements, floating islands, hanging gardens, world-tree sanctuaries and watertight underwater domes.",
+      "entry": "SKILL.md",
+      "files": 69,
+      "bytes": 2298303,
+      "tags": [
+        "西幻",
+        "Minecraft",
+        "建筑"
+      ]
+    },
+    {
+      "id": "mc-western-fantasy-terrain-dlc",
+      "name": "mc-western-fantasy-terrain-dlc",
+      "title": "西幻建筑DLC 地形",
+      "titleCn": "西幻地形",
+      "category": "地形",
+      "version": "",
+      "description": "Generate natural Minecraft Java landforms and survey them for Western fantasy settlements. Use for terrain canvases, defensible sites, crossings, harbors, contour roads, buildable parcels, and site_manifest.json handoffs.",
+      "entry": "SKILL.md",
+      "files": 16,
+      "bytes": 1313227,
+      "tags": [
+        "地形",
+        "Minecraft",
+        "建筑"
+      ]
+    },
+    {
+      "id": "minecraft-vanilla-building",
+      "name": "minecraft-vanilla-building",
+      "title": "原版方块建筑与树木造景 · V0.6.7",
+      "titleCn": "原版造景",
+      "category": "造景",
+      "version": "V0.6.7",
+      "description": "【建造前置·第二本】先完成 minecraft-building-analysis 的拆解，再读本技能定形体、落块与验收。在 Minecraft Java 中搭建或返修原版建筑、家具、树木、地形与立体特效。将山体层理、堆积、飞溅轨迹、留空和疏密用于场景塑形。建筑按十课设计和验收，涵盖圆顶环饰、枝形吊灯、哥特石雕、功能方块与渐变做旧。含 Java 1.21.1 色表、原版家具与恐怖装饰做法。",
+      "entry": "SKILL.md",
+      "files": 102,
+      "bytes": 17541195,
+      "tags": [
+        "造景",
+        "Minecraft",
+        "建筑"
+      ]
+    }
+  ]
+}

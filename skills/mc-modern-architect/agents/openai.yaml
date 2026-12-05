@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modern Minecraft Architect"
+  short_description: "Build modern Minecraft architecture and urban spaces"
+  default_prompt: "Use $mc-modern-architect to build a modern villa with a walkable roof garden and export it for Minecraft Java 1.21.4."

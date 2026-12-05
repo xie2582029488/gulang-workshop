@@ -1,0 +1,107 @@
+{
+  "name": "Crimson clay shadow, fired brick and sunlit sandstone",
+  "mc_version": "1.21.4",
+  "roles": {
+    "foundation": {
+      "minecraft:blue_terracotta": 6,
+      "minecraft:polished_blackstone_bricks": 3,
+      "minecraft:crimson_planks": 1
+    },
+    "plinth_cap": {
+      "minecraft:purple_terracotta": 7,
+      "minecraft:crimson_planks": 3
+    },
+    "wall": {
+      "minecraft:terracotta": 6,
+      "minecraft:bricks": 3,
+      "minecraft:granite": 1
+    },
+    "upper_wall": {
+      "minecraft:white_terracotta": 7,
+      "minecraft:diorite": 3
+    },
+    "trim": {
+      "minecraft:smooth_sandstone": 7,
+      "minecraft:cut_sandstone": 3
+    },
+    "timber": {
+      "minecraft:stripped_spruce_log[axis=y]": 1
+    },
+    "roof": {
+      "minecraft:red_terracotta": 6,
+      "minecraft:bricks": 3,
+      "minecraft:granite": 1
+    },
+    "roof_stair": {
+      "minecraft:brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 1
+    },
+    "roof_slab": {
+      "minecraft:brick_slab[type=bottom,waterlogged=false]": 1
+    },
+    "masonry_stair": {
+      "minecraft:sandstone_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 1
+    },
+    "masonry_slab": {
+      "minecraft:sandstone_slab[type=bottom,waterlogged=false]": 1
+    },
+    "masonry_wall": {
+      "minecraft:sandstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "ridge": {
+      "minecraft:waxed_oxidized_cut_copper_slab[type=bottom,waterlogged=false]": 1
+    },
+    "finial": {
+      "minecraft:sandstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "window": {
+      "minecraft:light_gray_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]": 1
+    },
+    "window_accent": {
+      "minecraft:cyan_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]": 1
+    },
+    "shutter": {
+      "minecraft:spruce_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]": 1
+    },
+    "sill": {
+      "minecraft:sandstone_slab[type=top,waterlogged=false]": 1
+    },
+    "planter": {
+      "minecraft:oak_leaves[distance=7,persistent=true,waterlogged=false]": 1
+    },
+    "floor": {
+      "minecraft:stone_bricks": 5,
+      "minecraft:polished_andesite": 2
+    },
+    "door": {
+      "minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false,powered=false]": 1
+    },
+    "accent": {
+      "minecraft:waxed_oxidized_cut_copper": 1
+    },
+    "light": {
+      "minecraft:lantern[hanging=true,waterlogged=false]": 1
+    },
+    "shadow": {
+      "minecraft:blue_terracotta": 6,
+      "minecraft:purple_terracotta": 3,
+      "minecraft:crimson_planks": 1
+    },
+    "highlight": {
+      "minecraft:smooth_sandstone": 7,
+      "minecraft:calcite": 3
+    }
+  },
+  "color_hierarchy": {
+    "gradient_style": "warm_terracotta_hue_shift",
+    "area_targets": {
+      "dominant": 0.6,
+      "secondary": 0.3,
+      "accent": 0.1
+    },
+    "placement": {
+      "dominant": "Fired clay and brick wall planes",
+      "secondary": "Violet-red plinth, recesses and returns",
+      "accent": "Buff cornice in sunlight and small verdigris joints"
+    }
+  }
+}

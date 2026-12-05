@@ -1,0 +1,327 @@
+{
+  "schema": "mc-humanoid-motion/1",
+  "basis": "blockbench-5-local",
+  "units": {
+    "time": "seconds",
+    "rotation": "degrees",
+    "position": "model_units"
+  },
+  "name": "animation.humanoid.attack",
+  "duration": 1.2,
+  "loop": "once",
+  "tracks": [
+    {
+      "bone": "arm_right",
+      "channel": "rotation",
+      "keyframes": [
+        {
+          "time": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.336,
+          "value": [
+            -70.0,
+            -15.0,
+            25.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.576,
+          "value": [
+            35.0,
+            20.0,
+            -15.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.768,
+          "value": [
+            20.0,
+            8.0,
+            -5.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        }
+      ]
+    },
+    {
+      "bone": "arm_left",
+      "channel": "rotation",
+      "keyframes": [
+        {
+          "time": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.336,
+          "value": [
+            -15.0,
+            0.0,
+            -12.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.576,
+          "value": [
+            -25.0,
+            0.0,
+            -8.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.768,
+          "value": [
+            -10.0,
+            0.0,
+            -5.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        }
+      ]
+    },
+    {
+      "bone": "body",
+      "channel": "rotation",
+      "keyframes": [
+        {
+          "time": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.336,
+          "value": [
+            -4.0,
+            -16.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.576,
+          "value": [
+            9.0,
+            22.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.768,
+          "value": [
+            4.0,
+            9.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        }
+      ]
+    },
+    {
+      "bone": "head",
+      "channel": "rotation",
+      "keyframes": [
+        {
+          "time": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.336,
+          "value": [
+            0.0,
+            8.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.576,
+          "value": [
+            -5.0,
+            -10.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.768,
+          "value": [
+            -2.0,
+            -4.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        }
+      ]
+    },
+    {
+      "bone": "leg_right",
+      "channel": "rotation",
+      "keyframes": [
+        {
+          "time": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.336,
+          "value": [
+            -5.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.576,
+          "value": [
+            9.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.768,
+          "value": [
+            3.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        }
+      ]
+    },
+    {
+      "bone": "leg_left",
+      "channel": "rotation",
+      "keyframes": [
+        {
+          "time": 0.0,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.336,
+          "value": [
+            5.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.576,
+          "value": [
+            -9.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 0.768,
+          "value": [
+            -3.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time": 1.2,
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "linear"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "strike",
+      "time": 0.576,
+      "kind": "visual_marker"
+    }
+  ]
+}

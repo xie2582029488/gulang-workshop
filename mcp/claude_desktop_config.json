@@ -1,0 +1,13 @@
+{
+  "_说明": "Claude Desktop 用。放到 %APPDATA%\\Claude\\claude_desktop_config.json，把 <本机令牌> 换成 %APPDATA%\\概念魔盒\\.cb-mcp-token 里的 48 位；路径按本机实际安装位置改。改完完全退出 Claude 再启动。",
+  "mcpServers": {
+    "conceptbox": {
+      "type": "http",
+      "url": "http://127.0.0.1:38743/mcp?token=<本机令牌>"
+    },
+    "blockbench": {
+      "type": "http",
+      "url": "http://localhost:3000/bb-mcp"
+    }
+  }
+}

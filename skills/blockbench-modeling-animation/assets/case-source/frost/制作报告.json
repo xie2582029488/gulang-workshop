@@ -1,0 +1,27 @@
+{
+  "weapon_cubes": 51,
+  "player_cubes": 18,
+  "total_cubes": 69,
+  "meshes": 0,
+  "weapon_atlas": [
+    64,
+    64
+  ],
+  "player_skin": [
+    64,
+    64
+  ],
+  "weapon_parent": "rightHand_手部挂点",
+  "attachment_origin": [
+    -6,
+    14,
+    0
+  ],
+  "weapon_grip_local": [
+    0,
+    -8,
+    0
+  ],
+  "pixel_density": 2.0,
+  "groups": 15
+}

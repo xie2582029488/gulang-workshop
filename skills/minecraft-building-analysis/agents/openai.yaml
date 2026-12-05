@@ -1,0 +1,6 @@
+interface:
+  display_name: "Minecraft 建筑分析与迁移"
+  short_description: "从整栋建筑到方块状态逆向研究，提炼可复用构件、设计规律和改进方案"
+  default_prompt: "使用 $minecraft-building-analysis 从整栋到方块逆向研究这座建筑，提炼可复用规律，并提出可验证的改进与原创变体。"
+policy:
+  allow_implicit_invocation: true

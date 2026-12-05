@@ -1,0 +1,19 @@
+{
+  "hair_cubes_before": 211,
+  "hair_cubes_after": 356,
+  "cubes_with_hat": 369,
+  "meshes": 2,
+  "mesh_faces": 1103,
+  "mesh_triangles": 2168,
+  "total_faces": 3317,
+  "total_triangles": 6596,
+  "bytes": 583707,
+  "sha256": "6d06e557ffd5c682b6201f042e4d9d732f6d1eaf8445c5f677fb8e28b1ea007c",
+  "verified_views": [
+    "front",
+    "side",
+    "back",
+    "top_oblique"
+  ],
+  "sharp_turns_preserved": 117
+}

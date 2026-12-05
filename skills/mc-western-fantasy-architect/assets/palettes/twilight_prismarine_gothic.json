@@ -1,0 +1,105 @@
+{
+  "name": "Twilight slate, dark prismarine and ivory traceries",
+  "mc_version": "1.21.4",
+  "roles": {
+    "foundation": {
+      "minecraft:polished_blackstone": 6,
+      "minecraft:deepslate_tiles": 3,
+      "minecraft:polished_blackstone_bricks": 1
+    },
+    "plinth_cap": {
+      "minecraft:dark_prismarine": 7,
+      "minecraft:cobbled_deepslate": 3
+    },
+    "wall": {
+      "minecraft:dark_prismarine": 7,
+      "minecraft:prismarine": 3
+    },
+    "upper_wall": {
+      "minecraft:waxed_weathered_cut_copper": 6,
+      "minecraft:prismarine_bricks": 3,
+      "minecraft:prismarine": 1
+    },
+    "trim": {
+      "minecraft:bone_block": 7,
+      "minecraft:calcite": 3
+    },
+    "timber": {
+      "minecraft:stripped_spruce_log[axis=y]": 1
+    },
+    "roof": {
+      "minecraft:deepslate_tiles": 6,
+      "minecraft:dark_prismarine": 4
+    },
+    "roof_stair": {
+      "minecraft:dark_prismarine_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 1
+    },
+    "roof_slab": {
+      "minecraft:dark_prismarine_slab[type=bottom,waterlogged=false]": 1
+    },
+    "masonry_stair": {
+      "minecraft:prismarine_brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 1
+    },
+    "masonry_slab": {
+      "minecraft:prismarine_brick_slab[type=bottom,waterlogged=false]": 1
+    },
+    "masonry_wall": {
+      "minecraft:prismarine_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "ridge": {
+      "minecraft:waxed_weathered_cut_copper_slab[type=bottom,waterlogged=false]": 1
+    },
+    "finial": {
+      "minecraft:sandstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "window": {
+      "minecraft:cyan_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]": 1
+    },
+    "window_accent": {
+      "minecraft:yellow_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]": 1
+    },
+    "shutter": {
+      "minecraft:spruce_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]": 1
+    },
+    "sill": {
+      "minecraft:polished_andesite_slab[type=top,waterlogged=false]": 1
+    },
+    "planter": {
+      "minecraft:oak_leaves[distance=7,persistent=true,waterlogged=false]": 1
+    },
+    "floor": {
+      "minecraft:stone_bricks": 5,
+      "minecraft:polished_andesite": 2
+    },
+    "door": {
+      "minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false,powered=false]": 1
+    },
+    "accent": {
+      "minecraft:bone_block": 1
+    },
+    "light": {
+      "minecraft:lantern[hanging=true,waterlogged=false]": 1
+    },
+    "shadow": {
+      "minecraft:polished_blackstone": 7,
+      "minecraft:deepslate_tiles": 3
+    },
+    "highlight": {
+      "minecraft:bone_block": 7,
+      "minecraft:calcite": 3
+    }
+  },
+  "color_hierarchy": {
+    "gradient_style": "twilight_prismarine_gothic",
+    "area_targets": {
+      "dominant": 0.6,
+      "secondary": 0.3,
+      "accent": 0.1
+    },
+    "placement": {
+      "dominant": "Teal nave and spire masonry",
+      "secondary": "Blue-black buttress returns and patinated roof steps",
+      "accent": "Ivory tracery, amber glazing and lantern-lit portals"
+    }
+  }
+}

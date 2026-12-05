@@ -1,0 +1,89 @@
+from pathlib import Path
+import json,copy,uuid,csv,hashlib,sys
+import numpy as np
+from motion_math import *
+W=Path(__file__).resolve().parent;ROOT=W.parent;OUT=ROOT/'02_全部动作成品';OUT.mkdir(exist_ok=True)
+for n in ['01_完整工程','02_分包检查','03_说明与核验','04_动作预览']:(OUT/n).mkdir(exist_ok=True)
+uid=lambda:str(uuid.uuid4())
+source=next((ROOT/'01_成品模型').rglob('*.bbmodel'));original=json.loads(source.read_text('utf8'));m=copy.deepcopy(original)
+sk=json.loads((W/'源动作30FPS/skeleton.json').read_text('utf8'));mf=json.loads((W/'源动作30FPS/manifest.json').read_text('utf8'));bn=json.loads((ROOT/'制作过程/骨骼来源映射.json').read_text('utf8'))['nodes'];bmap={n['name']:n for n in bn}
+rest=np.array(sk['rest']);sp0,sr0=fk(rest[:,:3],qm(rest[:,3:7])*rest[:,None,7:],sk['parents']);sg={n:i for i,n in enumerate(sk['names'])}
+oldgroups={g['name']:g for g in m['groups']};byuuid={g['uuid']:g['name'] for g in m['groups']};members={n:[] for n in oldgroups};oldparents={}
+def walk(ns,pa=None):
+ for n in ns:
+  if isinstance(n,str):members[pa].append(n)
+  else:
+   name=byuuid[n['uuid']];oldparents[name]=pa;walk(n['children'],name)
+walk(m['outliner'])
+names=list(sk['names']);names.extend(n for n in oldgroups if n not in sg);parents=list(sk['parents'])
+for n in names[len(sg):]:
+ pa=oldparents[n];parents.append(names.index(pa) if pa in names[:len(parents)] else 0)
+P=[];bind=[];changes=[]
+for i,n in enumerate(names):
+ g=oldgroups[n];g['rotation']=[0,0,0]
+ # Empty FLVER helper transforms were not accumulated by the static importer.
+ # Restore their HKX pivots. Occupied geometry keeps its exact authored pivot.
+ p=np.array(g['origin']) if members[n] or n not in sg else sp0[sg[n]]*16
+ r=sr0[sg[n]] if n in sg else np.eye(3)
+ if members[n]:
+  assert n in sg,n
+  r=np.array(bmap[n]['world']).reshape(4,4).T[:3,:3]
+  u,_,vt=np.linalg.svd(r);r=u@vt
+ P.append(p);bind.append(r)
+ newpa=names[parents[i]] if parents[i]>=0 else None
+ if newpa!=oldparents[n] or not np.allclose(g['origin'],p):changes.append({'bone':n,'old_parent':oldparents[n],'parent':newpa,'old_origin':g['origin'],'origin':p.tolist()})
+ g['origin']=p.round(8).tolist();g['children']=[];g['selected']=False
+P=np.array(P);bind=np.array(bind);m['groups']=[oldgroups[n] for n in names];nodes={n:{'uuid':oldgroups[n]['uuid'],'children':list(members[n])} for n in names};m['outliner']=[]
+for i,n in enumerate(names):(m['outliner'] if parents[i]<0 else nodes[names[parents[i]]]['children']).append(nodes[n])
+m['animations']=[];m['name']='楔形石恶魔_c2300_全部52动作_30FPS';expected={};records=[];before=after=0;rot_error=pos_error=0.;max_scaling_error=0.
+for clip in mf['clips']:
+ F=clip['frames'];a=np.fromfile(W/'源动作30FPS'/(clip['id']+'.bin'),'<f4').astype(float).reshape(F,-1);data=a[:,:-4].reshape(F,len(sg),10);rm=a[:,-4:]
+ assert clip['blend_hint']=='NORMAL'
+ assert np.max(abs(data[:,:,7:]-rest[None,:,7:]))<2e-5
+ sp,sr=fk(data[:,:,:3],qm(data[:,:,3:7])*data[:,:,None,7:],sk['parents'])
+ rq=np.zeros((F,4));rq[:,1]=np.sin(rm[:,3]/2);rq[:,3]=np.cos(rm[:,3]/2);RR=qm(rq)
+ wp=np.empty((F,len(names),3));wr=np.empty((F,len(names),3,3));lp=np.empty_like(wp);lr=np.empty_like(wr)
+ for i,n in enumerate(names):
+  pa=parents[i]
+  if n in sg:
+   si=sg[n];delta=sr[:,si]@np.linalg.inv(bind[i]);max_scaling_error=max(max_scaling_error,float(abs(delta.transpose(0,2,1)@delta-np.eye(3)).max()))
+   # Source unit scales contain tiny float error; remove it without distorting Cubes.
+   u,_,vt=np.linalg.svd(delta);delta=u@vt;wr[:,i]=RR@delta
+   # Preserve authored pivot rounding without a new visual mesh offset.
+   off=P[i]-sp0[si]*16
+   wp[:,i]=np.einsum('fij,fj->fi',RR,sp[:,si]*16+np.einsum('fij,j->fi',delta,off))+rm[:,:3]*16
+  else:
+   wr[:,i]=wr[:,pa];wp[:,i]=wp[:,pa]+np.einsum('fij,j->fi',wr[:,pa],P[i]-P[pa])
+  if pa<0:lr[:,i]=wr[:,i];lp[:,i]=wp[:,i]-P[i]
+  else:
+   inv=wr[:,pa].transpose(0,2,1);lr[:,i]=inv@wr[:,i];lp[:,i]=np.einsum('fij,fj->fi',inv,wp[:,i]-wp[:,pa])-(P[i]-P[pa])
+ angles=np.stack([eulers(lr[:,i]) for i in range(len(names))],1);times=np.arange(F)/30
+ anim={'uuid':uid(),'name':clip['id'],'loop':'loop' if clip['id']=='a00_0000' else 'once','override':False,'length':(F-1)/30,'snapping':30,'animators':{}}
+ count=0
+ for i,n in enumerate(names):
+  keys=[]
+  for ch,values in [('rotation',angles[:,i]),('position',lp[:,i])]:
+   if abs(values).max()<1e-6:continue
+   before+=F
+   if abs(values-values[0]).max()<1e-7:keep=[0];err=0.
+   else:keep,err=reduce(values,times,ch=='rotation',.018 if ch=='rotation' else .0005)
+   if ch=='rotation':rot_error=max(rot_error,err)
+   else:pos_error=max(pos_error,err)
+   # Blockbench Molang misreads tiny numeric values serialized as 1e-7.
+   # Fixed decimal strings preserve these values and prevent spurious 7-unit offsets.
+   for j in keep:keys.append({'uuid':uid(),'channel':ch,'time':j/30,'color':-1,'interpolation':'linear','data_points':[dict(zip('xyz',[format(float(v),'.7f') for v in values[j]]))]})
+  if keys:anim['animators'][oldgroups[n]['uuid']]={'name':n,'type':'bone','quaternion_interpolation':True,'keyframes':keys};count+=len(keys)
+ after+=count;m['animations'].append(anim);expected[clip['id']+'_p']=wp;expected[clip['id']+'_r']=wr
+ records.append({**clip,'keyframes':count,'output_duration':(F-1)/30});print(clip['id'],count,flush=True)
+assert m['elements']==original['elements'] and m['textures']==original['textures']
+np.savez_compressed(W/'目标变换.npz',**expected)
+cfg={'names':names,'parents':parents,'bind_points':P.tolist(),'groups':{n:oldgroups[n]['uuid'] for n in names},'members':members,'clips':records,'source_model':str(source),'model_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'hierarchy_repairs':changes,'original_static_pose_replaced':True,'source_unit_to_bb':16,'root_motion':'once, through Master; original Master motion retained','source_scale_float_error_removed':max_scaling_error}
+(W/'动作配置.json').write_text(json.dumps(cfg,ensure_ascii=False,indent=2),'utf8')
+path=OUT/'01_完整工程'/f"{m['name']}.bbmodel";path.write_text(json.dumps(m,ensure_ascii=False,separators=(',',':')),'utf8')
+for start in range(0,len(records),8):
+ part=dict(m);part['animations']=m['animations'][start:start+8];part['name']=f'楔形石恶魔_动作分包_{start//8+1:02}_30FPS';(OUT/'02_分包检查'/f"{part['name']}.bbmodel").write_text(json.dumps(part,ensure_ascii=False,separators=(',',':')),'utf8')
+report={'source_actions':len(mf['clips']),'output_actions':len(m['animations']),'sampled_frames':sum(c['frames'] for c in records),'fps':30,'cubes':len(m['elements']),'groups':len(m['groups']),'original_textures_and_geometry_unchanged':True,'raw_keyframes':before,'keyframes':after,'max_local_rotation_error_deg':rot_error,'max_local_position_error_units':pos_error,'bytes':path.stat().st_size,'hierarchy_repairs':len(changes)}
+(W/'生成检查.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),'utf8');print(report)
+with (OUT/'动作清单.csv').open('w',encoding='utf-8-sig',newline='') as f:
+ writer=csv.writer(f);writer.writerow(['动作编号','源时长秒','输出时长秒','30FPS帧数','关键帧数','检查分包'])
+ for i,c in enumerate(records):writer.writerow([c['id'],c['duration'],c['output_duration'],c['frames'],c['keyframes'],i//8+1])

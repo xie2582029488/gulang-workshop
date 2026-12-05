@@ -1,0 +1,37 @@
+{
+  "name": "Spruce posts, birch lining and slate",
+  "mc_version": "1.21.4",
+  "fittings": {
+    "structure": "minecraft:stripped_spruce_log[axis=y]",
+    "wall": "minecraft:spruce_planks",
+    "trim": "minecraft:polished_deepslate",
+    "floor": "minecraft:birch_planks",
+    "ceiling": "minecraft:pale_oak_planks",
+    "wood": "minecraft:stripped_birch_log[axis=y]",
+    "glass": "minecraft:glass",
+    "pane": "minecraft:glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]",
+    "rail": "minecraft:spruce_fence[east=true,north=false,south=false,waterlogged=false,west=true]",
+    "metal": "minecraft:polished_blackstone",
+    "accent": "minecraft:waxed_weathered_cut_copper",
+    "paving": "minecraft:andesite",
+    "curb": "minecraft:polished_andesite_slab[type=bottom,waterlogged=false]",
+    "road": "minecraft:gray_concrete",
+    "marking": "minecraft:white_concrete",
+    "light": "minecraft:ochre_froglight[axis=y]",
+    "leaves": "minecraft:spruce_leaves[distance=7,persistent=true,waterlogged=false]",
+    "planting": "minecraft:fern",
+    "water": "minecraft:water[level=0]",
+    "soil": "minecraft:podzol[snowy=false]"
+  },
+  "roles": {
+    "plinth": {
+      "minecraft:andesite": 7,
+      "minecraft:tuff": 3
+    },
+    "forest_floor": {
+      "minecraft:podzol[snowy=false]": 7,
+      "minecraft:coarse_dirt": 2,
+      "minecraft:moss_block": 1
+    }
+  }
+}

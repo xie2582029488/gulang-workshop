@@ -1,0 +1,187 @@
+"""Complete membrane coverage with a constrained, shaft-conforming shared topology."""
+from pathlib import Path
+import json,copy,uuid,base64,io,re
+import numpy as np
+from PIL import Image,ImageDraw,ImageFilter
+from cube_math import obb,face_frame,euler_zyx
+
+def cross(a,b): return float(a[0]*b[1]-a[1]*b[0])
+
+def triangulate(points,constraints):
+ p=np.asarray(points,float);n=len(p);center=p.mean(0);span=np.ptp(p,axis=0).max()*20
+ q=np.vstack([p,center+[-span,-span],center+[span,-span],center+[0,span]])
+ def oriented(t):
+  a,b,c=t
+  return (a,b,c) if cross(q[b]-q[a],q[c]-q[a])>0 else (a,c,b)
+ ts=[oriented((n,n+1,n+2))]
+ for i in range(n):
+  bad=[]
+  for t in ts:
+   a,b,c=q[list(t)]-q[i]
+   det=np.linalg.det(np.array([[*a,a@a],[*b,b@b],[*c,c@c]]))
+   if det>1e-7:bad.append(t)
+  assert bad,('insert point',i)
+  edges={}
+  for t in bad:
+   for a,b in zip(t,t[1:]+t[:1]):
+    k=tuple(sorted((a,b)));edges[k]=edges.get(k,0)+1
+  ts=[t for t in ts if t not in bad]+[oriented((a,b,i)) for (a,b),count in edges.items() if count==1]
+ ts=[t for t in ts if max(t)<n];locked=set()
+ def crossing(a,b,c,d):
+  if len({a,b,c,d})<4:return False
+  return cross(q[b]-q[a],q[c]-q[a])*cross(q[b]-q[a],q[d]-q[a]) < -1e-8 and cross(q[d]-q[c],q[a]-q[c])*cross(q[d]-q[c],q[b]-q[c]) < -1e-8
+ for a,b in constraints:
+  target=tuple(sorted((a,b)))
+  for iteration in range(2000):
+   edges={}
+   for ti,t in enumerate(ts):
+    for c,d in zip(t,t[1:]+t[:1]):edges.setdefault(tuple(sorted((c,d))),[]).append(ti)
+   if target in edges:locked.add(target);break
+   candidates=[(e,owners) for e,owners in edges.items() if len(owners)==2 and e not in locked and crossing(a,b,*e)]
+   progress=False
+   for (c,d),(t1,t2) in candidates:
+    e=next(v for v in ts[t1] if v not in [c,d]);f=next(v for v in ts[t2] if v not in [c,d])
+    if not crossing(c,d,e,f):continue
+    if any(crossing(e,f,*old) for old in locked):continue
+    ts[t1]=oriented((e,f,c));ts[t2]=oriented((f,e,d));progress=True;break
+   assert progress,('Cannot constrain',target,candidates)
+  else:raise RuntimeError(('edge flip limit',target))
+ edges={tuple(sorted((a,b))) for t in ts for a,b in zip(t,t[1:]+t[:1])}
+ assert all(tuple(sorted(e)) in edges for e in constraints)
+ return ts
+
+def raster_pixels(source,oldels,tex,PC,PR,lo,density,size):
+ canvas=np.zeros((int(size[1]),int(size[0]),4),np.uint8)
+ for w in source:
+  pts=np.array(w['points']);q=((pts-PC)@PR[:,:2]-lo)*density
+  matrix=np.linalg.inv(np.c_[q,np.ones(3)].T)
+  xmin,ymin=np.maximum(0,np.floor(q.min(0)).astype(int));xmax,ymax=np.minimum(size-1,np.ceil(q.max(0)).astype(int))
+  if xmin>xmax or ymin>ymax:continue
+  yy,xx=np.mgrid[ymin:ymax+1,xmin:xmax+1];bary=np.stack([xx+.5,yy+.5,np.ones_like(xx)],-1)@matrix.T;mask=(bary>=-.015).all(-1)
+  e=oldels[w['uuid']];c,h,R=obb(e);a,u,v=face_frame('south',h);local=(pts-c)@R;frac=np.stack([(local-a)@u/(u@u),(local-a)@v/(v@v)],1)
+  f=e['faces']['south'];uv=np.array(f['uv']);sample=bary@(uv[:2]+frac*(uv[2:]-uv[:2]));im=tex[f['texture']]
+  pixel=im[np.clip(np.floor(sample[:,:,1]).astype(int),0,im.shape[0]-1),np.clip(np.floor(sample[:,:,0]).astype(int),0,im.shape[1]-1)]
+  dest=canvas[ymin:ymax+1,xmin:xmax+1];mask&=pixel[:,:,3]>dest[:,:,3];dest[mask]=pixel[mask]
+ return canvas
+
+def rebuild(W,m,new,planes,segments,rigid,oldcfg,field):
+ ROOT=W.parents[1];meta=json.loads((ROOT/'制作过程/卡莉果检查/材质分区.json').read_text('utf8'))
+ src=np.load(ROOT/'制作过程/卡莉果检查/原版全坐标.npz');sv=src['v'];st=src['tr']
+ oldmodel=json.loads((W.parent/'卡莉果_c4901/动作绑定.bbmodel').read_text('utf8'));oldels={e['uuid']:e for e in oldmodel['elements']}
+ tex=[np.array(Image.open(io.BytesIO(base64.b64decode(t['source'].split(',')[1]))).convert('RGBA')) for t in oldmodel['textures']]
+ uid=lambda s:str(uuid.uuid5(uuid.NAMESPACE_URL,'caligo-full-membrane-v2/'+s))
+ mapping={meta['wingmeta'][w['original_uuid']]['wi']:w['group'] for w in oldcfg['wings']}
+ oldwingids={w['uuid'] for w in planes if w['kind']=='翼膜'}
+ new=[e for e in new if e['uuid'] not in oldwingids];planes=[w for w in planes if w['kind']!='翼膜'];byid={e['uuid']:e for e in new}
+ caps={r['group']:r for r in rigid if '实测翼腕关节' in r['name']};attached=[];cap_support={};atlas=Image.new('RGBA',(1024,1024));debug=Image.new('RGB',(1024,1024),(32,38,47));texture_index=len(m['textures']);reports=[]
+ for wi,group in sorted(mapping.items()):
+  wr=meta['wingrecords'][wi];PC=np.array(wr['C']);PR=np.array(wr['R']);source=[w for w in oldcfg['wings'] if w['group']==group]
+  shaft=[s for s in segments if s['group']==group]
+  main=sorted([s for s in shaft if '实测承重翼骨' in s['name']],key=lambda s:int(re.search(r'翼骨_(\d+)',s['name'])[1]))
+  # Remove the tiny backtracking terminal segment from the measured leading edge.
+  if main[-1]['length']<12:
+   last=main.pop();segments.remove(last);new.remove(byid[last['uuid']]);shaft.remove(last)
+  nodes=[np.array(main[0]['points'][0])]
+  for i,s in enumerate(main):nodes.append((np.array(s['points'][1])+main[i+1]['points'][0])/2 if i+1<len(main) else np.array(s['points'][1]))
+  bindings={};constraints=[]
+  for i,s in enumerate(main):bindings[s['uuid']]=(i,i+1);constraints.append((i,i+1))
+  rays=[]
+  for digit in range(4):
+   ray=sorted([s for s in shaft if re.search(r'弯曲翼指(?:根|尖)_'+str(digit)+r'_',s['name'])],key=lambda s:'翼指尖' in s['name'])
+   assert len(ray)==2
+   rays.append(ray)
+  wrist=np.mean([r[0]['points'][0] for r in rays],0);wristidx=int(np.argmin(np.linalg.norm(np.array(nodes)-wrist,axis=1)))
+  for ray in rays:
+   mid=(np.array(ray[0]['points'][1])+ray[1]['points'][0])/2;end=np.array(ray[1]['points'][1]);mi=len(nodes);nodes.extend([mid,end])
+   rootidx=wristidx
+   # A former straight finger root crossed outside the curved leading edge.
+   # Seat that branch at the actual leading-edge joint instead of crossing the membrane boundary.
+   for _ in range(len(main)):
+    a=(nodes[rootidx]-PC)@PR[:,:2];b=(mid-PC)@PR[:,:2];hits=[]
+    for k in range(len(main)):
+     if rootidx in [k,k+1]:continue
+     c=(nodes[k]-PC)@PR[:,:2];d=(nodes[k+1]-PC)@PR[:,:2]
+     if cross(b-a,c-a)*cross(b-a,d-a)<-1e-8 and cross(d-c,a-c)*cross(d-c,b-c)<-1e-8:hits.append(k)
+    if not hits:break
+    rootidx=max(hits)
+   bindings[ray[0]['uuid']]=(rootidx,mi);bindings[ray[1]['uuid']]=(mi,mi+1);constraints.extend([(rootidx,mi),(mi,mi+1)])
+  nodeanchors=[field(p,group) for p in nodes];memanchors=[None]*len(nodes)
+  for s in shaft:
+   aa,bb=bindings[s['uuid']];a,b=nodes[aa],nodes[bb];c=(a+b)/2;y=b-a;L=np.linalg.norm(y);y/=L;x=np.array(s['R'])[:,0];x-=y*(x@y);x/=np.linalg.norm(x);R=np.column_stack([x,y,np.cross(x,y)])
+   e=byid[s['uuid']];h=(np.array(e['to'])-e['from'])/2;h[1]=L/2+min(.65,min(h[0],h[2])*.14)
+   e.update(origin=c.tolist(),**{'from':(c-h).tolist(),'to':(c+h).tolist(),'rotation':euler_zyx(R)})
+   s.update(center=c.tolist(),R=R.tolist(),length=float(L),points=[a.tolist(),b.tolist()],anchors=[copy.deepcopy(nodeanchors[aa]),copy.deepcopy(nodeanchors[bb])],axis_anchor=field(c,group))
+   for ni in [aa,bb]:
+    if memanchors[ni] is None:memanchors[ni]={'segment_uuid':s['uuid'],'indices':[],'weights':[]}
+  cap=caps[group];cc=obb(byid[cap['uuid']])[0];support=min(shaft,key=lambda s:np.linalg.norm(np.array(s['center'])-cc))['uuid'];attached.append({**cap,'segment_uuid':support});cap_support[group]=(cc,support)
+  sourcepts=sv[np.unique(st[wr['indices']])];qsrc=(sourcepts-PC)@PR
+  oldpts=np.concatenate([w['points'] for w in source]);allxy=np.vstack([(oldpts-PC)@PR[:,:2],qsrc[:,:2],(np.array(nodes)-PC)@PR[:,:2]])
+  lo=allxy.min(0)-5;hi=allxy.max(0)+5
+  for q in [lo,[hi[0],lo[1]],hi,[lo[0],hi[1]]]:
+   q=np.array(q);dist=((qsrc[:,:2]-q)**2).sum(1);ii=np.argpartition(dist,7)[:8];height=np.average(qsrc[ii,2],weights=1/np.maximum(dist[ii],.1));p=PC+PR@np.r_[q,height];nodes.append(p);memanchors.append(field(p,group))
+  nodes=np.array(nodes);xy=(nodes-PC)@PR[:,:2]
+  (W/f'布线节点_{wi}.json').write_text(json.dumps({'xy':xy.tolist(),'constraints':constraints},indent=2),'utf8')
+  triangles=triangulate(xy,constraints)
+  assert len(triangles)<=48,(group,len(nodes),len(triangles))
+  density=min(.5,500/max(hi-lo));size=np.ceil((hi-lo)*density).astype(int)+1
+  canvas=raster_pixels(source,oldels,tex,PC,PR,lo,density,size)
+  # The alpha silhouette comes from the entire original wing surface, not separate old card islands.
+  maskim=Image.new('L',tuple(size));draw=ImageDraw.Draw(maskim);sourceuv=((sv-PC)@PR[:,:2]-lo)*density
+  for tri in st[wr['indices']]:draw.polygon([tuple(p) for p in sourceuv[tri]],fill=255)
+  maskim=maskim.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3));bone_mask=Image.new('L',tuple(size));bd=ImageDraw.Draw(bone_mask)
+  for a,b in constraints:bd.line([tuple((xy[a]-lo)*density),tuple((xy[b]-lo)*density)],fill=255,width=3)
+  source_mask=np.array(maskim)>0
+  # Join every outlying shaft pixel back to the complete original membrane.
+  # Merely painting a thin line on a floating shaft leaves a wedge-shaped hole beside it.
+  fillmask=Image.fromarray(np.maximum(np.array(maskim),np.array(bone_mask)));fd=ImageDraw.Draw(fillmask);solid=np.argwhere(source_mask)
+  for y,x in np.argwhere((np.array(bone_mask)>0)&~source_mask):
+   dist=((solid-[y,x])**2).sum(1);j=int(dist.argmin());yy,xx=solid[j]
+   fd.line([(int(x),int(y)),(int(xx),int(yy))],fill=255,width=3)
+  mask=np.array(fillmask)>0
+  # Any enclosed transparent region between shaft and membrane is an accidental seam.
+  from collections import deque
+  outside=np.zeros_like(mask);queue=deque()
+  for y,x in [(y,x) for y in [0,mask.shape[0]-1] for x in range(mask.shape[1])]+[(y,x) for x in [0,mask.shape[1]-1] for y in range(mask.shape[0])]:
+   if not mask[y,x] and not outside[y,x]:outside[y,x]=True;queue.append((y,x))
+  while queue:
+   y,x=queue.popleft()
+   for yy,xx in [(y-1,x),(y+1,x),(y,x-1),(y,x+1)]:
+    if 0<=yy<mask.shape[0] and 0<=xx<mask.shape[1] and not mask[yy,xx] and not outside[yy,xx]:outside[yy,xx]=True;queue.append((yy,xx))
+  mask|=~outside
+  known=canvas[:,:,3]>0;source_area=int(source_mask.sum());missing=int((mask&~known).sum())
+  colors=canvas[:,:,:3].copy();valid=known.copy()
+  for iteration in range(max(size)):
+   if not (mask&~valid).any():break
+   prev=valid.copy();newcol=colors.copy();newvalid=valid.copy()
+   for dy,dx in [(0,1),(0,-1),(1,0),(-1,0)]:
+    shifted=np.roll(prev,(dy,dx),(0,1));vals=np.roll(colors,(dy,dx),(0,1))
+    if dy==1:shifted[0]=False
+    if dy==-1:shifted[-1]=False
+    if dx==1:shifted[:,0]=False
+    if dx==-1:shifted[:,-1]=False
+    fill=~newvalid&shifted;newcol[fill]=vals[fill];newvalid[fill]=True
+   colors=newcol;valid=newvalid
+  assert not (mask&~valid).any()
+  canvas[:,:,:3]=colors;canvas[:,:,3]=np.where(mask,255,0)
+  ax=wi%2*512+2;ay=wi//2*512+2;atlas.paste(Image.fromarray(canvas),(ax,ay))
+  pic=Image.fromarray(canvas).convert('RGB');dd=ImageDraw.Draw(pic)
+  for t in triangles:dd.polygon([tuple((xy[k]-lo)*density) for k in t],outline=(70,140,175))
+  for a,b in constraints:dd.line([tuple((xy[a]-lo)*density),tuple((xy[b]-lo)*density)],fill=(255,170,60),width=2)
+  debug.paste(pic,(ax,ay))
+  for j,tri in enumerate(triangles):
+   pts=nodes[list(tri)];c=pts.mean(0);x=pts[1]-pts[0];x/=np.linalg.norm(x);z=np.cross(x,pts[2]-pts[0]);z/=np.linalg.norm(z);R=np.column_stack([x,np.cross(z,x),z]);local=(pts-c)@R;uvs=(xy[list(tri)]-lo)*density+[ax,ay];ident=uid(group+'/'+str(j));label=group+f'_完整共边翼膜_{j:02}';keys=['a','b','c']
+   new.append({'type':'mesh','name':label,'uuid':ident,'origin':c.tolist(),'rotation':[0,0,0],'visibility':True,'export':True,'vertices':{k:(p-c).tolist() for k,p in zip(keys,pts)},'faces':{'surface':{'vertices':keys,'uv':{k:uv.tolist() for k,uv in zip(keys,uvs)},'texture':texture_index}}})
+   planes.append({'uuid':ident,'name':label,'group':'翼膜','kind':'翼膜','parent_source_index':0,'center':c.tolist(),'R':R.tolist(),'points':pts.tolist(),'anchors':[copy.deepcopy(memanchors[i]) for i in tri],'fit_inverse':np.linalg.inv(np.c_[local[:,:2],np.ones(3)]).tolist(),'outer_uuid':uid(ident+'/deform'),'inner_uuid':uid(ident+'/axes'),'shared_keys':[[wi,int(i)] for i in tri]})
+  edges={}
+  for t in triangles:
+   for a,b in zip(t,t[1:]+t[:1]):edges[tuple(sorted((a,b)))]=edges.get(tuple(sorted((a,b))),0)+1
+  boundary=[e for e,n in edges.items() if n==1]
+  assert len(boundary)==4 and all(n<=2 for n in edges.values())
+  reports.append({'wing':group,'wing_index':wi,'vertices':len(nodes),'triangles':len(triangles),'shaft_constraints':len(constraints),'all_shaft_constraints_are_mesh_edges':True,'boundary_edges':len(boundary),'internal_open_edges':0,'original_surface_pixels':source_area,'old_card_alpha_missing_pixels_restored':missing,'source_surface_coverage':float((mask&(np.array(maskim)>0)).sum()/source_area),'nodes':nodes.tolist(),'constraints':constraints,'constraint_supports':[{'edge':list(edge),'segment_uuid':sid} for sid,edge in bindings.items()]})
+ for r in rigid:
+  if r['group']!='翼腕尖角':continue
+  c=obb(byid[r['uuid']])[0];g=min(cap_support,key=lambda g:np.linalg.norm(c-cap_support[g][0]));attached.append({**r,'segment_uuid':cap_support[g][1]})
+ aids={a['uuid'] for a in attached};rigid=[r for r in rigid if r['uuid'] not in aids]
+ bio=io.BytesIO();atlas.save(bio,format='PNG',optimize=True);m['textures'].append({'uuid':uid('atlas'),'id':str(texture_index),'name':'四翼完整共边_原像素统一图集','width':1024,'height':1024,'uv_width':1024,'uv_height':1024,'render_sides':'double','source':'data:image/png;base64,'+base64.b64encode(bio.getvalue()).decode()})
+ atlas.save(W/'重建翼膜图集.png');debug.save(W/'重建翼膜拓扑.png');(W/'整翼重建核验.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2),'utf8')
+ return new,planes,rigid,attached

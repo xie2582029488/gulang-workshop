@@ -1,0 +1,46 @@
+{
+  "schema": "architecture-material-palette/1",
+  "palettes": [
+    {
+      "id": "gray-roof-warm-timber",
+      "name": "灰屋面、浅色薄檐和暖木构架",
+      "target_minecraft": "1.20.1",
+      "scope": "需要较薄的檐口边缘，且近景能看清水平砖缝的屋面样段。按建筑尺度调整纹理和明暗。",
+      "roles": {
+        "roof": [
+          "minecraft:stone_bricks",
+          "minecraft:stone_brick_stairs",
+          "minecraft:stone_brick_slab"
+        ],
+        "eave": [
+          "minecraft:smooth_stone_slab"
+        ],
+        "timber": [
+          "minecraft:oak_log",
+          "minecraft:oak_planks",
+          "minecraft:oak_stairs",
+          "minecraft:oak_slab"
+        ]
+      },
+      "roof_family_candidates": [
+        {
+          "family": "stone_bricks",
+          "inspect": "距檐口数格观察台阶踏面与立面，检查水平砖缝是否打断瓦沟。"
+        },
+        {
+          "family": "stone",
+          "inspect": "从远处检查连续灰面是否仍能读出上下瓦垄。"
+        },
+        {
+          "family": "polished_andesite",
+          "inspect": "从斜上方检查方形拼缝在相邻楼梯与半砖间的尺度。"
+        }
+      ],
+      "view_checks": {
+        "roof": "如需三种形状连续铺设，查询族的 full、stairs、slab，在正坡、转角和收边样段确定每块的状态。",
+        "eave": "从檐下和山面看半砖底面与侧边，检查檐口厚度以及与木构的阴影分界。",
+        "timber": "柱身看侧纹，横梁看侧纹和两端端纹。梁端显露的位置按实际轴向查 end。"
+      }
+    }
+  ]
+}

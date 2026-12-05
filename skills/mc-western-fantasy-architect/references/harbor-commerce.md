@@ -1,0 +1,35 @@
+# Working harbors and market squares
+
+Sight the lantern from the mouth of the channel. On shore, trace a porter’s route from the landing past the mill door to a market counter. Keep one clear view of the wheel and its water supply from that route. Dimensions below are working choices for the kit. All three builders accept `style="medieval"` or `"elven"`, `palette` and `seed`. [Builder library](../scripts/fantasy_kit.py)
+
+## Quay and lighthouse
+
+Let W be the Y coordinate of the surface water blocks in the channel. Set the quay’s paving blocks at W+1, so a walker’s feet stand at W+2. Carry the retaining face down to the bed. Give a boat landing a ladder or steps cut into the quay face. Along the upper quay, reserve three blocks of clear width for goods traffic and group bollards, piles and lanterns along the edge. Continue the same paving level across the bridge landings.
+
+`build_harbor_lighthouse(radius=6, shaft_height=20)` has a plinth at Y=0–2. Set local W=1 and meet its south approach at feet `(0,3,8)`. The shaft is 13 blocks across at Y=3–8, 11 at Y=9–15 and 9 at Y=16–21, before projecting trim. Carry the colored daymark around the upper stages so a boat approaching from either bank sees it. The spiral reaches the gallery floor at Y=22. Leave a clear circuit around the glazed lamp room and an unobstructed view of the lamp at Y=25 from the channel. At night, check the lantern from the water and the entrance from the quay.
+
+## Mill and millrace
+
+`build_waterwheel_mill(width=17, depth=19, wheel_radius=5)` places its floor at Y=0. Set local W=−1. The race runs north–south along the east wall. From the bank, sight along the axle through the outer bearing, both wheel rims, the wall and the drive inside. The default wheel faces lie at X=18 and 20, centered at Y=4, Z=9. The race bed sits at Y=−2 at the ends and drops to −3 under the wheel, leaving one block of water below the lowest paddle. Keep the upper sweep clear of eaves and rails. Join water and bed at both ends of the race and retain a dry service walk beside the house.
+
+The default south doorway is at feet `(8,1,18)`. Reserve the aisle at `(12,1,12)` along the south side of the millstones. The two-wide west stair reaches the grain loft at feet `(2,7,8)`. A ladder at X=5, Z=`depth-5` serves the sack cellar. Before pasting into solid ground, clear X=5–9, Y=−3 to −1 and Z=`depth-9` through `depth-4` inside its stone shell. Hang a light from a beam beside the stones, keeping at least three clear blocks above each interior service step and landing and four through framed portals.
+
+## Market square
+
+`build_market_square(width=31, depth=29, centerpiece="well")` places four road entrances at the midpoints of its edges, with paving at Y=0. Center a `well`, `fountain` or `cross` at `(15,0,14)`. Keep three blocks clear through the street entrances. Wrap a three-block-wide square walk around the centerpiece, with the inside edge four blocks from its center. Run the stall counters beyond this loop. Walk past each counter front, then enter the traders’ side from the back. Leave turning space at the stall ends for a porter bringing stock off the quay.
+
+Set the counters below eye height and group their stock by trade. Mount cloth on narrow timber posts, step the canopy over the counter and put fixtures under its eaves or on aisle-side brackets. Keep the center visible between neighboring awnings. For the Elven harbor, carry pale stone from quay to square, mark the lighthouse in dark prismarine and use sea lanterns at the beacon. The medieval tower uses a red terracotta daymark and an ochre froglight. [Palette roles](palettes.md)
+
+For a shared W=0, lower the lighthouse by one block and raise the mill and market by one. All three approaches now have feet at Y=2. The training repository’s `forge/runs/harbor_commerce/build_showcase.py` uses this alignment with a 26-block lighthouse shaft. The square’s north entrance faces the mill door. Cross the quay bridge and climb the spiral stair to the gallery.
+
+## Tutorial evidence
+
+The five tutorials run 2 h 24 min 37 s in total. The training repository stores decoded frames by video ID under `forge/datasets/videos/harbor-commerce/`. Within that directory, `9-WB9sv4raw/spoken-excerpt.en.vtt` and `R4AcQuYusH0/speech-excerpts.en.vtt` contain local transcriptions of BlueNerd’s lamp-room detail and Spudetti’s market layout. The waterline and awning-material instructions appear on screen.
+
+| Tutorial | Construction evidence |
+| --- | --- |
+| BlueNerd · Medieval Lighthouse | Masonry ribs end in successive setbacks. At a lamp-room corner the builder calls for two spruce fences between cobblestone walls. The light shows through the dark grille. A railed waterside landing rests on exposed beam ends. [Ribs 09:40](https://www.youtube.com/watch?v=9-WB9sv4raw&t=580s) · [Spoken corner detail 31:13](https://www.youtube.com/watch?v=9-WB9sv4raw&t=1873s) · [Light 31:25](https://www.youtube.com/watch?v=9-WB9sv4raw&t=1885s) · [Landing 53:10](https://www.youtube.com/watch?v=9-WB9sv4raw&t=3190s) |
+| NeatCraft · Medieval Lighthouse | A narrower pale shaft leaves a gallery around it with trapdoor rails and corner lanterns. A dark slab hood shades the doorway. Inside, a wall ladder fits beside the cartography table. [Gallery 06:00](https://www.youtube.com/watch?v=SZi8M5Ro-co&t=360s) · [Ladder 12:45](https://www.youtube.com/watch?v=SZi8M5Ro-co&t=765s) |
+| NeatCraft · Medieval Watermill | An on-screen instruction brings three staggered stone-brick columns up to water level. Two timber crosses share an axle perpendicular to the quay. Water separates the bottom blade from the gravel, and oak slabs span the two darker rims to form the paddles. [Waterline 00:24](https://www.youtube.com/watch?v=1ssrRDuXfKk&t=24s) · [Axle 04:13](https://www.youtube.com/watch?v=1ssrRDuXfKk&t=253s) · [Bed clearance 06:55](https://www.youtube.com/watch?v=1ssrRDuXfKk&t=415s) · [Paddle 07:00](https://www.youtube.com/watch?v=1ssrRDuXfKk&t=420s) |
+| Spudetti · Medieval Village Marketplace | The creator describes picking a meeting point and linking the district entrances to it with bending paths. A paved strip passes between the tree’s stepped plinth and the counters. A helmet and a potion on the fascias identify two trades. [Spoken layout 00:53](https://www.youtube.com/watch?v=R4AcQuYusH0&t=53s) · [Plan 02:40](https://www.youtube.com/watch?v=R4AcQuYusH0&t=160s) · [Aisle 12:00](https://www.youtube.com/watch?v=R4AcQuYusH0&t=720s) · [Signs 13:20](https://www.youtube.com/watch?v=R4AcQuYusH0&t=800s) |
+| Kai1907 · Medieval Market Stalls | An on-screen material note offers white wool or quartz for a light stripe. Fence posts rise from short stone-wall feet at the timber counter. On a larger booth two strips of red cloth run inside projecting wooden eaves. [Material cue 02:00](https://www.youtube.com/watch?v=CuTWCpM4ABE&t=120s) · [Post feet 02:40](https://www.youtube.com/watch?v=CuTWCpM4ABE&t=160s) · [Awning 08:58](https://www.youtube.com/watch?v=CuTWCpM4ABE&t=538s) |

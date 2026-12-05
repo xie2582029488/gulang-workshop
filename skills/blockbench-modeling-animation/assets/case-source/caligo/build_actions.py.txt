@@ -1,0 +1,118 @@
+import action_cache
+from pathlib import Path
+import json,sys,copy,uuid,math,time,hashlib
+import numpy as np
+from motion_math import *
+W=Path(__file__).resolve().parent;ROOT=W.parents[1];BASE=W.parents[3];OUT=ROOT/'02_动作成品/卡莉果_c4901_翼膜重建';OUT.mkdir(parents=True,exist_ok=True)
+for n in ['01_完整工程','02_逐动作检查','03_说明与核验','04_动作预览']:(OUT/n).mkdir(exist_ok=True)
+cache=W/'动作缓存';cache.mkdir(exist_ok=True);samples=W/'回放样本';samples.mkdir(exist_ok=True)
+sys.path.insert(0,str(BASE/'skill/weapon-mesh-to-cube/scripts'));from cube_math import obb
+cfg=json.loads((W/'绑定配置.json').read_text('utf8'));base=json.loads((W/'动作绑定.bbmodel').read_text('utf8'));OLD=W.parent/'卡莉果_c4901';mf=json.loads((OLD/'源动作30FPS/manifest.json').read_text('utf8'));sk=json.loads((OLD/'源动作30FPS/skeleton.json').read_text('utf8'));rest=np.array(sk['rest']);rp=np.array(cfg['source_bind_p']);rr=np.array(cfg['source_bind_r']);offset=np.array(cfg['offset']);selected=cfg['source_selected'];N=len(cfg['names']);P=np.array(cfg['bind_points']);SP=sk['parents'];tp=cfg['parents'];source_count=len(selected)
+segment_lookup={s['uuid']:s for s in cfg['segments']}
+wing_topology=json.loads((W/'整翼重建核验.json').read_text('utf8'))
+
+def load(c):
+ a=np.fromfile(OLD/'源动作30FPS'/(c['id']+'.bin'),'<f4').astype(float).reshape(c['frames'],-1);return a[:,:-4].reshape(c['frames'],len(SP),10),a[:,-4:]
+idle=next(c for c in mf['clips'] if c['id']=='a000_000020');idledata,_=load(idle)
+def deform(points,anchors,wp,delta):
+ out=[]
+ for point,anchor in zip(points,anchors):
+  if 'segment_uuid' in anchor:
+   i=segment_lookup[anchor['segment_uuid']]['target_inner'];out.append(np.einsum('fij,j->fi',wm[:,i],np.array(point)-P[i])+globals()['wp'][:,i]);continue
+  ids=anchor['indices'];w=np.array(anchor['weights']);v=np.einsum('fbij,bj->fbi',delta[:,ids],np.array(point)-rp[ids])+wp[:,ids];out.append(np.einsum('fbi,b->fi',v,w))
+ return np.stack(out,1)
+def svd_plane(A):
+ U,S,Vt=np.linalg.svd(A,full_matrices=False);negative=np.linalg.det(Vt)<0;U[negative,:,1]*=-1;Vt[negative,1,:]*=-1
+ angle=np.arctan2(Vt[:,1,0],Vt[:,0,0]);smooth=np.unwrap(angle,period=np.pi/2);smooth-=round(smooth[0]/(np.pi/2))*(np.pi/2);j=np.round((angle-smooth)/(np.pi/2)).astype(int)%4
+ choices=np.array([[[1,0],[0,1]],[[0,-1],[1,0]],[[-1,0],[0,-1]],[[0,1],[-1,0]]]);Q=choices[j];U=U@Q;Vt=Q.transpose(0,2,1)@Vt;S[j%2==1]=S[j%2==1,::-1];outer=np.concatenate([U,np.cross(U[:,:,0],U[:,:,1])[:,:,None]],axis=2);inner=np.broadcast_to(np.eye(3),(len(A),3,3)).copy();inner[:,:2,:2]=Vt;return outer,np.c_[S,np.ones(len(A))],inner
+def serialize_channel(ch,values,times):
+ default=1 if ch=='scale' else 0
+ if abs(values-default).max()<2e-5:return [],0.
+ if abs(values-values[0]).max()<1e-5:keep=[0];err=0.
+ else:
+  tight='--tight' in sys.argv;tol=(.001 if ch=='rotation' else (.000005 if ch=='scale' else .00005)) if tight else (.006 if ch=='rotation' else (.00002 if ch=='scale' else .0003));keep,err=reduce(values,times,ch=='rotation',tol)
+ return [{'channel':ch,'time':float(times[j]),'interpolation':'linear','data_points':[dict(zip('xyz',[format(float(v),'.7f') for v in values[j]]))]} for j in keep],err
+elements={e['uuid']:e for e in base['elements']};corners={}
+for rec in cfg['rigid']:
+ i=cfg['names'].index(rec['bone']);e=elements[rec['uuid']];c,h,r=obb(e);vs=np.array([[x,y,z] for x in [-1,1] for y in [-1,1] for z in [-1,1]])*h@r.T+c-P[i];corners.setdefault(i,[]).extend(vs.tolist())
+for w in cfg['wings']:
+ i=w['target_inner'];corners[i]=(np.array(w['points'])-P[i]).tolist()
+for w in cfg['segments']:
+ i=w['target_inner'];e=elements[w['uuid']];c,h,r=obb(e);corners[i]=(np.array([[x,y,z] for x in [-1,1] for y in [-1,1] for z in [-1,1]])*h@r.T+c-P[i]).tolist()
+for w in cfg.get('attached',[]):
+ i=w['target_inner'];e=elements[w['uuid']];c,h,r=obb(e);corners.setdefault(i,[]).extend((np.array([[x,y,z] for x in [-1,1] for y in [-1,1] for z in [-1,1]])*h@r.T+c-P[i]).tolist())
+records=[];requested=[a for a in sys.argv[1:] if not a.startswith('--')];clips=[(i,c) for i,c in enumerate(mf['clips']) if not requested or c['id'] in requested]
+for ci,clip in clips:
+ aid=clip['id'];label=aid+('_叠加预览' if clip['blend_hint']!='NORMAL' else '');outpath=OUT/'02_逐动作检查'/f'{ci+1:02}_{label}_30FPS.bbmodel'
+ if '--resume' in sys.argv and (cache/(aid+'_核验.json')).exists() and outpath.exists():continue
+ t0=time.monotonic();data,rm=load(clip);F=len(data);times=np.arange(F)/30;lp=data[:,:,:3].copy();lr=qm(data[:,:,3:7]);additive=clip['blend_hint']!='NORMAL'
+ print('BEGIN',aid,F,'frames',flush=True)
+ if additive:lp+=idledata[0,:,:3];lr=lr@qm(idledata[0,:,3:7])
+ sourcep,sourcer=fk(lp,lr,SP);q=np.zeros((F,4));q[:,1]=np.sin(rm[:,3]/2);q[:,3]=np.cos(rm[:,3]/2);rootr=qm(q)
+ worldp=np.einsum('fij,fbj->fbi',rootr,sourcep*16)+rm[:,None,:3]*16+offset;delta=rootr[:,None]@sourcer@rr.transpose(0,2,1)
+ wp=np.empty((F,N,3));wm=np.empty((F,N,3,3));pr=np.empty((F,N,3));rot=np.empty((F,N,3,3));sc=np.ones((F,N,3));wp[:,:source_count]=worldp[:,selected];wm[:,:source_count]=delta[:,selected]
+ for i,b in enumerate(selected):
+  pa=tp[i]
+  if pa<0:rot[:,i]=wm[:,i];pr[:,i]=wp[:,i]-P[i]
+  else:
+   inv=wm[:,pa].transpose(0,2,1);rot[:,i]=inv@wm[:,i];pr[:,i]=np.einsum('fij,fj->fi',inv,wp[:,i]-wp[:,pa])-(P[i]-P[pa])
+ max_fit=0.
+ for w in cfg['segments']:
+  pts=deform(w['points'],w['anchors'],worldp,delta);C=pts.mean(1);y=pts[:,1]-pts[:,0];length=np.linalg.norm(y,axis=1);y/=length[:,None];r0=np.array(w['R']);a=w['axis_anchor'];axis=np.einsum('fbij,j,b->fi',delta[:,a['indices']],r0[:,0],np.array(a['weights']));axis-=y*np.sum(axis*y,axis=1)[:,None];axis/=np.linalg.norm(axis,axis=1)[:,None];u=np.stack([axis,y,np.cross(axis,y)],2);s=np.ones((F,3));s[:,1]=length/w['length'];outer=w['target_outer'];inner=w['target_inner'];pa=tp[outer];inv=wm[:,pa].transpose(0,2,1)
+  rot[:,outer]=inv@u;pr[:,outer]=np.einsum('fij,fj->fi',inv,C-wp[:,pa])-(P[outer]-P[pa]);sc[:,outer]=s;rot[:,inner]=r0.T;pr[:,inner]=0;wp[:,outer]=C;wp[:,inner]=C;wm[:,outer]=u*s[:,None,:];wm[:,inner]=wm[:,outer]@r0.T
+  pred=np.einsum('fij,vj->fvi',wm[:,inner],np.array(w['points'])-P[inner])+C[:,None];max_fit=max(max_fit,float(np.linalg.norm(pred-pts,axis=-1).max()))
+ for w in cfg['wings']:
+  pts=deform(w['points'],w['anchors'],worldp,delta);coef=np.einsum('ij,fjk->fik',np.array(w['fit_inverse']),pts);A=coef[:,:2,:].transpose(0,2,1);C=coef[:,2,:];u,s,vt=svd_plane(A);r0=np.array(w['R']);outer=w['target_outer'];inner=w['target_inner'];pa=tp[outer];inv=wm[:,pa].transpose(0,2,1)
+  rot[:,outer]=inv@u;pr[:,outer]=np.einsum('fij,fj->fi',inv,C-wp[:,pa])-(P[outer]-P[pa]);sc[:,outer]=s;rot[:,inner]=vt@r0.T;pr[:,inner]=0;wp[:,outer]=C;wp[:,inner]=C;wm[:,outer]=u*s[:,None,:];wm[:,inner]=wm[:,outer]@rot[:,inner]
+  predicted=np.einsum('fij,vj->fvi',wm[:,inner],np.array(w['points'])-P[inner])+C[:,None];max_fit=max(max_fit,float(np.linalg.norm(predicted-pts,axis=-1).max()))
+ assert max_fit<.002,(aid,max_fit)
+ print('POSES',aid,round(time.monotonic()-t0,1),flush=True)
+ angles=np.stack([eulers(rot[:,i]) for i in range(N)],1);anim={'name':label,'uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,'caligo-animation/'+aid)),'loop':'loop' if aid=='a000_000020' else 'once','override':False,'length':(F-1)/30,'snapping':30,'animators':{}}
+ counts=0;errors={'rotation':0.,'position':0.,'scale':0.};raw=0
+ evp=np.empty_like(pr);evr=np.empty_like(rot);evs=np.empty_like(sc)
+ for i,name in enumerate(cfg['names']):
+  keys=[]
+  for ch,values in [('rotation',angles[:,i]),('position',pr[:,i]),('scale',sc[:,i])]:
+   ks,err=serialize_channel(ch,values,times);keys.extend(ks);errors[ch]=max(errors[ch],err);raw+=F if ks else 0
+   if ch=='rotation':evr[:,i]=evaluate(ks,times,True)
+   elif ch=='position':evp[:,i]=evaluate(ks,times,False)+(P[i] if tp[i]<0 else P[i]-P[tp[i]])
+   else:evs[:,i]=evaluate(ks,times,False) if ks else 1
+  if keys:anim['animators'][cfg['groups'][name]]={'name':name,'type':'bone','quaternion_interpolation':True,'keyframes':keys};counts+=len(keys)
+ ep,em=fk(evp,evr*evs[:,:,None,:],tp);joint=float(np.linalg.norm(ep-wp,axis=-1).max());vert=0.
+ print('KEYS',aid,round(time.monotonic()-t0,1),flush=True)
+ for i,vs in corners.items():
+  diff=np.einsum('fij,vj->fvi',em[:,i]-wm[:,i],np.array(vs))+(ep[:,i]-wp[:,i])[:,None];vert=max(vert,float(np.linalg.norm(diff,axis=-1).max()))
+ # Compression must stay below a fraction of the original low-res body texel.
+ assert joint<.25 and vert<.3,(aid,joint,vert)
+ seam_groups={};segment_groups={};shaft_gap=0.;wing_nodes={}
+ for w in cfg['wings']:
+  i=w['target_inner'];actual=np.einsum('fij,vj->fvi',em[:,i],np.array(w['points'])-P[i])+ep[:,i,None,:]
+  for j,p in enumerate(w['points']):seam_groups.setdefault((w['group'],*np.round(p,5)),[]).append(actual[:,j])
+  if w['kind']=='翼膜':
+   for j,k in enumerate(w['shared_keys']):wing_nodes.setdefault(tuple(k),actual[:,j])
+  for j,anchor in enumerate(w['anchors']):
+   if 'segment_uuid' not in anchor:continue
+   si=segment_lookup[anchor['segment_uuid']]['target_inner'];support=np.einsum('fij,j->fi',em[:,si],np.array(w['points'][j])-P[si])+ep[:,si];shaft_gap=max(shaft_gap,float(np.linalg.norm(actual[:,j]-support,axis=1).max()))
+ whole_shaft_gap=0.
+ for wing in wing_topology:
+  wi=wing['wing_index']
+  for edge in wing['constraint_supports']:
+   s=segment_lookup[edge['segment_uuid']];si=s['target_inner'];a,b=edge['edge']
+   for fraction in [0.,.25,.5,.75,1.]:
+    rest=np.array(s['points'][0])*(1-fraction)+np.array(s['points'][1])*fraction
+    bone=np.einsum('fij,j->fi',em[:,si],rest-P[si])+ep[:,si]
+    surface=wing_nodes[(wi,a)]*(1-fraction)+wing_nodes[(wi,b)]*fraction
+    whole_shaft_gap=max(whole_shaft_gap,float(np.linalg.norm(surface-bone,axis=1).max()))
+ assert whole_shaft_gap<.16,(aid,'full length membrane to shaft gap',whole_shaft_gap)
+ for w in cfg['segments']:
+  i=w['target_inner'];actual=np.einsum('fij,vj->fvi',em[:,i],np.array(w['points'])-P[i])+ep[:,i,None,:]
+  for j,p in enumerate(w['points']):segment_groups.setdefault((w['group'],*np.round(p,5)),[]).append(actual[:,j])
+ def maxgap(groups):return max((float(np.linalg.norm(x-ps[0],axis=1).max()) for ps in groups.values() for x in ps[1:]),default=0.)
+ seam_error=maxgap(seam_groups);endpoint_error=maxgap(segment_groups)
+ assert seam_error<.16 and endpoint_error<.16,(aid,'shared seams',seam_error,endpoint_error)
+ assert shaft_gap<.16,(aid,'wing to shaft attachment',shaft_gap)
+ speed=np.linalg.norm(np.diff(wp[:,cfg['names'].index('Head')]-wp[:,0],axis=0),axis=1);hero=int(speed.argmax())+1 if len(speed) else 0;frames=sorted(set([0,F//4,F//2,F*3//4,F-1,hero]));np.savez_compressed(samples/(aid+'.npz'),frames=frames,positions=ep[frames],matrices=em[frames])
+ if aid in ['a000_003000','a000_000020','a000_003010']:np.savez_compressed(samples/(aid+'_full.npz'),positions=ep.astype('float32'),matrices=em.astype('float32'))
+ part=dict(base);part['name']='卡莉果_'+label+'_30FPS';part['animations']=[anim];outpath.write_text(json.dumps(part,ensure_ascii=False,separators=(',',':')),'utf8');action_cache.write(cache/(aid+'.json'),anim)
+ rec={**clip,'name':label,'file':str(outpath),'keyframes':counts,'raw_keyframes':raw,'local_errors':errors,'max_joint_error':joint,'max_corner_error':vert,'membrane_affine_residual':max_fit,'max_shared_surface_gap':seam_error,'max_shared_segment_endpoint_gap':endpoint_error,'max_shaft_attachment_gap':shaft_gap,'max_full_shaft_length_gap':whole_shaft_gap,'geometry_sha256':hashlib.sha256((W/'动作绑定.bbmodel').read_bytes()).hexdigest(),'frames_checked':frames,'hero':hero,'bytes':outpath.stat().st_size,'seconds':time.monotonic()-t0};(cache/(aid+'_核验.json')).write_text(json.dumps(rec,ensure_ascii=False,indent=2),'utf8');records.append(rec);print(aid,'keys',counts,'corner_error',round(vert,4),'seam',round(seam_error,4),'MiB',round(outpath.stat().st_size/1048576,2),'sec',round(rec['seconds'],1),flush=True)
+print('Completed',len(records),'clips',flush=True)

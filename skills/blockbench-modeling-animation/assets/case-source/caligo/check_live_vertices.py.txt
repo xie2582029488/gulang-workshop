@@ -1,0 +1,9 @@
+from pathlib import Path
+import sys,json,numpy as np
+W=Path(__file__).resolve().parent;BASE=W.parents[3];sys.path.insert(0,str(BASE/'委托模型整理/菈妮_c2050_二次元重建/制作过程'));import session as S
+c=json.loads((W/'绑定配置.json').read_text('utf8'));a='a000_003000';r=np.load(W/'回放样本'/(a+'.npz'));fs=r['frames'].tolist();names=c['names'];P=np.array(c['bind_points'])
+code='''(()=>{if(!Project.save_path.endsWith("原生核验窗口.bbmodel"))throw Error("Unexpected project");if(Animation.selected.name!==AID)throw Error("Unexpected action");let out=[];for(const f of FRAMES){Animator.showDefaultPose(true);Timeline.setTime(f/30);Animator.preview();scene.updateMatrixWorld(true);out.push(Object.fromEntries(Mesh.all.map(m=>[m.uuid,Object.values(m.vertices).map(v=>new THREE.Vector3(...v).applyMatrix4(m.mesh.matrixWorld).toArray())])))}return out})()'''.replace('FRAMES',json.dumps(fs)).replace('AID',json.dumps(a));actual=S.ev(code);error=0.
+for s in c['wings']:
+ i=s['target_inner'];expected=np.einsum('fij,vj->fvi',r['matrices'][:,i],np.array(s['points'])-P[i])+r['positions'][:,i,None,:];got=np.array([d[s['uuid']] for d in actual]);error=max(error,float(np.linalg.norm(got-expected,axis=-1).max()))
+assert error<.003,error
+report={'action':a,'frames':fs,'mesh_objects':len(c['wings']),'vertices_per_frame':len(c['wings'])*3,'max_native_world_vertex_error':error};(W/'Mesh实际顶点核验.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),'utf8');print(report)

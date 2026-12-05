@@ -1,0 +1,377 @@
+{
+  "protected_nonfur_elements": 386,
+  "unchanged_cube_count": 482,
+  "root_checks": [
+    {
+      "tuft": "前躯下垂毛0",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "前躯下垂毛1",
+      "previous_gap": 0.30000000000000426,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "前躯下垂毛2",
+      "previous_gap": 0.30000000000000426,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "前躯下垂毛3",
+      "previous_gap": 0.30000000000000426,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "前躯下垂毛4",
+      "previous_gap": 0.30000000000000426,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "前躯下垂毛5",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "侧躯蓬毛-10",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "侧躯蓬毛-11",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "侧躯蓬毛-12",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "侧躯蓬毛-13",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "后躯弯毛-10",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "后躯弯毛-11",
+      "previous_gap": 0.29999999999999716,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "外层卷散-10",
+      "previous_gap": 0.40000000000000036,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "外层卷散-11",
+      "previous_gap": 0.40000000000000036,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "尾侧垂散-10",
+      "previous_gap": 0.39552536884201994,
+      "new_gap": 0,
+      "host": "f54c6e7b-8356-55d5-897e-ebdd95abb64d"
+    },
+    {
+      "tuft": "尾侧垂散-11",
+      "previous_gap": 0.8751418290284793,
+      "new_gap": 0,
+      "host": "09b32d3f-5d78-547c-97a4-eb7ae49b7197"
+    },
+    {
+      "tuft": "尾侧垂散-12",
+      "previous_gap": 0.8767854228461396,
+      "new_gap": 0,
+      "host": "c3370739-ca6f-5746-9b83-bb3ede65b8f4"
+    },
+    {
+      "tuft": "尾侧垂散-13",
+      "previous_gap": 0.0,
+      "new_gap": 0,
+      "host": "71acb1f1-6a13-5149-9f36-d3928e74f4ff"
+    },
+    {
+      "tuft": "尾侧垂散-14",
+      "previous_gap": 0.28818882623830755,
+      "new_gap": 0,
+      "host": "8e885b77-ef20-55e2-90b6-f4b00b5a2cad"
+    },
+    {
+      "tuft": "侧躯蓬毛10",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "侧躯蓬毛11",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "侧躯蓬毛12",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "侧躯蓬毛13",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "后躯弯毛10",
+      "previous_gap": 0.3000000000000007,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "后躯弯毛11",
+      "previous_gap": 0.29999999999999716,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "外层卷散10",
+      "previous_gap": 0.40000000000000036,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "外层卷散11",
+      "previous_gap": 0.40000000000000036,
+      "new_gap": 0,
+      "host": "15bb609c-69ff-5cc8-a9a3-98fde7c4d3dc"
+    },
+    {
+      "tuft": "尾侧垂散10",
+      "previous_gap": 8.881784197001252e-16,
+      "new_gap": 0,
+      "host": "1d920562-bef4-5940-aacc-6aa0b1c69834"
+    },
+    {
+      "tuft": "尾侧垂散11",
+      "previous_gap": 0.0,
+      "new_gap": 0,
+      "host": "09b32d3f-5d78-547c-97a4-eb7ae49b7197"
+    },
+    {
+      "tuft": "尾侧垂散12",
+      "previous_gap": 0.6018544782468818,
+      "new_gap": 0,
+      "host": "c3370739-ca6f-5746-9b83-bb3ede65b8f4"
+    },
+    {
+      "tuft": "尾侧垂散13",
+      "previous_gap": 1.6262003010723336,
+      "new_gap": 0,
+      "host": "71acb1f1-6a13-5149-9f36-d3928e74f4ff"
+    },
+    {
+      "tuft": "尾侧垂散14",
+      "previous_gap": 2.561937722832668,
+      "new_gap": 0,
+      "host": "8e885b77-ef20-55e2-90b6-f4b00b5a2cad"
+    },
+    {
+      "tuft": "尾背弯发0",
+      "previous_gap": 1.3999999999999986,
+      "new_gap": 0,
+      "host": "1d920562-bef4-5940-aacc-6aa0b1c69834"
+    },
+    {
+      "tuft": "尾背弯发1",
+      "previous_gap": 1.4545904838540646,
+      "new_gap": 0,
+      "host": "c3370739-ca6f-5746-9b83-bb3ede65b8f4"
+    },
+    {
+      "tuft": "尾背弯发2",
+      "previous_gap": 1.0547536492697844,
+      "new_gap": 0,
+      "host": "71acb1f1-6a13-5149-9f36-d3928e74f4ff"
+    }
+  ],
+  "dynamic_checks": [
+    {
+      "pose": {
+        "tail2": [
+          0,
+          12,
+          0
+        ],
+        "tail3": [
+          0,
+          10,
+          0
+        ],
+        "tail4": [
+          0,
+          8,
+          0
+        ]
+      },
+      "scale": 0.5,
+      "maxRootSeparation": 2.1683198553528097e-14
+    },
+    {
+      "pose": {
+        "tail2": [
+          0,
+          12,
+          0
+        ],
+        "tail3": [
+          0,
+          10,
+          0
+        ],
+        "tail4": [
+          0,
+          8,
+          0
+        ]
+      },
+      "scale": 1,
+      "maxRootSeparation": 1.0695084443661336e-14
+    },
+    {
+      "pose": {
+        "tail2": [
+          0,
+          -12,
+          0
+        ],
+        "tail3": [
+          0,
+          -10,
+          0
+        ],
+        "tail4": [
+          0,
+          -8,
+          0
+        ]
+      },
+      "scale": 0.5,
+      "maxRootSeparation": 1.640126728885195e-14
+    },
+    {
+      "pose": {
+        "tail2": [
+          0,
+          -12,
+          0
+        ],
+        "tail3": [
+          0,
+          -10,
+          0
+        ],
+        "tail4": [
+          0,
+          -8,
+          0
+        ]
+      },
+      "scale": 1,
+      "maxRootSeparation": 1.475552811121985e-14
+    },
+    {
+      "pose": {
+        "UnderSpine04": [
+          0,
+          10,
+          0
+        ],
+        "UnderSpine05": [
+          0,
+          8,
+          0
+        ]
+      },
+      "scale": 0.5,
+      "maxRootSeparation": 1.432144669219779e-14
+    },
+    {
+      "pose": {
+        "UnderSpine04": [
+          0,
+          10,
+          0
+        ],
+        "UnderSpine05": [
+          0,
+          8,
+          0
+        ]
+      },
+      "scale": 1,
+      "maxRootSeparation": 1.432144669219779e-14
+    },
+    {
+      "pose": {
+        "Head": [
+          0,
+          30,
+          0
+        ]
+      },
+      "scale": 0.5,
+      "maxRootSeparation": 1.432144669219779e-14,
+      "maxHumanHairDrift": 0
+    },
+    {
+      "pose": {
+        "Head": [
+          0,
+          30,
+          0
+        ]
+      },
+      "scale": 1,
+      "maxRootSeparation": 1.432144669219779e-14,
+      "maxHumanHairDrift": 0
+    }
+  ],
+  "pixel_size": 0.6,
+  "measured_faces": 2376,
+  "native_roundtrip": {
+    "uuid": "c876e8f5-9394-6ab1-9c52-c280a297cb49",
+    "cubes": 482,
+    "groups": 125,
+    "saved": true,
+    "texture_errors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "scope": "Static UV and skin mapping; 35 host-attached roots verified in eight pose samples. Not exhaustive source animation retargeting or arbitrary-pose intersection proof."
+}

@@ -1,0 +1,123 @@
+{
+  "name": "Woodland elven hall in birch, oak and verdigris",
+  "mc_version": "1.21.4",
+  "roles": {
+    "foundation": {
+      "minecraft:mossy_stone_bricks": 2,
+      "minecraft:stone_bricks": 5,
+      "minecraft:andesite": 2
+    },
+    "plinth_cap": {
+      "minecraft:polished_diorite": 5,
+      "minecraft:smooth_sandstone": 2
+    },
+    "wall": {
+      "minecraft:birch_planks": 6,
+      "minecraft:smooth_sandstone": 3,
+      "minecraft:calcite": 1
+    },
+    "upper_wall": {
+      "minecraft:smooth_sandstone": 5,
+      "minecraft:birch_planks": 3,
+      "minecraft:smooth_quartz": 2
+    },
+    "trim": {
+      "minecraft:stripped_oak_wood[axis=y]": 1
+    },
+    "timber": {
+      "minecraft:stripped_oak_log[axis=y]": 1
+    },
+    "roof": {
+      "minecraft:waxed_oxidized_cut_copper": 7,
+      "minecraft:waxed_weathered_cut_copper": 2
+    },
+    "roof_stair": {
+      "minecraft:waxed_oxidized_cut_copper_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 7,
+      "minecraft:waxed_weathered_cut_copper_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 2
+    },
+    "roof_slab": {
+      "minecraft:waxed_oxidized_cut_copper_slab[type=bottom,waterlogged=false]": 7,
+      "minecraft:waxed_weathered_cut_copper_slab[type=bottom,waterlogged=false]": 2
+    },
+    "masonry_stair": {
+      "minecraft:smooth_sandstone_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 1
+    },
+    "masonry_slab": {
+      "minecraft:smooth_sandstone_slab[type=bottom,waterlogged=false]": 1
+    },
+    "masonry_wall": {
+      "minecraft:sandstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "ridge": {
+      "minecraft:pale_oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]": 1
+    },
+    "finial": {
+      "minecraft:sandstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "window": {
+      "minecraft:cyan_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]": 1
+    },
+    "window_accent": {
+      "minecraft:light_blue_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]": 1
+    },
+    "shutter": {
+      "minecraft:birch_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]": 1
+    },
+    "sill": {
+      "minecraft:smooth_sandstone_slab[type=top,waterlogged=false]": 1
+    },
+    "planter": {
+      "minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]": 1
+    },
+    "floor": {
+      "minecraft:birch_planks": 7,
+      "minecraft:oak_planks": 2
+    },
+    "door": {
+      "minecraft:birch_door[facing=north,half=lower,hinge=left,open=false,powered=false]": 1
+    },
+    "accent": {
+      "minecraft:chiseled_quartz_block": 1
+    },
+    "light": {
+      "minecraft:sea_lantern": 1
+    },
+    "column": {
+      "minecraft:stripped_birch_log[axis=y]": 1
+    },
+    "railing": {
+      "minecraft:birch_fence[east=false,north=false,south=false,waterlogged=false,west=false]": 1
+    },
+    "eave": {
+      "minecraft:dark_oak_planks": 1
+    },
+    "eave_stair": {
+      "minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 1
+    },
+    "eave_slab": {
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]": 1
+    },
+    "gilt": {
+      "minecraft:gold_block": 1
+    },
+    "water": {
+      "minecraft:water[level=0]": 1
+    },
+    "foliage": {
+      "minecraft:oak_leaves[distance=7,persistent=true,waterlogged=false]": 4,
+      "minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]": 1
+    },
+    "flowering_foliage": {
+      "minecraft:flowering_azalea_leaves[distance=7,persistent=true,waterlogged=false]": 1
+    },
+    "hanging_light": {
+      "minecraft:lantern[hanging=true,waterlogged=false]": 1
+    },
+    "water_light": {
+      "minecraft:sea_lantern": 1
+    }
+  },
+  "fittings": {
+    "vine": "minecraft:vine[east=false,north=true,south=false,up=false,west=false]"
+  }
+}

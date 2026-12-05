@@ -1,0 +1,7 @@
+interface:
+  display_name: "Minecraft中式建筑"
+  short_description: "按古建营造设计柱网、梁架和屋盖，用原版方块或 Chisels & Bits 微雕实建并验收"
+  default_prompt: "使用 $minecraft-chinese-architecture 查实物、定柱网和剖面，按委托选择原版方块或 Chisels & Bits 微雕实建，从檐下、山面和来路复核。"
+
+policy:
+  allow_implicit_invocation: true

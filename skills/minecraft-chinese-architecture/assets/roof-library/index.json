@@ -1,0 +1,415 @@
+{
+  "schema": "tangsong-roof-library/1",
+  "forms": [
+    {
+      "id": "single-w",
+      "title": "单檐庑殿",
+      "aliases": [
+        "庑殿顶",
+        "四坡顶"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "正身举折和山面递角/丁栿共同控制四坡；固定脊槫、山面横架与角脊交会。",
+      "tested_host": "W116/D60，槫站0/10/20/30，上皮29/34/40/49；非均匀开间。",
+      "cover": "筒瓦关系：底瓦与盖垄半格错高",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/single-w.json.gz",
+          "sha256": "707d351595600a6f33acf0879cb2bf13ba0e96135329d9901e57faadf181e17d"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/single-w.json.gz",
+          "sha256": "707d351595600a6f33acf0879cb2bf13ba0e96135329d9901e57faadf181e17d"
+        }
+      },
+      "limits": [
+        "斜脊近景仍有方阶感，脊端只有简化勾头；均一绿色贴图偏重复。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "single-x",
+      "title": "单檐歇山",
+      "aliases": [
+        "歇山顶",
+        "九脊顶"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "上部山花屋盖与下山坡分区，收山、完成面、出际三条界线分开；系头/替木按实际外伸。",
+      "tested_host": "W116/D60，收山10；上盖和下坡不能压成同一高度场。",
+      "cover": "筒瓦关系：底瓦与盖垄半格错高",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/single-x.json.gz",
+          "sha256": "73173a56420d128bc07ed512259bcf30906b7258b39220267c164df57416d998"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/single-x.json.gz",
+          "sha256": "73173a56420d128bc07ed512259bcf30906b7258b39220267c164df57416d998"
+        }
+      },
+      "limits": [
+        "山花板面较单调，角脊仍偏厚；局部暗色槫端不是贯通孔。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "double-w",
+      "title": "重檐庑殿",
+      "aliases": [
+        "重檐庑殿顶"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "上部四坡仍有完整主架，下檐另作环形屋面，向主架内附槫和外檐槫落椽。",
+      "tested_host": "上部W96/D48、抬高10；下檐内口退到主柱外侧，不能穿柱。",
+      "cover": "tong tile bottom/cap relation",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/double-w.json.gz",
+          "sha256": "1ecc2a01f1a4b4bb29ef6441dd7da1c28f769f7123996baa6b4cd513cc421fa0"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/double-w.json.gz",
+          "sha256": "1ecc2a01f1a4b4bb29ef6441dd7da1c28f769f7123996baa6b4cd513cc421fa0"
+        }
+      },
+      "limits": [
+        "上下间露明木构带比较厚重，下檐坡折偏规则，角脊与脊端仅作识别性简化。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "double-x",
+      "title": "重檐歇山",
+      "aliases": [
+        "重檐歇山顶"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "上部歇山保收山和山花，下檐另设内外承托；中层不是又一层完整瓦皮。",
+      "tested_host": "上部W96/D48，收山8、抬高10；下檐内口退到主柱外侧。",
+      "cover": "tong tile bottom/cap relation",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/double-x.json.gz",
+          "sha256": "6f8c0f47dd318b22d1567e94243244a6970470938ed792749a1f1c0317ffea80"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/double-x.json.gz",
+          "sha256": "6f8c0f47dd318b22d1567e94243244a6970470938ed792749a1f1c0317ffea80"
+        }
+      },
+      "limits": [
+        "木构带偏厚，山花表达简化，檐头重复较强；只验证这一组重檐尺寸，尚非精装殿堂。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "juan-x",
+      "title": "卷棚歇山",
+      "aliases": [
+        "卷棚歇山顶"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "保留歇山分区，仅冠部圆转；无外部正脊不等于必须删除内部脊槫。",
+      "tested_host": "W116/D60，收山10；原脊槫仍承上部圆转椽，末段曲线独立重算。",
+      "cover": "tong tile bottom/cap relation",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/juan-x.json.gz",
+          "sha256": "14d6185ecef4b19438d027e15bb6eb16460d9631ee7af6577293c42f90a96441"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/juan-x.json.gz",
+          "sha256": "14d6185ecef4b19438d027e15bb6eb16460d9631ee7af6577293c42f90a96441"
+        }
+      },
+      "limits": [
+        "卷顶量化较明显，博风及山花木面简化，白椽端与盖垄还有尺度精修空间。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "xuan",
+      "title": "悬山",
+      "aliases": [
+        "悬山顶"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "先区分出际木构、后置山墙、博风和屋皮端线；不能用四坡端头替代。",
+      "tested_host": "W64/D48，柱轴0/20/44/64；槫出际5，瓦面再出2，墙后置2。",
+      "cover": "he (flat tile overlap abstracted at half-block scale); circular flat tile curvature omitted",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/xuan.json.gz",
+          "sha256": "151188edcb6183b8008ce108a27f7325ccad20f002bf73d37cfdf34a1162d927"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/xuan.json.gz",
+          "sha256": "151188edcb6183b8008ce108a27f7325ccad20f002bf73d37cfdf34a1162d927"
+        }
+      },
+      "limits": [
+        "博风木带偏厚，坡段变化仍偏规整；本次不把其评价为精美完整建筑。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "juan-xuan",
+      "title": "卷棚悬山",
+      "aliases": [
+        "卷棚悬山顶"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "出际不变，平梁上分设冠部高槫，让弧椽连续越顶；取消尖折正脊与端饰。",
+      "tested_host": "W64/D48，冠部槫Z20/28、上皮33；拱顶34；后置山墙和出际分别保留。",
+      "cover": "he (flat tile overlap abstracted at half-block scale); circular flat tile curvature omitted",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/juan-xuan.json.gz",
+          "sha256": "d8df3d29a6ce1691bea6bf40aa98a47b1ca52b3a3f51d712c8f4a422a2f5bd6d"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/juan-xuan.json.gz",
+          "sha256": "d8df3d29a6ce1691bea6bf40aa98a47b1ca52b3a3f51d712c8f4a422a2f5bd6d"
+        }
+      },
+      "limits": [
+        "近景博风仍厚，卷棚冠部的半格量化使细小阶序可见。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "ying",
+      "title": "硬山",
+      "aliases": [
+        "硬山顶"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "端墙遮护实际木构端面，墙顶压边随屋面；裁短出际并不等于完成硬山。",
+      "tested_host": "W64/D48，墙面X-2/66，槫端1/63，端部用石收边盖住所有木端。",
+      "cover": "he (flat tile overlap abstracted at half-block scale); circular flat tile curvature omitted",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/ying.json.gz",
+          "sha256": "e0ab688dcd2258e28837f256023e4788cd51de3a5ebbe33c42ea2852c5bd599c"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/ying.json.gz",
+          "sha256": "e0ab688dcd2258e28837f256023e4788cd51de3a5ebbe33c42ea2852c5bd599c"
+        }
+      },
+      "limits": [
+        "山墙作为教学围护较素，墙顶边带和坡折还有美术精修空间。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "juan-ying",
+      "title": "卷棚硬山",
+      "aliases": [
+        "卷棚硬山顶"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "圆冠、双高槫、无外正脊与端墙遮木同时成立，不能只改某一个。",
+      "tested_host": "W64/D48，冠槫Z20/28上皮33，墙面X-2/66。",
+      "cover": "he (flat tile overlap abstracted at half-block scale); circular flat tile curvature omitted",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/juan-ying.json.gz",
+          "sha256": "119729676e0a1b5ce25608de6a812dca35ef51ade876dcbba722438a2513dca5"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/juan-ying.json.gz",
+          "sha256": "119729676e0a1b5ce25608de6a812dca35ef51ade876dcbba722438a2513dca5"
+        }
+      },
+      "limits": [
+        "墙顶阶梯仍可见，整体为结构/屋面练习，不是完整立面艺术作品。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "pyramid",
+      "title": "攒尖",
+      "aliases": [
+        "攒尖顶",
+        "四角攒尖"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "各坡汇同一顶；圈槫、十字梁与中心柱承顶，宝顶不是悬浮贴件。",
+      "tested_host": "本例方形R32、圈槫R24/16/8；其他边数和圆形须重做。",
+      "cover": "tong tile cap/bottom half-height abstracted",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/pyramid.json.gz",
+          "sha256": "954f48cb32409409fff238fb22ab098ca838d15f726e447e1a209ae7620f6547"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/pyramid.json.gz",
+          "sha256": "954f48cb32409409fff238fb22ab098ca838d15f726e447e1a209ae7620f6547"
+        }
+      },
+      "limits": [
+        "宝顶仅简化轮廓；圈槫处坡面量化有环带，四坡瓦列转向仍偏机械，未涵盖六角八角圆攒尖。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "helmet",
+      "title": "盔顶",
+      "aliases": [
+        "盔顶",
+        "八角盔顶"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "八边平面与反曲剖面共同设计，圈槫站位配合曲线，保鼓起和檐端外展。",
+      "tested_host": "本例R32八边；反曲站0/.2/.45/.7/.9/1，连续高46/42.1/31.7/24.16/22.6/23.64；为原创数值，不是教材定值。",
+      "cover": "tong tile cap/bottom half-height abstracted",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/helmet.json.gz",
+          "sha256": "9b43a964757c7c3c627b7d7038f5ce045a4c1a76708d8f130e4bef5065704903"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/helmet.json.gz",
+          "sha256": "9b43a964757c7c3c627b7d7038f5ce045a4c1a76708d8f130e4bef5065704903"
+        }
+      },
+      "limits": [
+        "量化环带仍明显，宝顶简化成台阶小结，白椽端较重复；仅本例八边盔顶，不是所有盔顶比例。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "lu",
+      "title": "盝顶",
+      "aliases": [
+        "盝顶",
+        "平顶围脊"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "截坡、上平台和围脊分开；灰背平台不铺高盖垄，出口保低。",
+      "tested_host": "W64/D48；内收16成平台，圈槫上皮23/27/31；两低缺口仅验几何。",
+      "cover": "tong slopes with grayback summit",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/lu.json.gz",
+          "sha256": "fdb894c5dc62f4b1c20abe86c2983dbc489c32fc467df6eb3fdc0d13974bf1b7"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/lu.json.gz",
+          "sha256": "fdb894c5dc62f4b1c20abe86c2983dbc489c32fc467df6eb3fdc0d13974bf1b7"
+        }
+      },
+      "limits": [
+        "檐下木带偏厚，平台明度对比强，排水只做几何表达未测游戏水流；未复刻平台历史材料细层。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    },
+    {
+      "id": "compound",
+      "title": "复合屋顶",
+      "aliases": [
+        "复合屋顶",
+        "勾连搭",
+        "两卷勾连搭"
+      ],
+      "status": "editor_practice_reviewed_limited",
+      "design_method": "两卷各有梁架，共用中间承托；交线是下凹排水沟，不能补成凸脊。",
+      "tested_host": "W64/D80，两卷各深40；中央沟Z40，沟帮39/41，向负X降低；不代表抱厦/工字殿/套方。",
+      "cover": "tong on both volumes; gutter grayback does not change glazed category",
+      "materials": {
+        "glazed": "单色绿色琉璃角色：暗海晶全块/半砖/楼梯",
+        "unglazed": "灰色布瓦角色：深板岩瓦全块/半砖/楼梯"
+      },
+      "samples": {
+        "glazed": {
+          "asset": "assets/roof-library/compound.json.gz",
+          "sha256": "9784d26bc3bc4a1ce81cf34148acd4aedaa937ceea45494a63a6fa0024a02b1e"
+        },
+        "unglazed": {
+          "asset": "assets/roof-library/compound.json.gz",
+          "sha256": "9784d26bc3bc4a1ce81cf34148acd4aedaa937ceea45494a63a6fa0024a02b1e"
+        }
+      },
+      "limits": [
+        "灰背沟明度较强、两卷坡率较直且重复；脊端与端木粗化，未验证液体排水或其它复合支型。",
+        "仅本例编辑器实建；非任意尺寸适配、历史力学校核或Minecraft客户端验证。",
+        "琉璃为暗海晶色板视觉近似；筒/板瓦圆截面与脊兽简化。",
+        "同形双色不计作结构变体；未覆盖该家族全部支类。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Blue curtain wall and charcoal mullions",
+  "mc_version": "1.21.4",
+  "fittings": {
+    "structure": "minecraft:polished_deepslate",
+    "wall": "minecraft:cyan_terracotta",
+    "trim": "minecraft:black_concrete",
+    "floor": "minecraft:smooth_stone",
+    "ceiling": "minecraft:white_concrete",
+    "wood": "minecraft:stripped_dark_oak_log[axis=y]",
+    "glass": "minecraft:light_blue_stained_glass",
+    "pane": "minecraft:light_blue_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]",
+    "rail": "minecraft:gray_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]",
+    "metal": "minecraft:iron_block",
+    "accent": "minecraft:waxed_oxidized_cut_copper",
+    "paving": "minecraft:polished_andesite",
+    "curb": "minecraft:polished_andesite_slab[type=bottom,waterlogged=false]",
+    "road": "minecraft:gray_concrete",
+    "marking": "minecraft:white_concrete",
+    "light": "minecraft:sea_lantern",
+    "leaves": "minecraft:azalea_leaves[distance=7,persistent=true,waterlogged=false]",
+    "planting": "minecraft:white_tulip",
+    "water": "minecraft:water[level=0]",
+    "soil": "minecraft:moss_block"
+  },
+  "roles": {
+    "podium": {
+      "minecraft:polished_deepslate": 8,
+      "minecraft:deepslate_tiles": 2
+    },
+    "plaza": {
+      "minecraft:smooth_stone": 8,
+      "minecraft:polished_andesite": 2
+    }
+  }
+}

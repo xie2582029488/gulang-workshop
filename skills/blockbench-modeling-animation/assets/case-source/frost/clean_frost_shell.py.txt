@@ -1,0 +1,33 @@
+from pathlib import Path
+import sys,json,math,base64,io
+import numpy as np
+from PIL import Image
+W=Path(__file__).resolve().parent;BASE=W.parents[2]
+sys.path.insert(0,str(BASE/'skill/weapon-mesh-to-cube/scripts'));from cube_math import obb,face_frame
+job=json.loads((W/'寒霜修改任务.json').read_text('utf8'));m=json.loads(Path(job['snapshots'][0]['candidate']).read_text('utf8'))
+shells=[e for e in m['elements'] if e['name'].startswith('寒壳_')];geos=[obb(e) for e in shells];tiles=[];keys={};maps={};N=96
+v,u=np.mgrid[0:N,0:N];u=(u.ravel()+.5)/N;v=(v.ravel()+.5)/N
+for i,e in enumerate(shells):
+ c,h,R=geos[i];maps[e['name']]={}
+ for f in e['faces']:
+  p,du,dv=face_frame(f,h);q=(p+u[:,None]*du+v[:,None]*dv)@R.T+c;hidden=np.zeros(len(q),bool)
+  for j,(c2,h2,r2) in enumerate(geos):
+   if i!=j:hidden|=(np.abs((q-c2)@r2)<np.abs(h2)-.008).all(axis=1)
+  if hidden.all():maps[e['name']][f]=None;continue
+  arr=np.empty((N,N,4),np.uint8);arr[:]=[155,211,246,42];arr[:,:,3]=np.where(hidden.reshape(N,N),0,42)
+  key=arr.tobytes()
+  if key not in keys:keys[key]=len(tiles);tiles.append(Image.fromarray(arr))
+  maps[e['name']][f]=keys[key]
+width=1024;cols=width//(N+2);height=2**math.ceil(math.log2(math.ceil(len(tiles)/cols)*(N+2)));atlas=Image.new('RGBA',(width,height),(155,211,246,0))
+for i,im in enumerate(tiles):atlas.paste(im,((i%cols)*(N+2)+1,(i//cols)*(N+2)+1))
+b=io.BytesIO();atlas.save(b,format='PNG',optimize=True);source='data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
+for item in job['snapshots']:
+ p=Path(item['candidate']);m=json.loads(p.read_text('utf8'));idx=next(i for i,t in enumerate(m['textures']) if t['name']=='淡蓝半透明_反向外壳');t=m['textures'][idx];t.update(source=source,width=width,height=height,uv_width=width,uv_height=height)
+ for e in m['elements']:
+  if e['name'] not in maps:continue
+  for f,tile in maps[e['name']].items():
+   if tile is None:e['faces'][f]['texture']=None
+   else:
+    x=(tile%cols)*(N+2)+1;y=(tile//cols)*(N+2)+1;e['faces'][f].update(uv=[x,y,x+N,y+N],rotation=0)
+ p.write_text(json.dumps(m,ensure_ascii=False,separators=(',',':')),'utf8')
+atlas.save(W/'负体积联合外壳遮罩.png');print({'shell_tiles':len(tiles),'atlas':[width,height]})

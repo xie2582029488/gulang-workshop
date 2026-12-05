@@ -1,0 +1,87 @@
+{
+  "name": "Gothic stone and spruce",
+  "mc_version": "1.21.4",
+  "roles": {
+    "foundation": {
+      "minecraft:deepslate_bricks": 7,
+      "minecraft:cobbled_deepslate": 2,
+      "minecraft:cracked_deepslate_bricks": 1
+    },
+    "plinth_cap": {
+      "minecraft:stone_bricks": 7,
+      "minecraft:andesite": 2
+    },
+    "wall": {
+      "minecraft:stone_bricks": 8,
+      "minecraft:tuff_bricks": 1,
+      "minecraft:cracked_stone_bricks": 1
+    },
+    "upper_wall": {
+      "minecraft:stone_bricks": 6,
+      "minecraft:andesite": 2,
+      "minecraft:mossy_stone_bricks": 1,
+      "minecraft:cracked_stone_bricks": 1
+    },
+    "trim": {
+      "minecraft:polished_andesite": 1
+    },
+    "timber": {
+      "minecraft:stripped_spruce_log[axis=y]": 1
+    },
+    "roof": {
+      "minecraft:spruce_planks": 4,
+      "minecraft:dark_oak_planks": 1
+    },
+    "roof_stair": {
+      "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 4,
+      "minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 1
+    },
+    "roof_slab": {
+      "minecraft:spruce_slab[type=bottom,waterlogged=false]": 4,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]": 1
+    },
+    "masonry_stair": {
+      "minecraft:polished_andesite_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]": 1
+    },
+    "masonry_slab": {
+      "minecraft:polished_andesite_slab[type=bottom,waterlogged=false]": 1
+    },
+    "masonry_wall": {
+      "minecraft:andesite_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "ridge": {
+      "minecraft:deepslate_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "finial": {
+      "minecraft:andesite_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]": 1
+    },
+    "window": {
+      "minecraft:blue_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]": 1
+    },
+    "window_accent": {
+      "minecraft:red_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]": 1
+    },
+    "shutter": {
+      "minecraft:spruce_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]": 1
+    },
+    "sill": {
+      "minecraft:polished_andesite_slab[type=top,waterlogged=false]": 1
+    },
+    "planter": {
+      "minecraft:oak_leaves[distance=7,persistent=true,waterlogged=false]": 1
+    },
+    "floor": {
+      "minecraft:stone_bricks": 5,
+      "minecraft:polished_andesite": 2
+    },
+    "door": {
+      "minecraft:spruce_door[facing=north,half=lower,hinge=left,open=false,powered=false]": 1
+    },
+    "accent": {
+      "minecraft:chiseled_stone_bricks": 1
+    },
+    "light": {
+      "minecraft:lantern[hanging=true,waterlogged=false]": 1
+    }
+  }
+}

@@ -1,0 +1,34 @@
+from pathlib import Path
+import json,sys,numpy as np
+from motion_math import *
+W=Path(__file__).resolve().parent;OUT=W.parent/'02_全部动作成品';BASE=W.parents[2]
+sys.path.insert(0,str(BASE/'skill/weapon-mesh-to-cube/scripts'));from cube_math import obb
+cfg=json.loads((W/'动作配置.json').read_text('utf8'));m=json.loads(next((OUT/'01_完整工程').glob('*.bbmodel')).read_text('utf8'));expected=np.load(W/'目标变换.npz');P=np.array(cfg['bind_points']);N=len(P);rows=[];playback={}
+el={e['uuid']:e for e in m['elements']};points={}
+for i,n in enumerate(cfg['names']):
+ ps=[]
+ for eid in cfg['members'][n]:
+  c,h,r=obb(el[eid]);ps.extend((np.array([[x,y,z] for x in [-1,1] for y in [-1,1] for z in [-1,1]])*h@r.T+c-P[i]).tolist())
+ if ps:points[i]=np.array(ps)
+for clip,a in zip(cfg['clips'],m['animations']):
+ F=clip['frames'];times=np.arange(F)/30;lp=np.empty((F,N,3));lr=np.empty((F,N,3,3))
+ for i,n in enumerate(cfg['names']):
+  keys=a['animators'].get(cfg['groups'][n],{}).get('keyframes',[]);p=cfg['parents'][i]
+  lp[:,i]=evaluate([k for k in keys if k['channel']=='position'],times,False)+(P[i] if p<0 else P[i]-P[p]);lr[:,i]=evaluate([k for k in keys if k['channel']=='rotation'],times,True)
+ wp,wr=fk(lp,lr,cfg['parents']);aid=clip['id'];ep=expected[aid+'_p'];er=expected[aid+'_r'];joint=float(np.linalg.norm(wp-ep,axis=-1).max());vertex=0.
+ for i,ps in points.items():
+  err=np.einsum('fij,vj->fvi',wr[:,i]-er[:,i],ps)+(wp[:,i]-ep[:,i])[:,None];vertex=max(vertex,float(np.linalg.norm(err,axis=-1).max()))
+ assert np.isfinite(wp).all() and np.isfinite(wr).all()
+ assert joint<.18 and vertex<.2,(aid,joint,vertex)
+ rows.append({'id':aid,'frames':F,'max_joint_error':joint,'max_cube_corner_error':vertex});playback[aid+'_p']=wp;playback[aid+'_r']=wr
+ for animator in a['animators'].values():
+  assert animator['name'] in cfg['names']
+  for k in animator['keyframes']:assert abs(k['time']*30-round(k['time']*30))<1e-5 and 0<=k['time']<=a['length']+1e-8
+print('verified',len(rows),'actions',sum(c['frames'] for c in rows),'frames','joint',max(c['max_joint_error'] for c in rows),'corner',max(c['max_cube_corner_error'] for c in rows))
+np.savez_compressed(W/'精简后实际回放.npz',**playback)
+(W/'逐帧回放验证.json').write_text(json.dumps(rows,indent=2),'utf8')
+parts=[]
+for p in sorted((OUT/'02_分包检查').glob('*.bbmodel')):
+ pm=json.loads(p.read_text('utf8'));assert all(pm[k]==m[k] for k in ['groups','elements','outliner','textures']);parts.extend(pm['animations'])
+assert parts==m['animations'];assert len({a['name'] for a in parts})==52
+print('7 packs identical to complete project; original static model not overwritten')

@@ -1,0 +1,856 @@
+{
+  "families": [
+    {
+      "id": "palace-official",
+      "name": "宫殿与官式建筑",
+      "keywords": [
+        "宫殿",
+        "官式",
+        "宫门",
+        "官署",
+        "衙署",
+        "殿堂"
+      ],
+      "subtypes": [
+        "主殿",
+        "配殿",
+        "宫门",
+        "官署正堂",
+        "仪门与廊庑"
+      ],
+      "design_questions": [
+        "主次等级和轴线",
+        "前场与到达序列",
+        "屋身/屋盖/台基比例",
+        "柱网与承托体系",
+        "同群建筑的等级差异"
+      ],
+      "component_ids": [
+        "column-grid",
+        "beam-frame",
+        "bracket",
+        "roof-skin",
+        "ridge",
+        "platform",
+        "gate"
+      ],
+      "independent_artistry_verified": false
+    },
+    {
+      "id": "religious-ritual",
+      "name": "宗教与礼制建筑",
+      "keywords": [
+        "宗教",
+        "寺",
+        "道观",
+        "祠堂",
+        "礼制",
+        "山门",
+        "祭坛",
+        "佛塔"
+      ],
+      "subtypes": [
+        "寺院殿堂",
+        "道观殿宇",
+        "山门",
+        "祠堂",
+        "钟鼓楼",
+        "祭坛",
+        "宗教塔"
+      ],
+      "design_questions": [
+        "宗教/礼制用途与来源依据",
+        "院序和主次建筑",
+        "仪式与日常通行",
+        "塔的层级/比例/形制依据",
+        "装饰符号的适用性"
+      ],
+      "component_ids": [
+        "column-grid",
+        "beam-frame",
+        "bracket",
+        "roof-skin",
+        "ridge",
+        "gate",
+        "stair",
+        "courtyard"
+      ],
+      "independent_artistry_verified": false
+    },
+    {
+      "id": "pavilion-garden",
+      "name": "楼阁与园林建筑",
+      "keywords": [
+        "楼阁",
+        "园林",
+        "亭",
+        "廊",
+        "水榭",
+        "轩",
+        "舫",
+        "园门",
+        "园桥"
+      ],
+      "subtypes": [
+        "四角/多角亭",
+        "直廊/曲廊/复合廊",
+        "楼阁",
+        "水榭",
+        "轩",
+        "园舫",
+        "园门",
+        "园桥"
+      ],
+      "design_questions": [
+        "观看与行走",
+        "开敞和围合",
+        "轻重与层次",
+        "多层与檐数区分",
+        "水岸/地形接口",
+        "廊与楼的接头"
+      ],
+      "component_ids": [
+        "column-grid",
+        "beam-frame",
+        "roof-skin",
+        "eave",
+        "window",
+        "railing",
+        "floor",
+        "gallery-joint",
+        "courtyard"
+      ],
+      "independent_artistry_verified": false
+    },
+    {
+      "id": "residential-local",
+      "name": "民居与地方建筑",
+      "keywords": [
+        "民居",
+        "地方",
+        "住宅",
+        "四合院",
+        "徽",
+        "闽南",
+        "土楼",
+        "吊脚",
+        "院宅"
+      ],
+      "subtypes": [
+        "北方院宅",
+        "江南院宅",
+        "徽式宅院",
+        "闽南厝",
+        "客家土楼",
+        "西南吊脚楼",
+        "地方街屋"
+      ],
+      "design_questions": [
+        "住宅具体用途、地方表达或混合意图；仅在声称真实复建时核对应来源",
+        "院落与日常到达",
+        "构架和围护关系",
+        "屋顶/墙体轮廓的地区差别",
+        "生活附属空间与外部物件"
+      ],
+      "component_ids": [
+        "foundation",
+        "column-grid",
+        "beam-frame",
+        "roof-skin",
+        "wall",
+        "gate",
+        "window",
+        "stair",
+        "courtyard",
+        "exterior-object"
+      ],
+      "independent_artistry_verified": false
+    },
+    {
+      "id": "town-public",
+      "name": "城镇与公共建筑",
+      "keywords": [
+        "城镇",
+        "公共",
+        "城门",
+        "城墙",
+        "牌坊",
+        "会馆",
+        "茶楼",
+        "茶馆",
+        "商铺",
+        "驿站",
+        "街",
+        "码头"
+      ],
+      "subtypes": [
+        "城门/城墙",
+        "牌坊",
+        "商铺/茶楼",
+        "会馆",
+        "驿站",
+        "公共桥梁",
+        "码头",
+        "街巷院落"
+      ],
+      "design_questions": [
+        "通行尺度与街道关系",
+        "地标和背景建筑分工",
+        "商业/交通/公共用途差异",
+        "街墙与入口节奏",
+        "组团视线和可回改边界"
+      ],
+      "component_ids": [
+        "platform",
+        "column-grid",
+        "beam-frame",
+        "roof-skin",
+        "gate",
+        "window",
+        "railing",
+        "bridge",
+        "courtyard",
+        "exterior-object"
+      ],
+      "independent_artistry_verified": false
+    }
+  ],
+  "components": [
+    {
+      "id": "foundation",
+      "name": "柱础与地基",
+      "keywords": [
+        "柱础与地基",
+        "柱础",
+        "地基"
+      ],
+      "module": "site",
+      "role": "离地与柱根连接",
+      "host_role": "ground",
+      "outgoing_anchor": "post-foot",
+      "candidate_visual_expressions": [
+        "整块石基保留平整上表面",
+        "半砖用于有依据的边沿，不抬高柱根造成半格裂缝"
+      ],
+      "bounded_recipe_ids": [],
+      "failure_boundary": "柱脚裙边不是默认装饰；墙脚和柱底共同求表面"
+    },
+    {
+      "id": "platform",
+      "name": "台基与台明",
+      "keywords": [
+        "台基与台明",
+        "台基",
+        "台明"
+      ],
+      "module": "site",
+      "role": "承接屋身、到达和高差",
+      "host_role": "ground",
+      "outgoing_anchor": "floor-surface",
+      "candidate_visual_expressions": [
+        "整块核心加薄边/踏步",
+        "侧面退台与压边分角色"
+      ],
+      "bounded_recipe_ids": [
+        "continuous-thin-platform",
+        "layered-eave-and-plinth-edges"
+      ],
+      "failure_boundary": "尺寸来自建筑等级和到达设计，不自动厚砌"
+    },
+    {
+      "id": "column-grid",
+      "name": "柱网与柱列",
+      "keywords": [
+        "柱网与柱列",
+        "柱网",
+        "柱列",
+        "柱",
+        "柱心",
+        "柱径",
+        "檐柱"
+      ],
+      "module": "structure",
+      "role": "划分开间、承托和净宽",
+      "host_role": "floor-surface",
+      "outgoing_anchor": "beam-seat",
+      "candidate_visual_expressions": [
+        "一格柱只作该尺度表达",
+        "放大柱径同时重算净宽和上部构件"
+      ],
+      "bounded_recipe_ids": [
+        "layered-fence-post-cladding"
+      ],
+      "failure_boundary": "中心距不等于可行走净宽；不能将柱移到主通道"
+    },
+    {
+      "id": "beam-frame",
+      "name": "梁枋与榀架",
+      "keywords": [
+        "梁枋与榀架",
+        "梁枋",
+        "榀架",
+        "正身梁架",
+        "正身架",
+        "梁架",
+        "阑额",
+        "由额",
+        "额枋",
+        "枋",
+        "梁",
+        "穿枋"
+      ],
+      "module": "structure",
+      "role": "承托和联系各榀结构",
+      "host_role": "column-head",
+      "outgoing_anchor": "purlin-seat",
+      "candidate_visual_expressions": [
+        "轴向原木/木材表达跨向",
+        "半砖用于有依据的薄枋，楼梯用于收头"
+      ],
+      "bounded_recipe_ids": [
+        "paired-efang",
+        "chamfered-timber"
+      ],
+      "failure_boundary": "粗梁不可为连通而降到人眼通行高度；薄带与倒角配方只处理各自局部，不生成完整正身架；API可输入参数不代表已实建。"
+    },
+    {
+      "id": "panjian",
+      "name": "襻间与纵向相闪",
+      "keywords": [
+        "襻间",
+        "两材襻间",
+        "襻间相闪",
+        "上下相闪",
+        "保节点缩跨"
+      ],
+      "module": "structure",
+      "role": "联系相邻正身架并跨接槫的拼缝",
+      "host_role": "matching-frame-nodes",
+      "outgoing_anchor": "longitudinal-purlin-line",
+      "candidate_visual_expressions": [
+        "保留端节点层位与相位，只调整跨中直段",
+        "实体与保护空隙共同判断，不能填为通长双层带"
+      ],
+      "bounded_recipe_ids": [
+        "staggered-panjian"
+      ],
+      "failure_boundary": "已有接点取Z向、相位0，柱轴距为10或16格。换轴、换相位或变跨后，重查两榀的槫缝、承面及上下材相闪。"
+    },
+    {
+      "id": "taiping-beam",
+      "name": "太平梁与山面脊端承托",
+      "keywords": [
+        "太平梁",
+        "平丁栿",
+        "太平梁下皮",
+        "梁底半格",
+        "山面脊端"
+      ],
+      "module": "structure",
+      "role": "接住脊槫端并将支承传回丁栿和正身架",
+      "host_role": "dingfu-seats",
+      "outgoing_anchor": "ridge-support",
+      "candidate_visual_expressions": [
+        "先固定两端座部及上部蜀柱/叉手，再比较梁身下皮",
+        "四层退端让出相邻槫位，不以满长方体替代"
+      ],
+      "bounded_recipe_ids": [
+        "shaped-taiping"
+      ],
+      "failure_boundary": "已有接点取沿Z向的云杉太平梁，长39、宽3、高4格。改跨度或下皮时，先在两端核丁栿承面，再向上核蜀柱和脊槫。"
+    },
+    {
+      "id": "end-frame",
+      "name": "庑殿与歇山山面构架",
+      "keywords": [
+        "山面梁架",
+        "山面构架",
+        "庑殿",
+        "歇山",
+        "收山",
+        "出际",
+        "系头栿",
+        "递角",
+        "抹角",
+        "推山",
+        "角梁联动"
+      ],
+      "module": "structure",
+      "role": "由槫端和转角支点推导山面构架，关联收山/出际及脊端",
+      "host_role": "main-frame-and-corner-seats",
+      "outgoing_anchor": "end-purlin-and-ridge-support",
+      "candidate_visual_expressions": [
+        "先解端点与支承图，再选择递角/抹角或系头关系",
+        "分开承架轴、完成面、槫端及角梁汇点"
+      ],
+      "bounded_recipe_ids": [
+        "shaped-taiping",
+        "diagonal-timber",
+        "ridge-hip-linkage",
+        "xieshan-outboard-tip"
+      ],
+      "failure_boundary": "缩短右山三根槫的出际可以保留系头轴。改变收山位置时，须另移山面上架，并从新落点重求下承、椽长与侧坡。"
+    },
+    {
+      "id": "roof-profile",
+      "name": "举折与槫上皮剖面",
+      "keywords": [
+        "举折",
+        "局部弦线",
+        "槫上皮",
+        "举高",
+        "举架"
+      ],
+      "module": "roof",
+      "role": "由所用制度、跨度与步距求连续槫上皮，再确定方块承面",
+      "host_role": "declared-span-and-height-datum",
+      "outgoing_anchor": "purlin-upper-profile",
+      "candidate_visual_expressions": [
+        "逐点重画到檐点的局部弦线，连续值保留到最后",
+        "槫位、椽、基层及瓦面分别记录"
+      ],
+      "bounded_recipe_ids": [],
+      "failure_boundary": "六架等步、基准间距72格、总举24格的剖面曾按整格量化。更换进深、步距与总举时，先重求连续槫位，再由实际槫径与椽厚求支座及瓦面。"
+    },
+    {
+      "id": "purlin-rafter",
+      "name": "檩椽与望板",
+      "keywords": [
+        "檩椽与望板",
+        "檩椽",
+        "望板",
+        "檩",
+        "槫",
+        "桁",
+        "椽",
+        "飞椽",
+        "檩条",
+        "檩枋"
+      ],
+      "module": "structure",
+      "role": "解释屋皮如何被支承",
+      "host_role": "beam-seat",
+      "outgoing_anchor": "roof-underface",
+      "candidate_visual_expressions": [
+        "纵檩和横向榀架分开",
+        "椽端可用薄片节律但需遮护关系"
+      ],
+      "bounded_recipe_ids": [],
+      "failure_boundary": "不把教学悬空和最终构架混用"
+    },
+    {
+      "id": "bracket",
+      "name": "斗栱与檐下承托",
+      "keywords": [
+        "斗栱与檐下承托",
+        "斗栱",
+        "檐下承托",
+        "补间",
+        "华栱",
+        "泥道栱",
+        "瓜栱",
+        "计心",
+        "偷心",
+        "罗汉枋",
+        "逐跳",
+        "真昂",
+        "假昂",
+        "华头子",
+        "挑斡",
+        "靴楔",
+        "柱头",
+        "乳栿",
+        "压槽枋",
+        "内外跳",
+        "柱头枋",
+        "檐柱",
+        "内柱",
+        "转角",
+        "三向",
+        "角华栱",
+        "相列",
+        "十字横栱",
+        "共用散斗",
+        "连栱交隐",
+        "斗拱",
+        "枓",
+        "栱",
+        "栌斗",
+        "转角铺作",
+        "柱头铺作",
+        "补间铺作"
+      ],
+      "module": "structure",
+      "role": "承托层级与檐下过渡",
+      "host_role": "column-or-beam",
+      "outgoing_anchor": "roof-seat",
+      "candidate_visual_expressions": [
+        "倒楼梯/半砖形成薄厚退进",
+        "把根座、每跳端斗和内侧接梁的承面按同一尺度放样"
+      ],
+      "bounded_recipe_ids": [
+        "stepped-visual-corbel",
+        "layered-pavilion-bay",
+        "bujian-bay",
+        "column-beam-connection",
+        "right-angle-bracket-connection",
+        "roof-bracket-overlay",
+        "grouped-platform-eave-brackets"
+      ],
+      "failure_boundary": "视觉挑架不等于完整历史斗栱；柱头/补间/转角不能同件复制"
+    },
+    {
+      "id": "spandrel",
+      "name": "雀替与柱间收头",
+      "keywords": [
+        "雀替与柱间收头",
+        "雀替",
+        "柱间收头"
+      ],
+      "module": "structure",
+      "role": "柱端较厚向跨中收薄或透空",
+      "host_role": "post-beam-junction",
+      "outgoing_anchor": "span-middle",
+      "candidate_visual_expressions": [
+        "倒楼梯到上半砖再到活板门",
+        "栅栏门/墙形只在实际端部条件成立时用"
+      ],
+      "bounded_recipe_ids": [
+        "thin-frieze",
+        "half-offset-arm",
+        "layered-frieze"
+      ],
+      "failure_boundary": "不能把高处装饰带变成横挡门口的实梁"
+    },
+    {
+      "id": "roof-skin",
+      "name": "屋面与瓦列",
+      "keywords": [
+        "屋面与瓦列",
+        "屋面",
+        "瓦列",
+        "瓦垄",
+        "滴水",
+        "瓦当",
+        "瓦垄纹理"
+      ],
+      "module": "roof",
+      "role": "遮盖、坡折和远景轮廓",
+      "host_role": "purlin-rafter",
+      "outgoing_anchor": "eave-ridge",
+      "candidate_visual_expressions": [
+        "半砖/楼梯分段表达升高和瓦列",
+        "坡面、交线、端部和脊分开求解"
+      ],
+      "bounded_recipe_ids": [
+        "gable-tile-rhythm",
+        "octagonal-half-roof",
+        "roof-family-tile-language",
+        "grey-tile-green-trim-xieshan",
+        "host-fitted-roof-shells",
+        "four-sided-cross-ridge-pavilion"
+      ],
+      "failure_boundary": "不得所有形制共用一条坡线；半格接缝检查最终组合"
+    },
+    {
+      "id": "eave",
+      "name": "檐口与翼角",
+      "keywords": [
+        "檐口与翼角",
+        "檐口",
+        "翼角",
+        "出檐",
+        "飞檐",
+        "檐边",
+        "薄檐"
+      ],
+      "module": "roof",
+      "role": "薄檐、挑出、转折和端部节律",
+      "host_role": "roof-edge",
+      "outgoing_anchor": "corner-end",
+      "candidate_visual_expressions": [
+        "错层半砖与内层楼梯对照",
+        "翼角升起和底面收头各有实际支点"
+      ],
+      "bounded_recipe_ids": [
+        "serrated-pavilion-eave",
+        "alternating-eave",
+        "grey-tile-green-trim-xieshan",
+        "paired-course-corner-layers",
+        "layered-eave-and-plinth-edges",
+        "double-eave-entry-hall",
+        "red-white-motif"
+      ],
+      "failure_boundary": "小方亭齿口不能当所有中式檐口；转角不是两条直檐覆盖"
+    },
+    {
+      "id": "ridge",
+      "name": "屋脊与脊饰",
+      "keywords": [
+        "屋脊与脊饰",
+        "屋脊",
+        "脊饰",
+        "鸱吻",
+        "鴟吻",
+        "正吻",
+        "鸱尾"
+      ],
+      "module": "roof",
+      "role": "脊线收束与身份重点",
+      "host_role": "roof-junction",
+      "outgoing_anchor": "silhouette",
+      "candidate_visual_expressions": [
+        "薄脊基与局部突起分层",
+        "先定脊端支座、朝向及剪影，再选能实际贴座的薄件"
+      ],
+      "bounded_recipe_ids": [
+        "roof-family-tile-language",
+        "grey-tile-green-trim-xieshan",
+        "openwork-ridge-band"
+      ],
+      "failure_boundary": "装饰不吞没原脊线或重新打穿屋皮；不默认兽饰数量"
+    },
+    {
+      "id": "gable",
+      "name": "山花与博风收边",
+      "keywords": [
+        "山花与博风收边",
+        "山花",
+        "博风收边",
+        "山墙",
+        "五花",
+        "后退封填",
+        "墀头",
+        "墀頭",
+        "墀头纹饰",
+        "山墙墀头"
+      ],
+      "module": "roof",
+      "role": "封护和山面轮廓",
+      "host_role": "end-frame",
+      "outgoing_anchor": "roof-end",
+      "candidate_visual_expressions": [
+        "按屋顶家族求墙/木/空域",
+        "边带厚度与坡面相接"
+      ],
+      "bounded_recipe_ids": [
+        "gable-enclosure",
+        "roof-family-tile-language",
+        "grey-tile-green-trim-xieshan"
+      ],
+      "failure_boundary": "不能把一个裸露三角形套给所有屋顶"
+    },
+    {
+      "id": "wall",
+      "name": "墙体与墙脚",
+      "keywords": [
+        "墙体与墙脚",
+        "墙体",
+        "墙脚",
+        "山墙",
+        "五花",
+        "后退封填",
+        "墙身厚度",
+        "砖缝"
+      ],
+      "module": "facade-material",
+      "role": "围护、虚实和角色材质",
+      "host_role": "floor-surface",
+      "outgoing_anchor": "beam-underface",
+      "candidate_visual_expressions": [
+        "实体基层与薄墙饰分开",
+        "台基/柱础与墙脚共同求高度"
+      ],
+      "bounded_recipe_ids": [
+        "gable-enclosure"
+      ],
+      "failure_boundary": "填墙不能覆盖柱础或开口"
+    },
+    {
+      "id": "gate",
+      "name": "门与门洞",
+      "keywords": [
+        "门与门洞",
+        "门",
+        "门洞"
+      ],
+      "module": "facade-material",
+      "role": "入口身份、开合与通行",
+      "host_role": "wall-or-frame",
+      "outgoing_anchor": "passage",
+      "candidate_visual_expressions": [
+        "门框退层与真实净空",
+        "活板门/楼梯用于局部轮廓而非任意放大门片"
+      ],
+      "bounded_recipe_ids": [],
+      "failure_boundary": "正门必须对应来路；牌坊、城门、宅门不能只换材料"
+    },
+    {
+      "id": "window",
+      "name": "窗棂与窗框",
+      "keywords": [
+        "窗棂与窗框",
+        "窗棂",
+        "窗框",
+        "窗格",
+        "棂条",
+        "槛窗"
+      ],
+      "module": "facade-material",
+      "role": "采光、视线、虚实及层次",
+      "host_role": "wall-opening",
+      "outgoing_anchor": "sill-head",
+      "candidate_visual_expressions": [
+        "薄竖杆、开启活板门、墙形各自表达不同留空",
+        "窗眉和窗台绑定真实墙洞"
+      ],
+      "bounded_recipe_ids": [
+        "garden-fixed-screen",
+        "red-frame-window",
+        "hosted-window-expression",
+        "subdivided-mullion-window",
+        "hosted-openwork-grille",
+        "railing-and-window-openwork"
+      ],
+      "failure_boundary": "从现有墙面、端梃和上下横木取净洞口。栅栏、墙臂与玻璃片安装后按最终邻块复查连接。"
+    },
+    {
+      "id": "railing",
+      "name": "栏杆与望柱",
+      "keywords": [
+        "栏杆与望柱",
+        "栏杆",
+        "望柱"
+      ],
+      "module": "exterior-details",
+      "role": "边界、视线与可达",
+      "host_role": "floor-edge",
+      "outgoing_anchor": "terminal-corner",
+      "candidate_visual_expressions": [
+        "栅栏门/墙/栅栏按厚薄目标选择",
+        "端柱、转角、开口按实际路径求连接"
+      ],
+      "bounded_recipe_ids": [
+        "framed-balustrade",
+        "pixel-contour-rail",
+        "polychrome-rail",
+        "railing-and-window-openwork"
+      ],
+      "failure_boundary": "不同楼板边界不可共用固定周期；保护出入口"
+    },
+    {
+      "id": "floor",
+      "name": "楼板与层间",
+      "keywords": [
+        "楼板与层间",
+        "楼板",
+        "层间"
+      ],
+      "module": "structure",
+      "role": "实际楼层和上层落脚",
+      "host_role": "support-grid",
+      "outgoing_anchor": "upper-floor",
+      "candidate_visual_expressions": [
+        "实体承托与薄边缘分离",
+        "上下屋盖/墙脚/楼板共同求高度"
+      ],
+      "bounded_recipe_ids": [],
+      "failure_boundary": "檐数不是楼层数；不留下长柱颈或悬空墙脚"
+    },
+    {
+      "id": "stair",
+      "name": "必要交通与踏步",
+      "keywords": [
+        "必要交通与踏步",
+        "必要交通",
+        "踏步"
+      ],
+      "module": "site",
+      "role": "连续到达、入口和高差",
+      "host_role": "arrival-surface",
+      "outgoing_anchor": "destination-surface",
+      "candidate_visual_expressions": [
+        "踏步宽度对应通行",
+        "半砖/楼梯据行走和轮廓需要选用"
+      ],
+      "bounded_recipe_ids": [],
+      "failure_boundary": "不给楼阁默认外挂长斜梯；必要交通不扩展成内饰"
+    },
+    {
+      "id": "gallery-joint",
+      "name": "廊架与转接",
+      "keywords": [
+        "廊架与转接",
+        "廊架",
+        "转接"
+      ],
+      "module": "structure",
+      "role": "连续行走、屋盖和空间联系",
+      "host_role": "frame-bay",
+      "outgoing_anchor": "neighbor-bay",
+      "candidate_visual_expressions": [
+        "先选廊型和断面再处理转折",
+        "接头为专属改动区，不能仅叠两段预制件"
+      ],
+      "bounded_recipe_ids": [],
+      "failure_boundary": "亭榭构件移入长廊时，重算跨距、转角共格、栏头及门口净宽，现场沿廊走查接口。"
+    },
+    {
+      "id": "courtyard",
+      "name": "院墙与组团接口",
+      "keywords": [
+        "院墙与组团接口",
+        "院墙",
+        "组团接口"
+      ],
+      "module": "groups",
+      "role": "围合、主次和院街空间",
+      "host_role": "site-plan",
+      "outgoing_anchor": "arrival-sequence",
+      "candidate_visual_expressions": [
+        "墙/门/廊按视线留白",
+        "主从体量和连通段先组织"
+      ],
+      "bounded_recipe_ids": [],
+      "failure_boundary": "房屋数量和道路连通不证明组团美感"
+    },
+    {
+      "id": "bridge",
+      "name": "桥梁与码头接口",
+      "keywords": [
+        "桥梁与码头接口",
+        "桥梁",
+        "码头接口"
+      ],
+      "module": "site",
+      "role": "跨越、落岸与水文保护",
+      "host_role": "bank-support",
+      "outgoing_anchor": "travel-deck",
+      "candidate_visual_expressions": [
+        "桥面/桥底/栏杆各自归属",
+        "薄缘不能替代桥身支承"
+      ],
+      "bounded_recipe_ids": [],
+      "failure_boundary": "仅建筑侧接口；地形水文回改交结合Skill"
+    },
+    {
+      "id": "exterior-object",
+      "name": "灯匾额与室外附物",
+      "keywords": [
+        "灯匾额与室外附物",
+        "灯匾额",
+        "室外附物"
+      ],
+      "module": "exterior-details",
+      "role": "身份、照明及生活线索",
+      "host_role": "named-host",
+      "outgoing_anchor": "view-or-use-point",
+      "candidate_visual_expressions": [
+        "先确定母构件和用途后选形",
+        "小物件组合遵循支撑、朝向与留空"
+      ],
+      "bounded_recipe_ids": [],
+      "failure_boundary": "不把灯嵌进墙；不以满铺小物件替代建筑质量"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Exposed concrete, tuff and oxidizing tones",
+  "mc_version": "1.21.4",
+  "fittings": {
+    "structure": "minecraft:smooth_stone",
+    "wall": "minecraft:light_gray_concrete",
+    "trim": "minecraft:polished_tuff",
+    "floor": "minecraft:polished_granite",
+    "ceiling": "minecraft:gray_concrete",
+    "wood": "minecraft:stripped_dark_oak_log[axis=y]",
+    "glass": "minecraft:gray_stained_glass",
+    "pane": "minecraft:gray_stained_glass_pane[east=true,north=false,south=false,waterlogged=false,west=true]",
+    "rail": "minecraft:iron_bars[east=true,north=false,south=false,waterlogged=false,west=true]",
+    "metal": "minecraft:waxed_exposed_cut_copper",
+    "accent": "minecraft:terracotta",
+    "paving": "minecraft:polished_andesite",
+    "curb": "minecraft:andesite_slab[type=bottom,waterlogged=false]",
+    "road": "minecraft:gray_concrete",
+    "marking": "minecraft:white_concrete",
+    "light": "minecraft:ochre_froglight[axis=y]",
+    "leaves": "minecraft:oak_leaves[distance=7,persistent=true,waterlogged=false]",
+    "planting": "minecraft:fern",
+    "water": "minecraft:water[level=0]",
+    "soil": "minecraft:coarse_dirt"
+  },
+  "roles": {
+    "retaining_wall": {
+      "minecraft:tuff": 7,
+      "minecraft:polished_tuff": 3
+    },
+    "garden_bed": {
+      "minecraft:coarse_dirt": 7,
+      "minecraft:rooted_dirt": 3
+    }
+  }
+}

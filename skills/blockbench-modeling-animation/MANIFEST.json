@@ -1,0 +1,631 @@
+{
+  "skill": "blockbench-modeling-animation",
+  "version": "1.3.4",
+  "files": [
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 378,
+      "sha256": "29b490d47fa341308dadc11554ed301c1cc62a844d70ff3c0d83b37b2f5dcf93"
+    },
+    {
+      "path": "assets/case-source/aldrich/最终交付检查.json",
+      "bytes": 8734,
+      "sha256": "777b089f681d311e48dbbcfef553801f70e1a850a8b2bf703017152d99998912"
+    },
+    {
+      "path": "assets/case-source/caligo/audit_contacts.py.txt",
+      "bytes": 2448,
+      "sha256": "f697f864bfaa5fab80126c5e18785409b0a2153a55f1e64ca0717c6a44a1c7d3"
+    },
+    {
+      "path": "assets/case-source/caligo/build_actions.py.txt",
+      "bytes": 12103,
+      "sha256": "8c21e4a910479de0cbe45301e6757e18aa4a6375aa7276d8adcc474551d96ad2"
+    },
+    {
+      "path": "assets/case-source/caligo/check_live_vertices.py.txt",
+      "bytes": 1522,
+      "sha256": "09cca00f1cf1bb195be7f399dbc6c9b52cd71b06c275639069fba6f7828d7523"
+    },
+    {
+      "path": "assets/case-source/caligo/prepare_revision.py.txt",
+      "bytes": 12812,
+      "sha256": "d5852daac65f10d0f20c395ac1c1f293143e6dda74548d4bb4af64af9cb84443"
+    },
+    {
+      "path": "assets/case-source/caligo/rebuild_membranes.py.txt",
+      "bytes": 13775,
+      "sha256": "038f1d4476c1044c38ea7c7d19082ca9f2f6fc6c15572a49496806f74f997a62"
+    },
+    {
+      "path": "assets/case-source/caligo/最终交付结果.json",
+      "bytes": 1235,
+      "sha256": "4337861ababdee4480d3a89fd04e61b86e06fa5b14a3636dba349ffd37d96999"
+    },
+    {
+      "path": "assets/case-source/frost/build_frost.py.txt",
+      "bytes": 8448,
+      "sha256": "28ca01ca740066a4c7e662865c8d73a0794bbe12ecb79763c1e0a433bcf9bc6d"
+    },
+    {
+      "path": "assets/case-source/frost/clean_frost_shell.py.txt",
+      "bytes": 2261,
+      "sha256": "92e6b6bb6d6267fa94ca5c7f55016f6aaee4fe7cafe94180dea2a3909d7ab2e2"
+    },
+    {
+      "path": "assets/case-source/frost/制作报告.json",
+      "bytes": 375,
+      "sha256": "97b27d402232b33f901f82a50080fe5c5ace7601df3d60e3b0758daae9e5173c"
+    },
+    {
+      "path": "assets/case-source/metyr/使用说明.md.txt",
+      "bytes": 5119,
+      "sha256": "6ae16f37740a959fce1c87129e16f4b3c04fe0f1eb7a4bfc10656ff2401766c5"
+    },
+    {
+      "path": "assets/case-source/ranni/approximate_complete_face_seams.py.txt",
+      "bytes": 4039,
+      "sha256": "1384d730da4d004da757bac6b9bf53181ab439c3e249370fa7a16715a495a310"
+    },
+    {
+      "path": "assets/case-source/ranni/refine_existing_ranni_face.py.txt",
+      "bytes": 3997,
+      "sha256": "e20895fd80cd87b7402dfafa23ccb7f4ec26d39e9079c581deea6458c41a77df"
+    },
+    {
+      "path": "assets/case-source/ranni/smooth_hair_junctions.py.txt",
+      "bytes": 5350,
+      "sha256": "09c4d15ced2de2a8fb60e35b63920cef0d97c6d431a73d578c27399409384868"
+    },
+    {
+      "path": "assets/case-source/ranni/严格接缝面带_计划.json",
+      "bytes": 9168,
+      "sha256": "8672e016372a29281452af10a128898d33891dc3939f0cfa9dc6c85bc9d298f0"
+    },
+    {
+      "path": "assets/case-source/ranni/卷发顺接_交付报告.json",
+      "bytes": 426,
+      "sha256": "0bc753003be58dd563dcb737f5071bc7309a2af634dd34d83f11a59ed91de783"
+    },
+    {
+      "path": "assets/case-source/ranni/实边捕捉_检查记录.json",
+      "bytes": 28031,
+      "sha256": "c1efb7854b52491ee2fe1dae8a5b482e9397770da0cf762c535888bc2cc149a5"
+    },
+    {
+      "path": "assets/case-source/ranni/横斜接缝_共同接点.json",
+      "bytes": 3014,
+      "sha256": "d7289b0d07902c5dbe149dd45ac6554d7bca458ae01e47f3d1146b2378e52f67"
+    },
+    {
+      "path": "assets/case-source/ranni/菈妮原脸微雕_交付报告.json",
+      "bytes": 344,
+      "sha256": "2f6f42e8ef88443464618170dd5162dad279b0642dea5e69b5979f00ec6741f2"
+    },
+    {
+      "path": "assets/case-source/titanite/制作过程/refine_texture.py.txt",
+      "bytes": 8075,
+      "sha256": "fbc8502519375d2e8a0ad448acf6f9bef72bbdf6b3f42fb49b81f55e23e43e2b"
+    },
+    {
+      "path": "assets/case-source/titanite/制作过程/局部材质融合核验.json",
+      "bytes": 2576,
+      "sha256": "f16749fa28da22d539e9b7fa1561ad81ab6736bfc971e9669a3ba25d6e78f427"
+    },
+    {
+      "path": "assets/case-source/titanite/动作制作/build_animations.py.txt",
+      "bytes": 7302,
+      "sha256": "4796b706ad7646032f13abb9dc53e4a46b4b59973d486c8898d748b254c8aa6a"
+    },
+    {
+      "path": "assets/case-source/titanite/动作制作/verify_animations.py.txt",
+      "bytes": 2662,
+      "sha256": "aca32311f409bb404adb45184e7d5053eebdd41a12fe963f70823fa31e3c6e36"
+    },
+    {
+      "path": "assets/case-source/titanite/动作制作/生成检查.json",
+      "bytes": 398,
+      "sha256": "6dca599e8facef705040a55e798851991cf77a79d5d22c57d980db471d3d1bea"
+    },
+    {
+      "path": "assets/case-source/titanite/动作制作/逐帧回放验证.json",
+      "bytes": 7745,
+      "sha256": "d4316340ea6d94c8819fb484bf23018f72b59a5f3f07cec81889366bb2205f01"
+    },
+    {
+      "path": "assets/plugins/k4_color.js",
+      "bytes": 195097,
+      "sha256": "a7a917a05f6c7a26fe419c02da02a0d077f3ff84566f8a9095c8a5eabcd126be"
+    },
+    {
+      "path": "assets/plugins/k4_color_README.md",
+      "bytes": 9082,
+      "sha256": "9b006884f06228b60d202a7ffbbdc5ee1af3dc849ec264c85649a1ea4a0dc0c9"
+    },
+    {
+      "path": "assets/plugins/像素打光工作台使用说明.md",
+      "bytes": 5922,
+      "sha256": "7617106f5c3967f7e5815534bb6a6c198fee3ade3d6b0acc2f89b1b08addd867"
+    },
+    {
+      "path": "assets/plugins/集成清单.json",
+      "bytes": 634,
+      "sha256": "ec7cb3420cb974123d1c8d629f7f3b02d90eb50cad8a2eade9017899c48242de"
+    },
+    {
+      "path": "assets/templates/titanite-demon.bbmodel",
+      "bytes": 118875,
+      "sha256": "cccec023a1bd64722771a33e655d4ec3ff90239a9a5b2c3edc40a48a0498a472"
+    },
+    {
+      "path": "assets/templates/绘制约定.json",
+      "bytes": 1179,
+      "sha256": "c81a8e461a18e1c69a9025525c2f1b2f129b4ec33472fc477466264a7b9ff33b"
+    },
+    {
+      "path": "assets/templates/自动配光输入.json",
+      "bytes": 264,
+      "sha256": "bdef6dade9dac692a06963a81f94db1559cdeb1186962c15c83fb7f4257ef1cf"
+    },
+    {
+      "path": "assets/只读参考模板/01_脸型概括.bbmodel",
+      "bytes": 10978,
+      "sha256": "d90f19251e01d7f4b573311163a94ddc430682dc1c42e29ffbd349ad9223c7a2"
+    },
+    {
+      "path": "assets/只读参考模板/02_眼型嘴型与表情.bbmodel",
+      "bytes": 28889,
+      "sha256": "517da2481eae6fbff26280332c9d722641f6ac77f263a4f6a54c1a3b3ba49da6"
+    },
+    {
+      "path": "assets/只读参考模板/03_发束帽缘衔接.bbmodel",
+      "bytes": 21876,
+      "sha256": "4a218ff857f417e28b35a6bbc3814ea6567238fd932131ab08af77c8bcb6b151"
+    },
+    {
+      "path": "assets/只读参考模板/04_花边衣领与喇叭袖.bbmodel",
+      "bytes": 13617,
+      "sha256": "2499a0ab75a72e4f9fb42c93eaf996b61b6f154f8aa3f2b499be353b0634117b"
+    },
+    {
+      "path": "assets/只读参考模板/05_身体曲线与关节.bbmodel",
+      "bytes": 13416,
+      "sha256": "0ee5a37168ef656705c0c25d87de33c14c687864b5941a9fb69283351066ff98"
+    },
+    {
+      "path": "assets/只读参考模板/06_衣帽硬折与整体明暗.bbmodel",
+      "bytes": 9770,
+      "sha256": "2fe7f36b66eb3710045758ef6bd49a00952cdad65d90921faee05dc4c0d55d38"
+    },
+    {
+      "path": "assets/只读参考模板/目录.json",
+      "bytes": 2564,
+      "sha256": "a96db298c48007b2fd01354e994db08e14e6f2beb2f1e34c14cd49461e5debaf"
+    },
+    {
+      "path": "references/capabilities/animation.md",
+      "bytes": 1239,
+      "sha256": "c90ecad1dea636a527cc48c4ad58875aa5b2077c6530f5525b0a0b01e7666567"
+    },
+    {
+      "path": "references/capabilities/appearance.md",
+      "bytes": 4684,
+      "sha256": "d3c8b0a4c7473a884bbf1f1036aad8766f1616f5982dff22523ea0ffff110d91"
+    },
+    {
+      "path": "references/capabilities/geometry.md",
+      "bytes": 3711,
+      "sha256": "e02d3291de02cc90652f8cbe0f9e12d4dd75099cf40930af01740b85d3569bf0"
+    },
+    {
+      "path": "references/capabilities/intake.md",
+      "bytes": 3985,
+      "sha256": "31cf6fbdc95351652342f11139766ddb02371890635ade173c609f5664e3c7cf"
+    },
+    {
+      "path": "references/capabilities/rigging.md",
+      "bytes": 1400,
+      "sha256": "fcf9d4bdc918721ee6da6d8874cb412c15720a7051ab0e4eea7491c6a04d4689"
+    },
+    {
+      "path": "references/capabilities/verification.md",
+      "bytes": 3751,
+      "sha256": "4c4d16ca948192cc883cca76a7302965062fbb01bc58fa2f496cec7ab61b0665"
+    },
+    {
+      "path": "references/cases/aldrich.md",
+      "bytes": 2897,
+      "sha256": "0178e2258fed79f2af79f55075fa073789c62bc0d69e15226ebcb7e85b25ad2c"
+    },
+    {
+      "path": "references/cases/index.md",
+      "bytes": 4119,
+      "sha256": "9f30e678ce3e500a17f6bd4f896eea6be7f46690e52a19375530c774160cb032"
+    },
+    {
+      "path": "references/cases/sources.json",
+      "bytes": 9825,
+      "sha256": "98ba67a1db81eb60937a6198ce3a661e67ece9c5bbc79b1500bce2a47a520fc2"
+    },
+    {
+      "path": "references/cases/征战骑士与非金属打光.md",
+      "bytes": 2369,
+      "sha256": "5b341cfddbce7999f27669d3977427d3f2813d241ac0004ef327145ada76e7a7"
+    },
+    {
+      "path": "references/cases/盖尔制作修复与优化.md",
+      "bytes": 5003,
+      "sha256": "07bc3a9b419ccd9d6e45ebec189f8f9b38bc0c4551cf66cc62e9e2edc72b0b4e"
+    },
+    {
+      "path": "references/defaults/学习历程与方法整合.md",
+      "bytes": 9340,
+      "sha256": "e103291a26d339573bbfcd5a24a38a3a2484336e2a497dbde33d8d155c6c53b2"
+    },
+    {
+      "path": "references/defaults/学习笔记与失败复盘.md",
+      "bytes": 5929,
+      "sha256": "3bba253aeb7f2999b13451a9d489378710980df02d2ba335f5ff4e53a89bd51e"
+    },
+    {
+      "path": "references/defaults/颜色插件辅助.md",
+      "bytes": 4717,
+      "sha256": "7f22adf50b96c928219d30817800758dd8b71f7630ab0f62927649efe498fabf"
+    },
+    {
+      "path": "references/defaults/默认人物抽象与模板.md",
+      "bytes": 6312,
+      "sha256": "9421c8eb5d0c245c3c85d9485becf94522dff943070707e6e7fbcaa5b473a24d"
+    },
+    {
+      "path": "references/defaults/默认配光与像素绘制.md",
+      "bytes": 9210,
+      "sha256": "08171b077b8469b02384e3bf9f24220a660a2edeaa3008eea274014095b7c12d"
+    },
+    {
+      "path": "references/methods/continuous-surfaces.md",
+      "bytes": 5359,
+      "sha256": "63ff56fb721f9f776deb8acf546337bc327693bf5ab924c7d5f9a81b2ab44d61"
+    },
+    {
+      "path": "references/methods/deforming-surfaces.md",
+      "bytes": 2085,
+      "sha256": "e5a9bd919a27566da3a9089f993489124084b6c89ccce57d2ac5794c50da21df"
+    },
+    {
+      "path": "references/methods/minecraft-assets.md",
+      "bytes": 3384,
+      "sha256": "319ef749726c87b742d0fa70bcd63cacea3b8c913402bc8ac13ac16c44e0e650"
+    },
+    {
+      "path": "references/methods/pixel-materials.md",
+      "bytes": 6765,
+      "sha256": "72d0f67173c66dc0ab807ab25ff2c52329453584bcc0262cc154226f1e87d7c8"
+    },
+    {
+      "path": "references/methods/source-motion.md",
+      "bytes": 2216,
+      "sha256": "5510648252c09c2f85a0e37eb0adb9024f976c77287a21776e815d0297108768"
+    },
+    {
+      "path": "references/methods/YSM导入与数据保护.md",
+      "bytes": 4397,
+      "sha256": "6186fc813b8731e3a622b3a0e7133b45355832dcd92fa9d4cb6a74a9b0b19c74"
+    },
+    {
+      "path": "references/methods/像素色阶与冷暖约定.md",
+      "bytes": 6010,
+      "sha256": "d6430e38c2c29c695c4f7311527e6b0b38e802359827e4cb0f7feaf0d9cb6959"
+    },
+    {
+      "path": "references/methods/打光阴影与法线绘制.md",
+      "bytes": 4463,
+      "sha256": "de08ede775bbb02f76ea7806822c870f2646f4a3c2da5615bab54c5b75c3119b"
+    },
+    {
+      "path": "references/methods/连续甲面与藏角.md",
+      "bytes": 2960,
+      "sha256": "22bcdb98bfbbd8264ea43e955df31ffd528dc777eeefe4657dc45c8a444e8e71"
+    },
+    {
+      "path": "references/methods/通用研究与失败诊断.md",
+      "bytes": 3193,
+      "sha256": "dd900d91f03bfec955e6439913a31daee03495cfc48fb44ba0c9d2354fef66d5"
+    },
+    {
+      "path": "references/methods/部位制作与高模概括.md",
+      "bytes": 3185,
+      "sha256": "c3527e5048e261c4a58683c382520156f891c55e76ed656215c82f43443a122a"
+    },
+    {
+      "path": "references/migration.md",
+      "bytes": 5758,
+      "sha256": "460f810d6dfc05b47c092c3f4007fb736fedcd89d23302996c0c1ce2a0e1e8f7"
+    },
+    {
+      "path": "references/options.md",
+      "bytes": 6452,
+      "sha256": "c349e42d179c7d8693ffcd7349bcf21f3a00e6d5b2a54bf69f4adb13034c1160"
+    },
+    {
+      "path": "references/provenance.md",
+      "bytes": 2388,
+      "sha256": "17069ddc6518c94d9a0a5b79dc5463f6a7549c81191743d812a6cc6cac321817"
+    },
+    {
+      "path": "references/recipes/aliens.md",
+      "bytes": 2863,
+      "sha256": "1b931f151abd45d2cd4936b4a9acca025923e75a67c9c56d60b024293a8be596"
+    },
+    {
+      "path": "references/recipes/characters.md",
+      "bytes": 4250,
+      "sha256": "4b2796381db82658ce88b9230bffe1055f5923b7c271af09bcf916eddfc344cc"
+    },
+    {
+      "path": "references/recipes/dragons.md",
+      "bytes": 2245,
+      "sha256": "fef63d7aa3fdb6024f242f6e3012720fd7fac3fd698b750ebbab7bd3a81263a8"
+    },
+    {
+      "path": "references/recipes/image-props.md",
+      "bytes": 1685,
+      "sha256": "d1381337daf9232b6f7b271e7a1d5917dbff3b0c8bcf16944a546f81e97c4305"
+    },
+    {
+      "path": "references/recipes/muscle.md",
+      "bytes": 1297,
+      "sha256": "0d39d3ace59c556bbc2ee3c48f59e7d5175bda9bc4f5999110aa5b29e164d228"
+    },
+    {
+      "path": "references/recipes/statues.md",
+      "bytes": 1149,
+      "sha256": "8eb1b92d87770dc9a56a67df848f69fc5172c9c0db126a65e514b4ae459d0965"
+    },
+    {
+      "path": "references/recipes/weapons.md",
+      "bytes": 1948,
+      "sha256": "cc43cbaf4dae10e19ad5c3c8fa0990ef3832117473a623fa31e3295efc1a38d1"
+    },
+    {
+      "path": "references/release.md",
+      "bytes": 5749,
+      "sha256": "1c8630fcd5b9ecfa54bceeed1ff9c3f5b1f48a0c2e6dbfd32b2057003d636cab"
+    },
+    {
+      "path": "references/script-migration.json",
+      "bytes": 8091,
+      "sha256": "5355668d8413b1c4583eb07ebd62c8d842e827ba9c65fe6c28c56ddeac1c65a2"
+    },
+    {
+      "path": "references/source-catalog.json",
+      "bytes": 721538,
+      "sha256": "02ca7a16bf6f0ff88719898f6475ff06757e8ac2eb0a061e2e395454cd891799"
+    },
+    {
+      "path": "references/tools.md",
+      "bytes": 8356,
+      "sha256": "755eba95b1626e573a3777a23a3983e30a6ca59e2822cd7aa491a6abb3ca8198"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 25,
+      "sha256": "f3515267ee55f2e4075bcd9094143ca71711834115d4a9a1317ecbf7fdd8e3ab"
+    },
+    {
+      "path": "scripts/bbmodel_tools.py",
+      "bytes": 10649,
+      "sha256": "1069de3824678a88799fb9c480a9715989f0a65167c2270f692e8423bbc2b552"
+    },
+    {
+      "path": "scripts/bbtool.py",
+      "bytes": 1951,
+      "sha256": "2144d18310d3d6f549039cad4d804be392f0473f7e04e3bc0ba1d797e03fc297"
+    },
+    {
+      "path": "scripts/build_reference_templates.py",
+      "bytes": 11308,
+      "sha256": "c64f4921da92bedd6739dd3e95214b8dea1f21fafb3857eced363816f8674ca6"
+    },
+    {
+      "path": "scripts/check_protected_region.py",
+      "bytes": 5772,
+      "sha256": "e628c301a09c37777a2b21442fa513875eb4e02e96768b9b024d900fd87c1114"
+    },
+    {
+      "path": "scripts/color_helper.py",
+      "bytes": 1095,
+      "sha256": "88ee1c7a44d81b63299a150d93fef5508cd39e9785fb977e0e61a1908f5d3617"
+    },
+    {
+      "path": "scripts/compact_model.py",
+      "bytes": 2520,
+      "sha256": "b12aeb50754baef4750b4a86b155dab67bd000bee46dfb52aadaf5d9b95e0224"
+    },
+    {
+      "path": "scripts/compare_native.py",
+      "bytes": 858,
+      "sha256": "96b2a97fb256c1a020d883a4c2fc4936f7ca713d5039f1b7f66c3689ddae1cc4"
+    },
+    {
+      "path": "scripts/compare_snapshots.py",
+      "bytes": 1877,
+      "sha256": "bd8bcc553e2ebccc9803308777d9797655f0d502622e931cbfa4de9a2cafd0c7"
+    },
+    {
+      "path": "scripts/creature_audit.py",
+      "bytes": 3523,
+      "sha256": "13db6662dfda436d206bbeafa79c630a16c1c46e97df2c9315f2a72e1af1c5b3"
+    },
+    {
+      "path": "scripts/cube_math.py",
+      "bytes": 2168,
+      "sha256": "f3ffb0af9a0775362ad4c5fcb511f24efd5d813d76d71e60b402ecbe8af6b438"
+    },
+    {
+      "path": "scripts/lighting_field.py",
+      "bytes": 2704,
+      "sha256": "6c542ef7e51b52d50ef5166c2aad385d2c73b1c2f5f089b4d6cf215cb6d54859"
+    },
+    {
+      "path": "scripts/lighting_plan.py",
+      "bytes": 8596,
+      "sha256": "c300602228018e144ac6188ba985339abe99264b752c285477f6e853364f1f5a"
+    },
+    {
+      "path": "scripts/manual_edit_guard.py",
+      "bytes": 8997,
+      "sha256": "c7d66f58253cca135770b44d1f85c89c2ea03785d05e5cd1dbd32526d23b14cc"
+    },
+    {
+      "path": "scripts/material_inventory.py",
+      "bytes": 4661,
+      "sha256": "36b31fa3bcd5eb136421afcfb20ec905a62325015461ae4e147258efaa34bc20"
+    },
+    {
+      "path": "scripts/mcp_client.py",
+      "bytes": 5667,
+      "sha256": "39fe942a174df9fbd48c2539bd7ea987504d3eff19684cab92dc671f7461d241"
+    },
+    {
+      "path": "scripts/model_audit.py",
+      "bytes": 6134,
+      "sha256": "9650f0d34f0742795b11d684a5ddafffbafd1a65de3328a47ab673fb2eb90adf"
+    },
+    {
+      "path": "scripts/motion_math.py",
+      "bytes": 2842,
+      "sha256": "fc072518bb174a6ca96c89f52eb65b053a527eb45ed98696d11add5f508b1674"
+    },
+    {
+      "path": "scripts/package_skill.py",
+      "bytes": 3454,
+      "sha256": "969c8744519d64504e51255f9ee8e00fc400da2167eae06c6bca4b9d41408aaa"
+    },
+    {
+      "path": "scripts/palette_audit.py",
+      "bytes": 6996,
+      "sha256": "e28a12adb1a4db5053fcb0a8fe6a561c67f750ac5af8bc3adfc92ddec90ab9d2"
+    },
+    {
+      "path": "scripts/pixel_material.py",
+      "bytes": 4088,
+      "sha256": "628441a399d4bb04872deb918f30b4c005c5ad4ecfc0dabdbc3452c49d6deeca"
+    },
+    {
+      "path": "scripts/project_options.py",
+      "bytes": 5317,
+      "sha256": "14050c8e66b679de6459a8c3ac6f20917e006ab88c808facd2a72f9955730b74"
+    },
+    {
+      "path": "scripts/prune_hidden_cubes.py",
+      "bytes": 10478,
+      "sha256": "94976153cbe43b6df7195fb84f90c5b619cf59c4f2c8c46653234e21f37dee98"
+    },
+    {
+      "path": "scripts/reference_templates.py",
+      "bytes": 1975,
+      "sha256": "0b2e782e7ee2ecc7fd9d278443cfd518e2009af821c56a73aa591d28b2d4a1cd"
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "bytes": 23,
+      "sha256": "67a9c15a6fa737b3ea8f2920b6f8cf51cdbbbdaee9ee4545db64e21fa15ae7ac"
+    },
+    {
+      "path": "scripts/self_check.py",
+      "bytes": 2122,
+      "sha256": "c5f1ec871ddd04ccd98b789c7220a99abfbd23611e2413004a82121a9bf5fdef"
+    },
+    {
+      "path": "scripts/simplify_mesh_regions.py",
+      "bytes": 5896,
+      "sha256": "8cf55b2e93b570cf7e794ae4dd88e7d62704e2aabf6cd37b268c1a488798cb17"
+    },
+    {
+      "path": "scripts/style_audit.py",
+      "bytes": 9644,
+      "sha256": "143360814720afa8198afeff5677c02f467d49272334be449f03fd1eb03a3b98"
+    },
+    {
+      "path": "scripts/surface_tools.py",
+      "bytes": 6585,
+      "sha256": "1bdc227cbeeac712d5a71f0643c552914b2223ee309893f5c55a42e973917b3e"
+    },
+    {
+      "path": "scripts/test_default_painting.py",
+      "bytes": 5428,
+      "sha256": "cb7845a947ea92036ff5b893b8d9b35fd87d07e8793cc7e39713690ba2d80885"
+    },
+    {
+      "path": "scripts/test_dragon_tools.py",
+      "bytes": 2519,
+      "sha256": "319cd347860016bef03b413b468cc13800a7605df937fde47eb52f9b1ea780d2"
+    },
+    {
+      "path": "scripts/test_manual_edit_guard.py",
+      "bytes": 4710,
+      "sha256": "5eaff06c3c8e1dcf009683786b8c1431b94180350d214cb83162661e39934e67"
+    },
+    {
+      "path": "scripts/test_palette_audit.py",
+      "bytes": 3435,
+      "sha256": "d67689c2da36ee900f657a4707f9e12e85a6b2781b2005dfb899fa0c54a1ae81"
+    },
+    {
+      "path": "scripts/test_prune_hidden_cubes.py",
+      "bytes": 5402,
+      "sha256": "e82e16698d186428b5e4daa144f28f08937a8020dde6fa203eba8695ce565943"
+    },
+    {
+      "path": "scripts/test_surfaces.py",
+      "bytes": 3837,
+      "sha256": "eccd375a91b312d4df6c3572a08a63539d41252f590bfb23d938264073c21dc8"
+    },
+    {
+      "path": "scripts/test_tools.py",
+      "bytes": 3394,
+      "sha256": "cf51da15c595baa36380eee346909aa1388223628beb89088a771d002035470d"
+    },
+    {
+      "path": "scripts/test_unified.py",
+      "bytes": 7455,
+      "sha256": "e8b9bbaf16729ba7599de6f3550b619d78bf90ead71533b97602824b0b9cb2e2"
+    },
+    {
+      "path": "scripts/validate_release.py",
+      "bytes": 2744,
+      "sha256": "f0732e0a029e32dc07549021f9044c5c1004fa07a6c20f3d81e83e3ee854d2ad"
+    },
+    {
+      "path": "scripts/weapon_audit.py",
+      "bytes": 5213,
+      "sha256": "cdfc0213274459323161de6cfaf4d3407b8d3e5f82bed21b83f8b7546993fa9d"
+    },
+    {
+      "path": "scripts/wing_surface_utils.py",
+      "bytes": 3498,
+      "sha256": "8d8b489134f8239f5d231c76d5dda7f8d7102aaf945ea1b90c420e1f17cd39b2"
+    },
+    {
+      "path": "scripts/ysm/回归检查.py",
+      "bytes": 4532,
+      "sha256": "705501ba0434fa46448078a4a9a59cfdec69b392a718ae24b13309f1a199486d"
+    },
+    {
+      "path": "scripts/ysm/坐标与采样.py",
+      "bytes": 3017,
+      "sha256": "0f466c60a49d6bc6c6063740dbf2f9f41269289a80199f61440431d4bbe8b39d"
+    },
+    {
+      "path": "scripts/ysm/检查与提取.py",
+      "bytes": 6540,
+      "sha256": "259b4d69d17d06c89f7f89960d4b093c52807e36111a225acb127fe279eefb33"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 9995,
+      "sha256": "12f32c9e08beafd52245f1752f0eb571811f898ba98832a1491e26d50d8ff269"
+    }
+  ]
+}

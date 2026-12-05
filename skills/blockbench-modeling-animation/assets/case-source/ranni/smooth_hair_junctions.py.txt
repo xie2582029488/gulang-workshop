@@ -1,0 +1,72 @@
+from session import *
+from cube_math import obb,euler_zyx
+import copy,uuid,math
+base=json.loads((W/'卷发平滑接缝_制作前.json').read_text('utf8'));raw=base['raw'];m=copy.deepcopy(raw);lookup={e['uuid']:e for e in raw['elements']}
+hg=next(g['uuid'] for g in raw['groups'] if g['name']=='菈妮_原版头发_Cube抽象')
+def find(ns,id):
+ for n in ns:
+  if isinstance(n,dict):
+   if n['uuid']==id:return n
+   q=find(n['children'],id)
+   if q:return q
+hn=find(m['outliner'],hg);E=[];oldids=[];records=[];checks=[]
+for node in hn['children']:
+ es=[lookup[id] for id in node['children'] if isinstance(id,str)]
+ if len(es)<2:continue
+ oldids.extend(e['uuid'] for e in es);geo=[obb(e) for e in es];centers=np.array([c for c,h,r in geo]);dirs=np.array([r[:,1] for c,h,r in geo]);sizes=np.array([h*2 for c,h,r in geo]);n=len(es)
+ P=[centers[0]-dirs[0]*(sizes[0,1]/2-.06)]
+ for i in range(n-1):
+  A=np.stack([dirs[i],-dirs[i+1]],1);coef=np.linalg.lstsq(A,centers[i+1]-centers[i],rcond=None)[0]
+  p=(centers[i]+dirs[i]*coef[0]+centers[i+1]+dirs[i+1]*coef[1])/2
+  if abs(dirs[i]@dirs[i+1])>.9995:p=(centers[i]+centers[i+1])/2
+  P.append(p)
+ P.append(centers[-1]+dirs[-1]*(sizes[-1,1]/2-.06));P=np.array(P)
+ lengths=np.linalg.norm(np.diff(P,axis=0),axis=1);arc=np.r_[0,np.cumsum(lengths)];L=arc[-1]
+ # Rounded mitres are local to a sharp turn; all long runs and end points stay in place.
+ out=[P[0]];params=[0.];corners=0;deviations=[]
+ for i in range(1,n):
+  d1=(P[i]-P[i-1])/lengths[i-1];d2=(P[i+1]-P[i])/lengths[i];angle=math.acos(np.clip(d1@d2,-1,1))
+  if angle<math.radians(25):out.append(P[i]);params.append(arc[i]);continue
+  trim=min(.65,lengths[i-1]*.24,lengths[i]*.24)
+  a=P[i]-d1*trim;b=P[i];c=P[i]+d2*trim
+  pieces=1 if angle<math.radians(55) else 2
+  for t in np.linspace(0,1,pieces+1):
+   q=(1-t)**2*a+2*(1-t)*t*b+t*t*c;out.append(q);params.append(arc[i]+(2*t-1)*trim)
+  deviations.append(trim*np.linalg.norm(d2-d1)/4);corners+=1
+ out.append(P[-1]);params.append(L);ps=np.array(out);ts=np.array(params)
+ valid=np.r_[True,np.linalg.norm(np.diff(ps,axis=0),axis=1)>.02];ps=ps[valid];ts=ts[valid]
+ # Retain the original broad width taper; parallel transport prevents arbitrary roll at joints.
+ midarc=(arc[:-1]+arc[1:])/2;midts=(ts[:-1]+ts[1:])/2
+ widths=np.interp(midts,midarc,sizes[:,0]);depths=np.interp(midts,midarc,sizes[:,2]);ys=np.diff(ps,axis=0);ls=np.linalg.norm(ys,axis=1);ys/=ls[:,None]
+ Rs=[];prev=geo[0][2][:,0]
+ for y in ys:
+  x=prev-y*(prev@y);x/=np.linalg.norm(x);z=np.cross(x,y);Rs.append(np.stack([x,y,z],1));prev=x
+ ext=np.full((len(ls),2),.025)
+ for i in range(len(ls)-1):
+  # Extension uses the actual bend direction, not full diagonal radius (which made the spikes).
+  normal=ys[i]+ys[i+1];normal/=np.linalg.norm(normal)
+  for k,end in [(i,1),(i+1,0)]:
+   r=Rs[k];support=(abs(r[:,0]@normal)*widths[k]+abs(r[:,2]@normal)*depths[k])/2
+   ext[k,end]=support/max(.2,abs(ys[k]@normal))+.018
+ children=[]
+ tex=es[0]['faces']['north']['texture'];uv=es[0]['faces']['north']['uv'];u0,u1=min(uv[0],uv[2]),max(uv[0],uv[2]);vstart=min(min(e['faces']['north']['uv'][1::2]) for e in es);vend=max(max(e['faces']['north']['uv'][1::2]) for e in es)
+ for i,(a,b) in enumerate(zip(ps,ps[1:])):
+  cc=(a+b)/2+ys[i]*(ext[i,1]-ext[i,0])/2;size=np.array([widths[i],ls[i]+sum(ext[i]),depths[i]])
+  # Extend UV flow along the actual elongated block too; at a joint both sample the same colour.
+  va=vstart+(ts[i]-ext[i,0])/L*(vend-vstart);vb=vstart+(ts[i+1]+ext[i,1])/L*(vend-vstart);va=max(vstart,va);vb=min(vend,vb)
+  faces={f:{'texture':tex,'uv':[u0,vb,u1,va]} for f in ['north','south','east','west','up','down']}
+  faces['south']['uv']=[u1,vb,u0,va];faces['east']['uv']=[u1-3,vb,u1,va];faces['west']['uv']=[u0,vb,u0+3,va]
+  faces['up']['uv']=[u0,vb,u1,min(vend+.8,vb+.5)];faces['down']['uv']=[u0,va,u1,min(vend+.8,va+.5)]
+  e={'name':es[0]['name'].split('_接块')[0]+f'_顺接{i+1:02d}','type':'cube','uuid':str(uuid.uuid4()),'from':(cc-size/2).round(6).tolist(),'to':(cc+size/2).round(6).tolist(),'origin':cc.round(6).tolist(),'rotation':np.round(euler_zyx(Rs[i]),6).tolist(),'box_uv':False,'visibility':es[0].get('visibility',True),'faces':faces}
+  E.append(e);children.append(e['uuid'])
+ for i in range(len(children)-1):checks.append((children[i],children[i+1],ps[i+1].tolist()))
+ node['children']=children
+ records.append({'name':es[0]['name'].split('_接块')[0],'old':n,'new':len(children),'sharp_turns_preserved':corners,'max_local_centerline_shift':max(deviations or [0])})
+oldset=set(oldids);m['elements']=[e for e in m['elements'] if e['uuid'] not in oldset]+E
+newmap={e['uuid']:e for e in E}
+for a,b,p in checks:
+ for id in [a,b]:
+  c,h,r=obb(newmap[id]);assert np.all(np.abs((np.array(p)-c)@r)<h+.00001)
+(W/'卷发顺接_候选.bbmodel').write_text(json.dumps(m,ensure_ascii=False,separators=(',',':')),'utf8')
+report={'project':base['uuid'],'hair_group':hg,'old_ids':oldids,'new_ids':[e['uuid'] for e in E],'hair_before':len(oldids),'hair_after':len(E),'joints_checked':len(checks),'sharp_turns_preserved':sum(r['sharp_turns_preserved'] for r in records),'max_local_centerline_shift':max(r['max_local_centerline_shift'] for r in records),'strands':records}
+(W/'卷发顺接_计划.json').write_text(json.dumps(report,ensure_ascii=False),'utf8');print({k:v for k,v in report.items() if k not in ['old_ids','new_ids','strands']})

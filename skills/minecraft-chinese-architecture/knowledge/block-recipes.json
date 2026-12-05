@@ -1,0 +1,1751 @@
+{
+  "schema": "minecraft-chinese-architecture/block-recipes/5",
+  "recipes": [
+    {
+      "id": "thin-frieze",
+      "module": "facade-material",
+      "role": "梁下薄花枋",
+      "keywords": [
+        "花枋",
+        "薄花枋",
+        "檐下花枋",
+        "栅栏门横带",
+        "活板门花枋"
+      ],
+      "context_keywords": [
+        "方亭",
+        "前廊",
+        "梁枋",
+        "枋"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "frieze_cells",
+      "requirements": "两端一格宽的柱头和上方主梁先定位。origin 在左端柱轴、横带基准层，函数只写两柱之间。",
+      "scope": "跨度允许 5–12 格。方亭可用 10、12 格，前廊可取 8 或 10 格的 X 向薄板段。",
+      "method": "gate-wall 用两端矮墙衔接中段闭合栅栏门。trapdoor 把饰带抬一格，两端倒楼梯、中段上半活板门。",
+      "parameters": {
+        "span": "默认 10。端柱轴距，5–12 格",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "axis": "默认 \"x\"。x 或 z，取构件纵向或横带方向",
+        "method": "默认 \"gate-wall\"。gate-wall 或 trapdoor"
+      },
+      "review": [
+        "先核靠墙门栏的 in_wall 下沉，再叠加端柱检查端部两格的最终轮廓。"
+      ],
+      "example_parameters": {
+        "span": 10,
+        "method": "gate-wall"
+      }
+    },
+    {
+      "id": "half-offset-arm",
+      "module": "structure",
+      "role": "半格错层的装饰挑架",
+      "keywords": [
+        "半格挑架",
+        "外挑架",
+        "悬挑木架",
+        "半砖接触",
+        "错半格"
+      ],
+      "context_keywords": [
+        "柱外",
+        "根端"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "arm_cells",
+      "requirements": "提供根端和外柱。origin 为第一根原木底部。",
+      "scope": "沿 +Z 共七格，外段比内段低一格。",
+      "method": "中间两格各用下层 top 加上层 bottom，两半接成跨层的一格高截面。stair-corbel 在下缘加倒楼梯。",
+      "parameters": {
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "method": "默认 \"paired-slabs\"。paired-slabs、stair-corbel 或 missing-half-negative（缺片对照）"
+      },
+      "review": [
+        "侧看两处换高的端面对接。missing-half-negative 会漏掉下面的半砖，只用于比较。"
+      ],
+      "example_parameters": {
+        "method": "paired-slabs"
+      }
+    },
+    {
+      "id": "gable-tile-rhythm",
+      "module": "roof",
+      "role": "两坡屋面的半格瓦垄与通长正脊",
+      "keywords": [
+        "瓦垄",
+        "瓦垄节奏",
+        "瓦垄闭合",
+        "瓦列",
+        "瓦条",
+        "正脊",
+        "双坡",
+        "半格屋面"
+      ],
+      "context_keywords": [
+        "厅堂",
+        "瓦沟",
+        "山墙"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "tile_roof_cells",
+      "requirements": "先完成山墙和檩架。bounds 为闭区间 [最小X,最小Z,最大X,最大Z]，中间至少留一列脊格。",
+      "scope": "三开间双坡厅可按宽 30、36 或 42 格，进深 12、14 或 16 格比对。正脊沿 X。",
+      "method": "顺 Z 起坡，相邻 X 列半格错高。按各列屋皮共同的脊顶区间连续封脊，最后放两端楼梯。",
+      "parameters": {
+        "bounds": "必填。含端点的四个整数 [x0,z0,x1,z1]；x1−x0 ≥ 2，z1 > z0",
+        "eave": "默认 14。檐部基准高，以整格计",
+        "rise": "默认 6。脊与檐的起高差，以整格计",
+        "mode": "默认 0。0 半格瓦垄、1 素面、2 粗条对照"
+      },
+      "review": [
+        "从山面看瓦垄是否遮住脊脚，再从脊下找透空。mode=2 将垄抬高 1.5 格，用于识别过粗瓦条。"
+      ],
+      "example_parameters": {
+        "bounds": [
+          0,
+          0,
+          30,
+          12
+        ],
+        "eave": 14,
+        "rise": 6,
+        "mode": 0
+      }
+    },
+    {
+      "id": "alternating-eave",
+      "module": "facade-material",
+      "role": "倒楼梯与薄木片交替的檐下直带",
+      "keywords": [
+        "檐下交替",
+        "檐下齿",
+        "白色托端",
+        "倒楼梯",
+        "木薄片"
+      ],
+      "context_keywords": [
+        "直檐",
+        "门厅"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "eave_band_cells",
+      "requirements": "宿主提供紧邻带顶的承接木件。横带沿 X，确定南、北立面。",
+      "scope": "一条正面或背面直檐，包含两端；转向须连同宿主转换。",
+      "method": "偶数格用上半石英楼梯，奇数格用水平闭合木活板门。",
+      "parameters": {
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "span": "默认 12。两端距离，整数 ≥1",
+        "method": "默认 0。0 楼梯与木片、1 连续上半砖、2 连续石英方块",
+        "face": "默认 \"south\"。south 或 north"
+      },
+      "review": [
+        "在檐下沿横带看托端和木片能否逐个分辨，确认上承接面没有半格净空。"
+      ],
+      "example_parameters": {
+        "span": 12,
+        "method": 0
+      }
+    },
+    {
+      "id": "framed-balustrade",
+      "module": "facade-material",
+      "role": "直段柱间透空栏杆",
+      "keywords": [
+        "栏杆",
+        "栏板",
+        "透空栏板",
+        "栏台",
+        "栏口",
+        "栅栏门栏杆",
+        "望柱"
+      ],
+      "context_keywords": [
+        "平台",
+        "廊台",
+        "台阶"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "balustrade_cells",
+      "requirements": "宿主提供楼板和入口。a、b 是两端 XZ 柱心，必须同行或同列。floor_y 在楼板顶面的上一格。",
+      "scope": "X/Z 两向直段。8、10 或 12 格可与前廊和楼台分段配用。",
+      "method": "每四格或端部立柱，柱上加半砖帽，柱间横栏依方法使用门栏、栅栏或实板。",
+      "parameters": {
+        "a": "默认 [0,0]。起端柱心的 [x,z]",
+        "b": "默认 [12,0]。末端柱心的 [x,z]，与起端共 X 或共 Z",
+        "floor_y": "默认 0。栏体第一格的整数 Y 坐标，立于宿主楼板上方",
+        "method": "默认 0。0 云杉栅栏门、1 连续木栅栏、2 深色木实板"
+      },
+      "review": [
+        "从入口沿行进线核对台阶与栏口的宽度和位置，留出门栏底部可见空隙。"
+      ],
+      "example_parameters": {
+        "a": [
+          0,
+          0
+        ],
+        "b": [
+          12,
+          0
+        ],
+        "floor_y": 1
+      }
+    },
+    {
+      "id": "garden-fixed-screen",
+      "module": "facade-material",
+      "role": "园墙内七排固定漏窗",
+      "keywords": [
+        "漏窗",
+        "月洞窗",
+        "园林漏窗",
+        "园墙窗屏",
+        "窗角返边"
+      ],
+      "context_keywords": [
+        "园墙",
+        "借景"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "garden_screen_cells",
+      "requirements": "宿主先给地面、院墙和嵌窗位置。origin 为居中的首排窗芯，窗墙沿 X。",
+      "scope": "七排窗芯，收分半宽为 1/2/3/3/3/2/1 格；亦可选矩形。",
+      "method": "按排布置木格或空气，收分转折处回填完整石框，上缘用石半砖封口。",
+      "parameters": {
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "method": "默认 0。0 收分木格窗、1 收分空窗、2 方格木窗"
+      },
+      "review": [
+        "从两侧看收分转角是否闭合，确认空窗打开时窗后实际能看到的景物。"
+      ],
+      "example_parameters": {
+        "method": 0
+      }
+    },
+    {
+      "id": "stepped-visual-corbel",
+      "module": "structure",
+      "role": "柱头外侧的简化阶梯托件",
+      "keywords": [
+        "柱头托架",
+        "阶梯托件",
+        "柱头牛腿",
+        "错半格挑架"
+      ],
+      "context_keywords": [
+        "支托",
+        "柱头",
+        "出挑"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "stepped_bracket_cells",
+      "requirements": "宿主提供根端的实柱和挑出两格处的承接面。同一格按输出先后合并。",
+      "scope": "南北向柱头局部已有实例，接口支持四个正交方向。用途是表达简化托架外形。",
+      "method": "根端做横臂并补实中央座，向外错升半砖或布置两格倒楼梯，最外格补成实座。",
+      "parameters": {
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "face": "默认 \"south\"。north、east、south 或 west，取构件朝外的正交方向",
+        "method": "默认 0。0 成对半砖、1 倒楼梯、2 厚实块对照"
+      },
+      "review": [
+        "斜下视检查根端是否压在柱头，外座是否贴到承檐面，侧翼间留空。"
+      ],
+      "example_parameters": {
+        "face": "south",
+        "method": 0
+      }
+    },
+    {
+      "id": "layered-frieze",
+      "module": "facade-material",
+      "role": "木框浅色花枋与外侧彩点",
+      "keywords": [
+        "檐下横带",
+        "薄白横带",
+        "彩门栏花枋",
+        "木框白片",
+        "端柱悬缝"
+      ],
+      "context_keywords": [
+        "花枋",
+        "梁下",
+        "门厅"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "layered_frieze_cells",
+      "requirements": "上方承接框和地面轴线由宿主提供。沿 X，端柱高三格。",
+      "scope": "用于朝北或朝南的直立面，跨度至少四格。",
+      "method": "上下排木半砖加中排石英薄片；在中间三格的外侧加青、橙、青三扇闭合门栏。",
+      "parameters": {
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "span": "默认 8。端点格距，≥4",
+        "method": "默认 0。0 白半砖、1 白方块、2 实木横带",
+        "face": "默认 \"south\"。south 或 north"
+      },
+      "review": [
+        "两端应从底至顶保留整柱，从正面和下方看白片厚度及彩点遮挡。"
+      ],
+      "example_parameters": {
+        "span": 8,
+        "method": 0
+      }
+    },
+    {
+      "id": "pixel-contour-rail",
+      "module": "facade-material",
+      "role": "沿像素化折线贴地的栏杆",
+      "keywords": [
+        "斜向栏杆",
+        "八角栏杆",
+        "折线栏杆",
+        "像素轮廓",
+        "阶梯斜边"
+      ],
+      "context_keywords": [
+        "塔台",
+        "楼板"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "contour_rail_cells",
+      "requirements": "提供按路径排列的 XZ 轮廓点，每点下方须有楼板。转弯用共享边的方格连接。",
+      "scope": "适用逐格转折的楼板外轮廓，最少四个输入点。",
+      "method": "按四邻格决定 fence 或 iron_bars 每一侧的连接，每八点设置一根带帽木柱。",
+      "parameters": {
+        "points": "必填。有序 XZ 二元数组，至少四点，使用逐格共边路径",
+        "floor_y": "默认 0。栏体第一格的整数 Y 坐标，立于宿主楼板上方",
+        "method": "默认 0。0 木栅栏、1 铁栏杆、2 木板实栏"
+      },
+      "review": [
+        "从上方沿栏追踪两端和拐角，避免只有对角相邻的断点，再在客户端核对栅栏重连。"
+      ],
+      "example_parameters": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "floor_y": 1
+      }
+    },
+    {
+      "id": "octagonal-half-roof",
+      "module": "roof",
+      "role": "八角塔的分层半格屋盖",
+      "keywords": [
+        "八角屋盖",
+        "八角塔",
+        "八条棱线",
+        "八角攒尖",
+        "八角屋面"
+      ],
+      "context_keywords": [
+        "塔楼",
+        "上层楼身"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "octagonal_roof_cells",
+      "requirements": "提供径向柱架、檐边支承及上层墙脚位置。center 为中心 XZ。",
+      "scope": "四层塔可分别比较 14、10、9、8 格屋盖半径；屋身半径要另外取值。",
+      "method": "按八角轮廓量到中心的相对距离，半格量化坡面，在八条棱和檐边改用青色半砖。hole 留出中部孔口。",
+      "parameters": {
+        "center": "默认 [0,0]。屋盖中心 [x,z]",
+        "radius": "默认 12。屋盖半径，整数 ≥4",
+        "eave": "默认 10。檐部基准高（格）",
+        "rise": "默认 6。屋顶相对檐口的起高（格）",
+        "hole": "默认 0。中心留空半径，0 ≤ hole < radius"
+      },
+      "review": [
+        "俯视检查八条棱与檐角逐一相接，侧看上层墙脚与屋盖之间的柱颈。"
+      ],
+      "example_parameters": {
+        "radius": 12,
+        "eave": 10,
+        "rise": 6,
+        "hole": 0
+      }
+    },
+    {
+      "id": "red-white-motif",
+      "module": "facade-material",
+      "role": "带红色背衬的红白檐下纹样",
+      "keywords": [
+        "红白花纹",
+        "檐下花纹",
+        "红白横带",
+        "花纹背衬"
+      ],
+      "context_keywords": [
+        "檐下",
+        "彩饰"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "red_white_frieze_cells",
+      "requirements": "沿 X 或 Z 明确外向。端柱整格，纹样后面要有内退一格的红色衬底。",
+      "scope": "四排直带，端距至少六格，纹样按六格重复。",
+      "method": "中间两排用桦木上、下半砖错位组纹，顶排用浅色薄边收口，背衬由函数一并输出。",
+      "parameters": {
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "span": "默认 8。两端格距，≥6",
+        "axis": "默认 \"x\"。x 或 z，取构件纵向或横带方向",
+        "method": "默认 0。0 半砖纹样、1 宽白带、2 实红带",
+        "normal": "默认 1。1 或 -1，沿 X 带对应 ±Z，沿 Z 带对应 ±X"
+      },
+      "review": [
+        "室外正视看花纹背面是否透天，检查有无覆写旁侧窗洞。"
+      ],
+      "example_parameters": {
+        "span": 8,
+        "axis": "x",
+        "normal": 1
+      }
+    },
+    {
+      "id": "polychrome-rail",
+      "module": "facade-material",
+      "role": "红柱、青栏与金色柱帽",
+      "keywords": [
+        "红柱青栏",
+        "彩色栏台",
+        "青色横栏",
+        "金色柱帽"
+      ],
+      "context_keywords": [
+        "楼台",
+        "栏杆"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "polychrome_rail_cells",
+      "requirements": "先给连续楼板，再定共 X 或共 Z 的两个不同端点，floor_y 为立栏首格。",
+      "scope": "沿 X/Z 的楼台直段，每五格和终点立柱。",
+      "method": "红色实柱接金色压力板帽，柱间放青色门栏与红木半砖扶手。",
+      "parameters": {
+        "a": "默认 [0,0]。起端柱心的 [x,z]",
+        "b": "默认 [10,0]。末端柱心的 [x,z]，与起端共 X 或共 Z",
+        "floor_y": "默认 0。栏体第一格的整数 Y 坐标，立于宿主楼板上方",
+        "method": "默认 0。0 青色门栏、1 青色栅栏、2 红木实栏"
+      },
+      "review": [
+        "看柱帽是否有实面承接，横栏只连往两侧柱；若改转折，须重新核对相邻连接。"
+      ],
+      "example_parameters": {
+        "a": [
+          0,
+          0
+        ],
+        "b": [
+          10,
+          0
+        ],
+        "floor_y": 1,
+        "method": 0
+      }
+    },
+    {
+      "id": "red-frame-window",
+      "module": "facade-material",
+      "role": "红木色矩形窗框和青色竖棂",
+      "keywords": [
+        "红框窗",
+        "青色窗棂",
+        "细竖窗杆",
+        "独立栅栏杆"
+      ],
+      "context_keywords": [
+        "木窗",
+        "外墙"
+      ],
+      "implementation": "scripts/learned_block_language.py",
+      "function": "red_frame_screen_cells",
+      "requirements": "提供可容纳完整四边框的矩形墙段。origin 在框底端，face 对应立面朝向。",
+      "scope": "跨度至少三格，内部高度至少两格；X/Z 两个直面。",
+      "method": "用红树木板围成四边窗框，框内用关闭四向连接的青色栅栏显出竖杆，或改用直立活板门。",
+      "parameters": {
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "span": "默认 6。窗框两端轴距，≥3",
+        "height": "默认 4。窗框内净高，≥2",
+        "axis": "默认 \"x\"。x 或 z，取构件纵向或横带方向",
+        "method": "默认 0。0 单根细栅栏、1 打开活板门、2 白色满板",
+        "face": "默认 \"south\"。north、east、south 或 west，取构件朝外的正交方向"
+      },
+      "review": [
+        "从斜角看竖杆间隙，再读实际邻接后的栅栏状态。"
+      ],
+      "example_parameters": {
+        "span": 6,
+        "height": 4,
+        "axis": "x",
+        "face": "south",
+        "method": 0
+      }
+    },
+    {
+      "id": "layered-pavilion-bay",
+      "module": "structure",
+      "role": "方亭一跨的柱头与透空横带",
+      "keywords": [
+        "方亭檐下",
+        "亭柱",
+        "层叠柱头",
+        "透空横带",
+        "凉亭柱跨"
+      ],
+      "context_keywords": [
+        "凉亭",
+        "方亭",
+        "景亭"
+      ],
+      "implementation": "scripts/pavilion_detail_language.py",
+      "function": "bay_layers_cells",
+      "requirements": "左柱在局部 X0，右柱在 X=span，柱顶和通梁达到 origin.y+2。+Z 为入亭，origin 在下横带层。",
+      "scope": "柱心距 8、10 或 12 格的方亭，沿四边旋转安装。",
+      "method": "下排用石墙段衔接闭门栏；上排从柱端倒楼梯经上半砖减薄到活板门。柱外另设打开的门栏和托件。",
+      "parameters": {
+        "span": "默认 8。端柱轴距 8、10 或 12",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "wood": "默认 \"oak\"。有对应栅栏门、楼梯和半砖的木材族",
+        "thin_wood": "默认 \"spruce\"。有对应活板门的木材族",
+        "wall": "默认 \"andesite\"。有对应矮墙的材质，如 andesite"
+      },
+      "review": [
+        "正视比较端厚中薄效果，檐下看端柱外门栏是否翻开，并保护两根端柱。"
+      ],
+      "example_parameters": {
+        "span": 10,
+        "turns": 0
+      },
+      "exclude_keywords": [
+        "大殿",
+        "宫殿",
+        "八角",
+        "长亭",
+        "廊桥",
+        "曲廊"
+      ]
+    },
+    {
+      "id": "serrated-pavilion-eave",
+      "module": "roof",
+      "role": "方亭直檐的薄齿与角端收头",
+      "keywords": [
+        "薄檐齿",
+        "错层檐口",
+        "方亭檐口",
+        "交替半砖",
+        "齿口"
+      ],
+      "context_keywords": [
+        "方亭",
+        "凉亭",
+        "景亭"
+      ],
+      "implementation": "scripts/pavilion_detail_language.py",
+      "function": "serrated_eave_cells",
+      "requirements": "局部 +X 沿檐、+Z 入屋，从左端齿口开始，内退一格处接宿主的瓦列。",
+      "scope": "端距取 12、14、16 格，使用 phase=0 的整亭中已比较过转角。",
+      "method": "外列交替上下半砖，内列以相应楼梯衔接。两端高收一格，向内用两格半砖过渡。",
+      "parameters": {
+        "width": "默认 12。端点格距 12、14 或 16",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "light": "默认 \"smooth_stone\"。浅色整块与同系列半砖的名称前缀",
+        "tile": "默认 \"dark_oak\"。内侧楼梯材质前缀，如 dark_oak",
+        "phase": "默认 0。每格交错相位 0 或 1；1 需单独核对"
+      },
+      "review": [
+        "沿直檐观察齿间落差，再从角部检查相邻两条檐口是否共占一格或漏接。"
+      ],
+      "example_parameters": {
+        "width": 14,
+        "phase": 0
+      },
+      "exclude_keywords": [
+        "大殿",
+        "宫殿",
+        "八角",
+        "长亭",
+        "廊桥",
+        "曲廊"
+      ]
+    },
+    {
+      "id": "hosted-window-expression",
+      "module": "facade-material",
+      "role": "安装在既有洞口内的木窗棂",
+      "keywords": [
+        "窗棂",
+        "木窗",
+        "格心",
+        "细竖棂",
+        "疏密窗格",
+        "分隔木窗",
+        "透空格栅"
+      ],
+      "context_keywords": [
+        "园墙洞口",
+        "透空",
+        "窗屏"
+      ],
+      "implementation": "scripts/window_expression.py",
+      "function": "window_expression_cells",
+      "requirements": "宿主提供独立的窗框、窗眉及窗台，事先清空拟更换的窗芯。局部 +Z 朝外。",
+      "scope": "仅 5×4 或 7×5 格净洞口。前后立面的背光和窗后景物会影响选型。",
+      "method": "wood 以细竖杆配顶部横棂；wood-divided 加一层横分隔；wood-lattice 在每列布竖杆。输出只含窗芯的非空气格。",
+      "parameters": {
+        "width": "默认 5。与 height 配对取 5×4 或 7×5",
+        "height": "默认 4。洞口内的净高",
+        "method": "默认 null。必选 wood、wood-divided 或 wood-lattice",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "mirror": "默认 false。是否做局部镜像；与方块朝向同时变换"
+      },
+      "review": [
+        "正视和斜视比较稀密、窗角楼梯的厚度与背后可见面积，换向后检查栅栏连接。"
+      ],
+      "example_parameters": {
+        "width": 5,
+        "height": 4,
+        "method": "wood"
+      }
+    },
+    {
+      "id": "paired-efang",
+      "module": "structure",
+      "role": "檐柱之间的阑额、由额和短蜀柱",
+      "keywords": [
+        "阑额",
+        "闌額",
+        "由额",
+        "额枋",
+        "枋",
+        "额枋薄带",
+        "短蜀柱",
+        "额枋分层"
+      ],
+      "context_keywords": [
+        "檐柱",
+        "柱间",
+        "梁枋"
+      ],
+      "implementation": "scripts/taixue_frame_language.py",
+      "function": "paired_efang_cells",
+      "requirements": "宿主提供两端一格宽的柱，origin 在下带层；枋及柱顶面需与 origin.y+2 的接口一致。先决定有无由额。",
+      "scope": "沿 X/Z，跨度至少 6 格。可从 8、10 或 16 格柱跨的云杉横带起步。",
+      "method": "双带用两层上半砖留出半格孔，两处短蜀柱补成整块。单带在上排放整木。",
+      "parameters": {
+        "span": "默认 10。端柱轴距，≥6",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "axis": "默认 \"x\"。x 或 z，取构件纵向或横带方向",
+        "with_you_e": "默认 true。true 用双带和短蜀柱；false 用单带",
+        "stud_inset": "默认 2。两端短柱距柱轴的整数偏移，1 ≤ 值 < span/2",
+        "wood": "默认 \"spruce\"。oak、spruce 或 dark_oak"
+      },
+      "review": [
+        "看两端是否进柱，横向半格空带应只在短柱处闭合。"
+      ],
+      "example_parameters": {
+        "span": 10,
+        "with_you_e": true,
+        "stud_inset": 2
+      }
+    },
+    {
+      "id": "staggered-panjian",
+      "module": "structure",
+      "role": "一条槫线下跨间高低相闪的襻间",
+      "keywords": [
+        "襻间",
+        "襻间相闪",
+        "两材襻间",
+        "上下相闪",
+        "檩下襻间",
+        "槫下襻间"
+      ],
+      "context_keywords": [
+        "槫",
+        "檩",
+        "梁架",
+        "直榀"
+      ],
+      "implementation": "scripts/taixue_frame_language.py",
+      "function": "staggered_panjian_cells",
+      "requirements": "宿主供应各榀 A/B 两类插口、上方槫及支点。origin.y 为低带，沿槫线排列榀轴。",
+      "scope": "每两轴间距至少 8 格。Z 向、phase=0 的 10 和 16 格跨适合作为起点。",
+      "method": "偶、奇跨交替设高低两排下半砖。低带自榀轴内退两格，高带内退三格，跨长差留在中段。",
+      "parameters": {
+        "axes": "默认 [0,10,20,30]。递增整数榀轴坐标，至少两个，相邻差 ≥8",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "axis": "默认 \"z\"。x 或 z，取构件纵向或横带方向",
+        "phase": "默认 0。0 首跨低，1 首跨高",
+        "wood": "默认 \"spruce\"。oak、spruce 或 dark_oak"
+      },
+      "review": [
+        "逐跨检查端头是否进入对应插口，避免误连为两条通长水平木带。"
+      ],
+      "example_parameters": {
+        "axes": [
+          0,
+          10,
+          20,
+          30
+        ],
+        "axis": "z",
+        "phase": 0
+      }
+    },
+    {
+      "id": "shaped-taiping",
+      "module": "structure",
+      "role": "山面太平梁的退端轮廓与半格下皮",
+      "keywords": [
+        "太平梁",
+        "平丁栿",
+        "梁底半格",
+        "太平梁下皮",
+        "梁栿退端"
+      ],
+      "context_keywords": [
+        "山面",
+        "脊端",
+        "蜀柱"
+      ],
+      "implementation": "scripts/taiping_profile.py",
+      "function": "taiping_recipe_cells",
+      "requirements": "origin 为外包框最小 XYZ，梁沿 Z。下部两端偏移 1–3 与 span−4 至 span−2 处须有实座，顶部蜀柱等另接。",
+      "scope": "对照尺寸长 39、宽 3、高 4 格，云杉。接口允许长度 ≥13、正奇数宽，其他尺寸应重画剖面。",
+      "method": "四层梁端逐层内退 0/0/3/4 格。softened 仅削去中段下半，以倒楼梯过渡回两头实座。",
+      "parameters": {
+        "origin": "必填。整数 XYZ；放样锚点见 requirements",
+        "span": "默认 39。纵向总长 ≥13",
+        "width": "默认 3。正奇数截面宽",
+        "profile": "默认 \"stepped\"。stepped 四层整木退端，softened 保留两端承座、在跨中以半格收下皮。",
+        "wood": "默认 \"spruce\"。oak、spruce 或 dark_oak"
+      },
+      "review": [
+        "纵剖查两端承托面积和顶部接木位置，对照原下皮与半格削薄后的净空。"
+      ],
+      "example_parameters": {
+        "origin": [
+          0,
+          10,
+          0
+        ],
+        "span": 39,
+        "width": 3,
+        "profile": "softened"
+      }
+    },
+    {
+      "id": "xieshan-outboard-tip",
+      "module": "structure",
+      "role": "歇山山面的三槫出际和替木尾端",
+      "keywords": [
+        "出际",
+        "槫端",
+        "檩端",
+        "替木尾端",
+        "系头栿",
+        "歇山出际"
+      ],
+      "context_keywords": [
+        "山花",
+        "山面",
+        "收山"
+      ],
+      "implementation": "scripts/xieshan_tip.py",
+      "function": "xieshan_tip_cells",
+      "requirements": "origin 标记系头轴 X、最低 Y 和脊中 Z。宿主提供中、两侧三个槽口；局部 X≤1 的构架保留。",
+      "scope": "仅 +X 右山面，三根槫的中心位于局部 Z=−17/0/17；从系头轴到末格的差可取 5 或 3。",
+      "method": "在 X=2 起沿三根槫拼出 3×3 倒角端，分别安侧槫与脊槫下的替木，随出际缩短而重做尾部。",
+      "parameters": {
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "extension": "默认 5。终端相对系头轴的 X 格差，3 或 5"
+      },
+      "review": [
+        "从山面和下方查看两个侧座的角楼梯，确认缩短只移动外端，脊下替木仍有层次。"
+      ],
+      "example_parameters": {
+        "extension": 3
+      }
+    },
+    {
+      "id": "chamfered-timber",
+      "module": "structure",
+      "role": "可在接点留实的倒角槫、梁木",
+      "keywords": [
+        "倒角木构",
+        "系头截面",
+        "槫截面",
+        "檩截面",
+        "楼梯倒角",
+        "三格截面"
+      ],
+      "context_keywords": [
+        "檩",
+        "槫",
+        "系头",
+        "梁"
+      ],
+      "implementation": "scripts/chamfered_timber.py",
+      "function": "chamfered_timber_cells",
+      "requirements": "宿主提供实际双支点及交接纵向截面编号。origin 为外包最小 XYZ。",
+      "scope": "沿 X/Z 的 3×3 截面；可参考长 27 格深色橡木件与长 31 格云杉件。",
+      "method": "将截面四角改成向内的楼梯；solid_sections 指定的截面保留整方，适于梁檩相交。",
+      "parameters": {
+        "origin": "必填。整数 XYZ；放样锚点见 requirements",
+        "length": "必填。纵向格数，整数 ≥3",
+        "axis": "默认 \"z\"。x 或 z，取构件纵向或横带方向",
+        "wood": "默认 \"dark_oak\"。oak、spruce、birch、jungle、acacia 或 dark_oak",
+        "solid_sections": "默认 []。不得倒角的纵向本地索引数组；每个值在 [0,length) 内"
+      },
+      "review": [
+        "从端面核对倒角朝向，从剖面检查支点留实；遇原有楼梯转角时逐格保留正确的 inner/outer 形状。"
+      ],
+      "example_parameters": {
+        "origin": [
+          0,
+          8,
+          0
+        ],
+        "length": 27,
+        "axis": "x",
+        "solid_sections": [
+          3,
+          23
+        ]
+      }
+    },
+    {
+      "id": "diagonal-timber",
+      "module": "structure",
+      "role": "梢间内带实芯与栅栏斜边的递角木",
+      "keywords": [
+        "递角",
+        "抹角",
+        "斜向梁",
+        "栅栏斜边",
+        "方梢间",
+        "角部支承"
+      ],
+      "context_keywords": [
+        "梁",
+        "角梁"
+      ],
+      "implementation": "scripts/diagonal_timber.py",
+      "function": "diagonal_timber_cells",
+      "requirements": "先给两端、中座和角端的实际支承；solid_neighbors 只放确有完整侧面的宿主坐标。",
+      "scope": "45° 方梢间，四格高，参考轴距 24 格。接口允许 span≥6。",
+      "method": "沿两条可能的平面对角之一，中心三带用整木形成共边实芯，外侧两带按相邻体设置栅栏连接。",
+      "parameters": {
+        "origin": "必填。整数 XYZ；放样锚点见 requirements",
+        "span": "默认 24。两端轴线的坐标差，≥6",
+        "direction": "默认 \"rising\"。rising 或 falling，分别取两条平面对角线",
+        "edge": "默认 \"fence\"。fence 收薄边或 solid 满木边",
+        "wood": "默认 \"oak\"。oak、spruce 或 dark_oak",
+        "solid_neighbors": "默认 []。可接栅栏的现有实面相邻方块的绝对 XYZ 列表"
+      },
+      "review": [
+        "从下方沿斜线看面接触是否连续，从端面核对栅栏没有充当实座。"
+      ],
+      "example_parameters": {
+        "origin": [
+          0,
+          8,
+          0
+        ],
+        "span": 24,
+        "direction": "rising",
+        "edge": "fence"
+      }
+    },
+    {
+      "id": "ridge-hip-linkage",
+      "module": "structure",
+      "role": "推山时联动脊槫端与两根角梁",
+      "keywords": [
+        "推山",
+        "脊槫",
+        "脊檩",
+        "角梁联动",
+        "脊端汇接",
+        "半格坡向"
+      ],
+      "context_keywords": [
+        "庑殿",
+        "屋架",
+        "檩"
+      ],
+      "implementation": "scripts/ridge_hip.py",
+      "function": "ridge_hip_cells",
+      "requirements": "以旧脊座为 origin。两个固定下端轴为 (17,−14,±17) 相对坐标，须安排对应实座。",
+      "scope": "固定 18 点半格剖曲线，局部 +X 推出 0 或 4 格。",
+      "method": "沿新轴重新布置两侧角梁的空间路径；每步留两格宽连面。角梁实接脊槫处，给倒角槫改留完整接面。",
+      "parameters": {
+        "origin": "必填。整数 XYZ；放样锚点见 requirements",
+        "push": "默认 0。脊端 +X 推移量，0 或 4"
+      },
+      "review": [
+        "对照两条下端和新汇点，区分推后的脊轴与木构外包的最后一格，核对交接处没有削空。"
+      ],
+      "example_parameters": {
+        "origin": [
+          0,
+          20,
+          0
+        ],
+        "push": 4
+      }
+    },
+    {
+      "id": "gable-enclosure",
+      "module": "roof",
+      "role": "悬山端架的挡风板与山墙围护",
+      "keywords": [
+        "悬山山墙",
+        "挡风板",
+        "五花山墙",
+        "五花",
+        "整体封填",
+        "后退封填",
+        "博风遮护"
+      ],
+      "context_keywords": [
+        "山面",
+        "山墙",
+        "退进"
+      ],
+      "implementation": "scripts/gable_enclosure.py",
+      "function": "verified_gable_enclosure_cells",
+      "requirements": "局部端架在 Z=7，柱轴 X=±10，高度逐级收进，须核对原木构及上方固定屋底剖面。origin 为平台中心。",
+      "scope": "windboard/1、full/1、stepped/1 或 stepped/2 四种组合。可用于比较正面显木、整体封填及阶梯遮护。",
+      "method": "把木构坐标留给梁架；五花做法在梁前起阶，后墙按 setback 后退，两端回砌；半格屋底局部用同材实面接严。",
+      "parameters": {
+        "style": "默认 \"stepped\"。windboard 挡风板、full 整封或 stepped 五花",
+        "setback": "默认 1。退进格数；stepped 可取 1/2，其余取 1",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements"
+      },
+      "review": [
+        "正视核对五花是否挡住相应梁段，侧视看两端返口与博风遮护是否封严。"
+      ],
+      "example_parameters": {
+        "style": "stepped",
+        "setback": 2
+      }
+    },
+    {
+      "id": "bujian-bay",
+      "module": "structure",
+      "role": "阑额上两朵两跳单栱补间铺作",
+      "keywords": [
+        "斗拱",
+        "斗栱",
+        "枓栱",
+        "栱",
+        "枓",
+        "补间铺作",
+        "补间斗拱",
+        "计心",
+        "偷心",
+        "栌斗",
+        "华栱",
+        "泥道栱",
+        "瓜栱",
+        "令栱",
+        "散斗",
+        "罗汉枋"
+      ],
+      "context_keywords": [
+        "两跳",
+        "栱眼",
+        "檐槫",
+        "枋",
+        "补间"
+      ],
+      "implementation": "scripts/bujian_bay.py",
+      "function": "verified_bujian_bay_cells",
+      "requirements": "局部 X 沿檐，+Z 朝外。提供 Y11 与两朵栌斗对位的阑额、普柏枋及端柱，预定外承檐线。",
+      "scope": "仅支持 (counted,3,14,0)、(stolen,3,14,0)、(counted,4,20,1)，依次为 first、jump、spacing、turns。",
+      "method": "栌斗上放泥道栱和第一跳华栱，第二跳接耍头、令栱、散斗、替木与檐槫。首跳计心增瓜栱、散斗和罗汉枋；偷心保轴向承托。",
+      "parameters": {
+        "first": "默认 \"counted\"。counted 首跳计心或 stolen 首跳偷心",
+        "jump": "默认 3。一跳的水平投影格数；见组合",
+        "spacing": "默认 14。两朵中心间距；见组合",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements"
+      },
+      "review": [
+        "檐下辨认两朵各自的根与跳头，从山面沿两跳追至檐槫，检查共用横枋只有一个状态。"
+      ],
+      "example_parameters": {
+        "first": "counted",
+        "jump": 3,
+        "spacing": 14,
+        "turns": 0
+      }
+    },
+    {
+      "id": "column-beam-connection",
+      "module": "structure",
+      "role": "檐柱和内柱之间的柱头铺作、乳栿接点",
+      "keywords": [
+        "柱",
+        "柱头铺作",
+        "柱头斗拱",
+        "柱头斗栱",
+        "柱头枋",
+        "檐柱",
+        "内柱",
+        "乳栿",
+        "压槽枋",
+        "枓栱"
+      ],
+      "context_keywords": [
+        "斗拱",
+        "斗栱",
+        "枓",
+        "栌斗",
+        "栱",
+        "罗汉枋",
+        "檐槫",
+        "枋"
+      ],
+      "implementation": "scripts/column_brackets.py",
+      "function": "verified_column_connections",
+      "requirements": "沿檐两柱轴为局部 X=±8。四柱及其 Y11 普柏枋由宿主提供，另接内柱 Y20 的上部栿。",
+      "scope": "(span,turns) 仅 (12,0) 或 (18,1)。origin.y 取 0–203，输出从局部 Y12 起。",
+      "method": "檐柱外跳的华栱与令栱承接檐槫，乳栿贯通外内柱心，跨中浅削、两端留实，内侧叠枋与压槽枋相接。",
+      "parameters": {
+        "span": "默认 12。前后柱轴距，与 turns 配对：12 配 0，18 配 1",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements"
+      },
+      "review": [
+        "从檐柱经乳栿追到内柱，检查 Y19 压槽枋上皮是否实际贴住上部栿底。"
+      ],
+      "example_parameters": {
+        "span": 12,
+        "turns": 0
+      }
+    },
+    {
+      "id": "right-angle-bracket-connection",
+      "module": "structure",
+      "role": "直角转角铺作的三向出跳与共用散斗",
+      "keywords": [
+        "转角铺作",
+        "转角斗拱",
+        "转角斗栱",
+        "角华栱",
+        "十字横栱",
+        "相列",
+        "共用散斗",
+        "连栱交隐",
+        "角柱"
+      ],
+      "context_keywords": [
+        "枓栱",
+        "斗拱",
+        "枓",
+        "栱",
+        "枋",
+        "一跳",
+        "罗汉枋"
+      ],
+      "implementation": "scripts/corner_brackets.py",
+      "function": "verified_corner_connections",
+      "requirements": "局部 +X、+Z 朝外，原点位于角柱下。角柱和两道 Y9 正交普柏枋由宿主提供。",
+      "scope": "限直角一跳，(jump,turns) 为 (4,0) 或 (6,1)，origin.y 取 0–208。",
+      "method": "共用一处根斗，分别沿两面与角平分线出华栱；数字斜向用补肩保持面接，横栱相交处共斗，再接两向罗汉枋。",
+      "parameters": {
+        "jump": "默认 4。水平投影，4 配 turns=0 或 6 配 turns=1",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements"
+      },
+      "review": [
+        "角下仰看三向出跳，核对横栱共同中点只落一个散斗，两条枋相会的格位采用同一合法状态。"
+      ],
+      "example_parameters": {
+        "jump": 4,
+        "turns": 0
+      }
+    },
+    {
+      "id": "roof-family-tile-language",
+      "module": "roof",
+      "role": "悬山、庑殿、歇山的固定尺度瓦面",
+      "keywords": [
+        "瓦垄",
+        "瓦列",
+        "瓦面",
+        "山花封口",
+        "半格瓦",
+        "正脊",
+        "垂脊",
+        "戗脊",
+        "博脊"
+      ],
+      "context_keywords": [
+        "屋面",
+        "悬山",
+        "庑殿",
+        "歇山",
+        "脊端"
+      ],
+      "implementation": "scripts/roof_tile_language.py",
+      "function": "verified_roof_tiles",
+      "requirements": "先选屋型，放正柱架，量出真实瓦面下皮。bearing_points 用屋盖局部 XZ 表示。",
+      "scope": "半长×半深分别为悬山 22×13、庑殿 25×15、歇山 27×17；只输出屋皮与相应山花。",
+      "method": "悬山隔列升半格，庑殿取素面，歇山按三列一组起垄，再分前后坡、端坡和山花。可在九个给定支点补合藏缝。",
+      "parameters": {
+        "kind": "必填。xuanshan 悬山、wudian 庑殿、xieshan 歇山",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "bearing_points": "默认 []。局部 [x,z] 对数组。取 x∈{−hx+6,0,hx−6}、z∈{−hz+4,0,hz−4} 的组合，hx/hz 是该屋型半长/半深"
+      },
+      "review": [
+        "从山面看屋皮与山花的封口，逐条追脊线到端头；看瓦垄下皮能否在支点与木构贴住。"
+      ],
+      "example_parameters": {
+        "kind": "xieshan",
+        "bearing_points": [
+          [
+            0,
+            0
+          ],
+          [
+            -21,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "id": "grey-tile-green-trim-xieshan",
+      "module": "roof",
+      "role": "灰瓦、青绿剪边和椽槫相接的歇山屋盖",
+      "keywords": [
+        "灰瓦",
+        "青绿剪边",
+        "瓦垄",
+        "瓦当",
+        "滴水",
+        "椽",
+        "檩",
+        "槫",
+        "檩椽",
+        "承椽",
+        "正脊",
+        "脊尾"
+      ],
+      "context_keywords": [
+        "歇山",
+        "山花",
+        "角梁",
+        "灰瓦屋面"
+      ],
+      "implementation": "scripts/taixue_grey_jade_roof.py",
+      "function": "verified_grey_jade_roof",
+      "requirements": "按五开间、三进深安排梁架；对接返回数据中的十五条直槫轴线。台基、柱、梁和承接木件由宿主完成。",
+      "scope": "固定半长33、半深23格，正脊半长21格，上部转折距中心11格。角檐六组瓦按3、2、1组分段起翘。",
+      "method": "两侧排瓦相位与檐边对应，直槫保持同标高，用短座、椽把槫接到瓦皮，再排瓦当、滴水及剪边。",
+      "parameters": {
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements"
+      },
+      "review": [
+        "脱去局部屋皮看直槫与椽座；在檐角同时检查滴水端面、角梁和脊尾楼梯的实接。"
+      ],
+      "example_parameters": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "paired-course-corner-layers",
+      "module": "roof",
+      "role": "翼角底瓦、盖瓦和檐下各层同步生起",
+      "keywords": [
+        "翼角生起",
+        "角檐",
+        "底瓦",
+        "盖瓦",
+        "瓦垄",
+        "321",
+        "4321",
+        "三二一",
+        "四三二一",
+        "翼角",
+        "滴水"
+      ],
+      "context_keywords": [
+        "瓦当",
+        "角梁",
+        "椽头",
+        "角脊"
+      ],
+      "implementation": "scripts/taixue_grey_jade_roof.py",
+      "function": "verified_corner_layers",
+      "requirements": "先定两处切口和檐口底盖瓦相位，角样需由实际宿主提供承托。",
+      "scope": "局部开放的直角样段。321 在平段外有 12 列瓦，4321 有 20 列，一组含一底一盖。",
+      "method": "按组数每段抬半格，瓦皮、剪边、檐板、白椽头、瓦当和滴水一起抬，角脊沿对角线贯通两檐。",
+      "parameters": {
+        "groups": "必填。整数数组 [3,2,1] 或 [4,3,2,1]",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements"
+      },
+      "review": [
+        "从两个切面数清瓦列和抬升点，转到角尖查末端两片滴水与实角座是否有端面接触。"
+      ],
+      "example_parameters": {
+        "groups": [
+          3,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "id": "host-fitted-roof-shells",
+      "module": "roof",
+      "role": "按既定梁架安装十三种固定屋型的屋盖",
+      "keywords": [
+        "屋盖选型",
+        "固定屋顶库",
+        "庑殿",
+        "歇山",
+        "重檐",
+        "卷棚",
+        "悬山",
+        "硬山",
+        "攒尖",
+        "盔顶",
+        "盝顶",
+        "勾连搭",
+        "琉璃",
+        "布瓦"
+      ],
+      "context_keywords": [
+        "屋盖",
+        "屋顶",
+        "瓦作"
+      ],
+      "implementation": "scripts/tangsong_roof_library.py",
+      "function": "fitted_roof_cells",
+      "requirements": "传入实际梁架与围护的本地坐标、完整 BlockState。所有所需宿主格应匹配，拟建屋盖位置须空出。",
+      "scope": "13 种固定形制，各有 glazed、unglazed 两种瓦作；跨度、槫位、收山和重檐间距是整组约束。",
+      "method": "选定屋型与瓦材，逐格核对相应梁架及围护，再依据 origin、turns、mirror_x 转换屋盖坐标与状态。仅返回屋盖。",
+      "parameters": {
+        "form": "必填。single-w 单檐庑殿、single-x 单檐歇山、double-w 重檐庑殿、double-x 重檐歇山、juan-x 卷棚歇山、xuan 悬山、juan-xuan 卷棚悬山、ying 硬山、juan-ying 卷棚硬山、pyramid 攒尖、helmet 盔顶、lu 盝顶、compound 勾连搭",
+        "finish": "必填。glazed 琉璃或 unglazed 布瓦",
+        "host_cells": "必填。所选屋型局部坐标内的实际梁架及围护数组，每项含整数 xyz 和完整 state。",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "mirror_x": "默认 false。是否先沿局部 X 镜像，再随整体旋转"
+      },
+      "review": [
+        "先在裸架检查槫与承接线，再看屋盖转向后的坡、脊和谷口。如轴网不合，应按实际剖面重定屋盖。"
+      ]
+    },
+    {
+      "id": "roof-bracket-overlay",
+      "module": "structure",
+      "role": "给匹配的整屋样板补一跳承檐铺作",
+      "keywords": [
+        "整屋铺作",
+        "屋顶铺作",
+        "一跳承檐",
+        "檐下承托",
+        "柱头铺作",
+        "补间铺作",
+        "转角铺作"
+      ],
+      "context_keywords": [
+        "斗拱",
+        "斗栱",
+        "枓栱",
+        "庑殿",
+        "歇山",
+        "悬山",
+        "硬山",
+        "攒尖",
+        "重檐"
+      ],
+      "implementation": "scripts/roof_bracket_layers.py",
+      "function": "apply_brackets",
+      "requirements": "输入含原有屋盖和构架的完整宿主，使用已经过 origin、turns、mirror_x 变换的坐标及方块状态。",
+      "scope": "13 种固定屋型各两种瓦作，安装压缩的一跳铺作。输入选区应只含该屋的非空气格。",
+      "method": "核对完整旧状态后安装柱头、补间和角部节点，个别原木半砖补合接面；输出改后的完整建筑。",
+      "parameters": {
+        "form": "必填。同 tangsong-roof-library 的 13 个屋型代码",
+        "finish": "必填。glazed 或 unglazed",
+        "host_cells": "必填。与该 form/finish 精确匹配的完整建筑，使用已变换坐标；每项含 xyz、state",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "mirror_x": "默认 false。是否先沿局部 X 镜像，再随整体旋转"
+      },
+      "review": [
+        "核对三类根部对位、檐下通透和外跳承接，分清返回的是整屋结果，避免再次与旧屋叠写。"
+      ]
+    },
+    {
+      "id": "double-eave-entry-hall",
+      "module": "roof",
+      "role": "中央可扩跨的双层檐口与门厅",
+      "keywords": [
+        "双层檐口",
+        "小尺度重檐",
+        "上下檐",
+        "檐底相位",
+        "中央扩跨"
+      ],
+      "context_keywords": [
+        "重檐",
+        "门厅"
+      ],
+      "implementation": "scripts/shangqing_relations.py",
+      "function": "emit_recipe",
+      "requirements": "为整组台基、围护、上下檐和入路预留空间。输出覆盖局部占地；旋转安装时一并变换坐标与状态。",
+      "scope": "占地宽37或41格、深30格，从地面铺底到屋顶最高非空气层共25格。加宽4格时只调中央开间。",
+      "method": "保留两侧柱线，联动中央开间、屋脊和双檐节奏。open_entry 可开入口，omit_marker 决定是否清除后侧两格标志。",
+      "parameters": {
+        "width_delta": "默认 0。中央增加的宽度，0 或 4",
+        "open_entry": "默认 false。true 采用开放入口变体",
+        "omit_marker": "默认 false。true 将后侧两个标志格明确写为空气"
+      },
+      "review": [
+        "检查下檐是否压住入口，上下檐从侧面能否分别辨认；八对挑尖要查看与屋面的真实接面。"
+      ],
+      "example_parameters": {
+        "width_delta": 4,
+        "open_entry": true,
+        "omit_marker": true
+      }
+    },
+    {
+      "id": "four-sided-cross-ridge-pavilion",
+      "module": "roof",
+      "role": "四面出檐、屋脊十字相交的复合亭",
+      "keywords": [
+        "四向亭",
+        "复合亭",
+        "十字脊",
+        "漏斗檐下",
+        "四面出檐"
+      ],
+      "context_keywords": [
+        "亭",
+        "亭柱",
+        "四向"
+      ],
+      "implementation": "scripts/dongyue_pavilion.py",
+      "function": "emit_pavilion_recipe",
+      "requirements": "完整构筑物自带台、栏、柱、圈梁及屋盖。先预留整个占地，并核对四向观景与入口。",
+      "scope": "标准外包31×31×29格（XYZ），扩大中央开间后为35×31×29格。两种均含台基、围栏、柱组、屋盖。",
+      "method": "按台基、围栏、柱组及檐下圈层建立四向屋身，以相交屋面收成十字脊。加宽后可把栏段细分为 3/4/3。",
+      "parameters": {
+        "variant": "默认 0。0 标准尺寸、1 在 X 方向扩四格",
+        "balanced_rail": "默认 false。true 仅搭配 variant=1，调整栏段比例"
+      },
+      "review": [
+        "从四个立面看屋脊汇交和檐下漏斗朝向，俯看两段栏线是否对齐入口，确认中央开间扩大时柱与檐同时移动。"
+      ],
+      "example_parameters": {
+        "variant": 1,
+        "balanced_rail": true
+      }
+    },
+    {
+      "id": "layered-fence-post-cladding",
+      "module": "structure",
+      "role": "素柱芯外逐层转向的异材栅栏",
+      "keywords": [
+        "柱",
+        "混材绕柱",
+        "绕柱外衣",
+        "装饰柱",
+        "双色栅栏柱"
+      ],
+      "context_keywords": [
+        "立柱",
+        "柱身",
+        "方亭"
+      ],
+      "implementation": "scripts/dongyue_pavilion.py",
+      "function": "emit_pier_recipe",
+      "requirements": "origin 为柱芯底部，上面两格芯旁的梁由宿主连接；中轴及周边 3×3 应避开净空与相邻构件。",
+      "scope": "外包3×10×3格（XYZ），柱芯外的装饰分八层，上两格为素柱芯。可按四分之一圈旋转。",
+      "method": "保留竖向素芯，绕柱的异材栅栏片分层排布，转向时随整柱改朝向。",
+      "parameters": {
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合"
+      },
+      "review": [
+        "用相邻立面比对花纹转折，向上核查柱芯是否连续进入真实横梁。"
+      ],
+      "example_parameters": {
+        "origin": [
+          0,
+          4,
+          0
+        ],
+        "turns": 1
+      }
+    },
+    {
+      "id": "subdivided-mullion-window",
+      "module": "facade-material",
+      "role": "楼阁外窗的通高端梃与分格窗棂",
+      "keywords": [
+        "楼阁外窗",
+        "主次窗湾",
+        "端梃",
+        "主次分格",
+        "窗棂",
+        "窗湾节奏"
+      ],
+      "context_keywords": [
+        "楼阁",
+        "立面"
+      ],
+      "implementation": "scripts/xianshen_methods.py",
+      "function": "emit_window_recipe",
+      "requirements": "原点在端柱底。楼板位于 Y−1、窗上横木位于 Y+17。需量清现有两端柱和紧邻的通高端梃。",
+      "scope": "一格深、17格高，端柱心距16格。四段只能取4/4/4/4，三段可取4/6/6或5/5/6的各排列。",
+      "method": "保持端柱及端梃，按分跨线立通梃，移动中段格棂，分层接下部窗台、上部木板和横系木。",
+      "parameters": {
+        "origin": "必填。整数 XYZ；放样锚点见 requirements",
+        "spans": "默认 [4,4,4,4]。三或四段，每段 4/5/6 格，相加必须为 16",
+        "inward": "默认 \"east\"。north、east、south 或 west，决定纵横方向和楼梯朝向",
+        "leave_lattice_gap": "默认 false。仅四等分、inward=east 时可开启。在相对坐标(0,6,3)留一格空气，同时收回(0,6,2)处栅栏的南向连接。"
+      },
+      "review": [
+        "从外廊能实际看的位置比较窗棂遮挡，确认分跨改变后楼板、窗上口和端梃连续。"
+      ],
+      "example_parameters": {
+        "origin": [
+          0,
+          5,
+          0
+        ],
+        "spans": [
+          5,
+          6,
+          5
+        ],
+        "inward": "west"
+      }
+    },
+    {
+      "id": "openwork-ridge-band",
+      "module": "roof",
+      "role": "三格宽脊身的虚实相间饰带",
+      "keywords": [
+        "窄脊饰带",
+        "正脊饰带",
+        "纵向脊饰",
+        "横向脊饰",
+        "脊身"
+      ],
+      "context_keywords": [
+        "正脊",
+        "屋脊",
+        "脊饰"
+      ],
+      "implementation": "scripts/xianshen_methods.py",
+      "function": "emit_ridge_recipe",
+      "requirements": "在连续三格宽的脊座上放样，origin 为脊身底层中线起点。避开脊端吻座及脊线交汇的肩部。",
+      "scope": "长 7、15、21 或 23 格，高 3.5 格。可比较横向 7 格段与纵向 21 格段。",
+      "method": "中心用实芯，两侧交替安排实板与门栏，倒楼梯把两侧收向半砖脊帽。转轴时同步旋转楼梯和门栏。",
+      "parameters": {
+        "origin": "必填。整数 XYZ；放样锚点见 requirements",
+        "length": "必填。7、15、21 或 23 格",
+        "axis": "默认 \"x\"。x 或 z，取构件纵向或横带方向",
+        "phase": "默认 0。0 或 1，控制饰带首格虚实",
+        "base_shape": "默认 \"full\"。full 实方座或 chamfered 倒角座",
+        "infill_cycle": "默认 null。可选数组，取 bookshelf、dried_kelp_block、oak_planks、acacia_planks、spruce_planks"
+      },
+      "review": [
+        "看实体与透空段的相位落在何处，核对三格底座贴实。脊端吻兽另留空间制作。"
+      ],
+      "example_parameters": {
+        "origin": [
+          0,
+          12,
+          0
+        ],
+        "length": 21,
+        "axis": "z",
+        "phase": 1,
+        "base_shape": "chamfered"
+      }
+    },
+    {
+      "id": "layered-eave-and-plinth-edges",
+      "module": "roof",
+      "role": "檐口与凹槽台边的厚薄退层直段",
+      "keywords": [
+        "厚薄退层",
+        "檐口薄边",
+        "半格错位",
+        "薄板侧接",
+        "台基凹槽"
+      ],
+      "context_keywords": [
+        "檐口",
+        "台基",
+        "檐下"
+      ],
+      "implementation": "scripts/thin_edge_language.py",
+      "function": "edge_cells",
+      "requirements": "先读取实际边界、支承深度及上皮。各类截面保留自己的起、终端节点和前缘净空。",
+      "scope": "瓦檐木底、双檐底层、漏斗檐、多层交错檐、石台凹槽的默认段宽依次为5、7、5、7、13格。五种直段均接受5至19格，扩展后另验端部相位。",
+      "method": "先按构件选择瓦檐、复合檐下或石台凹槽的局部截面，再沿横向交替薄板、楼梯或凹口；转向时变换完整状态。",
+      "parameters": {
+        "kind": "必填。tile-timber-eave 瓦檐与木薄层，double-eave-soffit 双檐底层，hopper-trapdoor-eave 漏斗与活板门，staggered-slab-eave 多层交错檐边，recessed-stone-plinth 石砌台边凹槽。",
+        "width": "默认 null。可省略而用各类默认值；接受 5–19 格",
+        "phase": "默认 0。0 或 1，控制交错格起始相位",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "mirror": "默认 false。是否做局部镜像；与方块朝向同时变换"
+      },
+      "review": [
+        "从端部侧看每层厚度，在角节点检查特殊端头有无被普通重复格覆盖。"
+      ],
+      "example_parameters": {
+        "kind": "tile-timber-eave",
+        "width": 5,
+        "phase": 0
+      }
+    },
+    {
+      "id": "continuous-thin-platform",
+      "module": "site",
+      "role": "低台四周连续薄唇和四角转折",
+      "keywords": [
+        "低台薄缘",
+        "台基薄唇",
+        "连续转角薄边",
+        "平台退层",
+        "台基边缘"
+      ],
+      "context_keywords": [
+        "台基",
+        "平台"
+      ],
+      "implementation": "scripts/thin_edge_language.py",
+      "function": "platform_cells",
+      "requirements": "定位矩形台面四角、入口及地坪标高。函数生成完整低台；局部翻修需取对应边缘并保护入口。",
+      "scope": "台体高两格，宽 7–45、深 7–31 格，可比较 17×13 标准台及 43×21 的边缘布置。",
+      "method": "底层实石，上一层内圈铺满，薄缘模式沿四面设上半倒楼梯，在四角用外角楼梯保持台面上皮一致。",
+      "parameters": {
+        "width": "默认 13。台宽 7–45 格",
+        "depth": "默认 11。台深 7–31 格",
+        "mode": "默认 \"thin\"。thin 倒楼梯薄边或 thick 整块厚边",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements"
+      },
+      "review": [
+        "从台面向四角走查顶面连续性，再从侧下方检查凹口在转角处是否顺接。"
+      ],
+      "example_parameters": {
+        "width": 17,
+        "depth": 13,
+        "mode": "thin"
+      }
+    },
+    {
+      "id": "railing-and-window-openwork",
+      "module": "facade-material",
+      "role": "栏、棂与壁饰中五类方块间隙",
+      "keywords": [
+        "线条镂空",
+        "透明片栏",
+        "真假透空",
+        "墙柱窗棂",
+        "仿栏杆饰带",
+        "石墙窗柱"
+      ],
+      "context_keywords": [
+        "漏窗",
+        "栏杆",
+        "窗棂"
+      ],
+      "implementation": "scripts/openwork_language.py",
+      "function": "emit_openwork",
+      "requirements": "输入区域应覆盖该局部的完整矩形体积，其中显式空气也属于替换内容。先辨别栏后是真空、玻璃还是实墙。",
+      "scope": "固定五类片段，每类有一个变体：可调的是指定的柱距、玻璃、侧杆粗细、局部窗宽或背景退距。",
+      "method": "先选栏后透空、隔玻璃或背后有实墙，试排端部和中段，再看柱距、栏板或背衬变化对邻接和透视的影响。",
+      "parameters": {
+        "kind": "必填。wall-post-window 墙柱竖棂，glazed-pier-rail 玻璃栏板，slab-rim-opening 园墙漏口，mixed-rod-window 细竖杆与石墙棂，backed-rail-frieze 带背衬的仿栏饰带。",
+        "variant": "默认 false。true 分别变更柱距、玻璃、窗宽、杆宽或背景退距；依 kind 决定",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "mirror": "默认 false。是否做局部镜像；与方块朝向同时变换"
+      },
+      "review": [
+        "从前面和斜面分别看材质透明、模型间隙和背景，检查旋转后的栏杆或石墙连接。"
+      ],
+      "example_parameters": {
+        "kind": "glazed-pier-rail",
+        "variant": true
+      }
+    },
+    {
+      "id": "hosted-openwork-grille",
+      "module": "facade-material",
+      "role": "保留原窗框的五乘三格栅窗芯",
+      "keywords": [
+        "窗芯嵌入",
+        "园墙格栅",
+        "保留窗框",
+        "窗芯",
+        "竖棂",
+        "格栅背景",
+        "前格后景"
+      ],
+      "context_keywords": [
+        "园墙",
+        "外窗",
+        "漏窗"
+      ],
+      "implementation": "scripts/openwork_language.py",
+      "function": "grille_cells",
+      "requirements": "验明 7×5 格外框，若保留宿主边框只允许替换内 5×3 格，背板由原墙负责。",
+      "scope": "7×5 格一款窗格，可输出全框加空、深或浅三类背景，或单输出窗芯。",
+      "method": "三根竖栅栏夹两扇闭合栅栏门形成中央横格。选择 include_frame=false 时只输出窗芯，保留其内的空气。",
+      "parameters": {
+        "width": "默认 7。仅 7",
+        "height": "默认 5。仅 5",
+        "origin": "默认 [0,0,0]。整数 XYZ；放样锚点见 requirements",
+        "turns": "默认 0。绕竖轴的四分之一圈数；采用本条 scope 中的已知组合",
+        "mirror": "默认 false。是否做局部镜像；与方块朝向同时变换",
+        "backing": "默认 \"none\"。none、dark 或 light；include_frame=false 时须为 none",
+        "include_frame": "默认 true。false 仅窗芯，true 连同边框"
+      },
+      "review": [
+        "核对外框二十格、窗芯十五格；从正面和斜面确认窗后景深及中央横向连接。"
+      ],
+      "example_parameters": {
+        "include_frame": false,
+        "backing": "none"
+      }
+    },
+    {
+      "id": "grouped-platform-eave-brackets",
+      "module": "structure",
+      "role": "八角木塔平坐和檐下的分组支托",
+      "keywords": [
+        "木塔平坐",
+        "平坐铺作",
+        "分组支托",
+        "窄挑头",
+        "平坐斗拱",
+        "柱头",
+        "补间",
+        "转角"
+      ],
+      "context_keywords": [
+        "八角木塔",
+        "斗栱",
+        "枓栱",
+        "平坐",
+        "栱"
+      ],
+      "implementation": "scripts/yingxian_articulated_brackets_v2.py",
+      "function": "articulated_bracket_cells",
+      "requirements": "分别量柱头、补间和转角的根座及上承点，查询 articulated_host_requirements 取得承接与前部留空格。",
+      "scope": "可组合 (role,height,tier)：eave/5/lower、eave/3/lower、eave/3/upper、eave/2/upper、platform/3/lower 或 upper。南向三格高下层可作起点。",
+      "method": "从独立根座排出各组阶梯挑头。檐下留窄翼，平坐补间在挑头后收进薄耳；角节点共一根、分三向。",
+      "parameters": {
+        "origin": "必填。本组支托根座的整数 XYZ",
+        "normal": "默认 [0,1]。八个正向或斜向水平单位方向 [dx,dz]，分量为 −1、0、1，不能同为 0",
+        "kind": "默认 \"column\"。column 柱头、intercolumn 补间、corner 角部",
+        "height": "默认 3。格高 2、3 或 5，与 role、tier 联选",
+        "role": "默认 \"eave\"。eave 承檐或 platform 承平坐",
+        "tier": "默认 null。lower 或 upper；省略时高度 2 默认 upper，其余默认 lower",
+        "palette": "默认 null。可选对象；core/body/stairs/slab/thin/tab 分别需原版木芯、板、楼梯、半砖、活板门、按钮 ID",
+        "wooden_tabs": "默认 true。true 增加相应节点的木按钮细部"
+      },
+      "review": [
+        "从顺檐与仰角看相邻挑头之间是否留出整格空隙；上层加深遮挡后再次查看根座与受托面。"
+      ],
+      "example_parameters": {
+        "origin": [
+          0,
+          8,
+          0
+        ],
+        "normal": [
+          0,
+          1
+        ],
+        "kind": "intercolumn",
+        "height": 3,
+        "role": "platform",
+        "tier": "lower"
+      }
+    }
+  ],
+  "legacy_ids": {
+    "taixue-grey-jade-roof": "grey-tile-green-trim-xieshan",
+    "tangsong-roof-library": "host-fitted-roof-shells",
+    "shangqing-double-eave-relations": "double-eave-entry-hall",
+    "dongyue-four-direction-pavilion": "four-sided-cross-ridge-pavilion",
+    "dongyue-decorated-pier": "layered-fence-post-cladding",
+    "xianshen-window-bay": "subdivided-mullion-window",
+    "xianshen-crest-band": "openwork-ridge-band",
+    "measured-thin-edge": "layered-eave-and-plinth-edges",
+    "measured-openwork": "railing-and-window-openwork",
+    "yingxian-grouped-platform-and-eave": "grouped-platform-eave-brackets"
+  },
+  "argument_values": {
+    "layered-eave-and-plinth-edges": {
+      "kind": {
+        "tile-timber-eave": "fg",
+        "double-eave-soffit": "sq",
+        "hopper-trapdoor-eave": "dy",
+        "staggered-slab-eave": "xsl",
+        "recessed-stone-plinth": "tang"
+      }
+    },
+    "railing-and-window-openwork": {
+      "kind": {
+        "wall-post-window": "fg",
+        "glazed-pier-rail": "dy",
+        "slab-rim-opening": "garden",
+        "mixed-rod-window": "tang",
+        "backed-rail-frieze": "dongyun"
+      }
+    },
+    "shaped-taiping": {
+      "profile": {
+        "stepped": "source"
+      }
+    }
+  },
+  "argument_names": {
+    "subdivided-mullion-window": {
+      "leave_lattice_gap": "retain_source_gap"
+    }
+  }
+}

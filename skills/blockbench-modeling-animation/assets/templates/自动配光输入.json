@@ -1,0 +1,8 @@
+{
+  "model_height": 32,
+  "pixel_pitch": 0.5,
+  "materials": [{"kind": "cloth", "weight": 0.65}, {"kind": "skin", "weight": 0.2}, {"kind": "hair", "weight": 0.15}],
+  "references": [],
+  "cues": {"source": "auto", "multiple_directions": false},
+  "emitters": []
+}

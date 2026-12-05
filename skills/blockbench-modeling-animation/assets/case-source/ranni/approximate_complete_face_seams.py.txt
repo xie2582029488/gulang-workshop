@@ -1,0 +1,62 @@
+from pathlib import Path
+import json,copy,itertools,sys
+import numpy as np
+W=Path(__file__).resolve().parent;sys.path.insert(0,str(W.parents[2]/'skill/weapon-mesh-to-cube/scripts'))
+from cube_math import obb,euler_zyx
+p=W/'菈妮_完整脸部Cube_候选.bbmodel';m=json.loads(p.read_text('utf8'));plan=json.loads((W/'完整脸部Cube_计划.json').read_text('utf8'));ids=set(plan['new_ids'])
+E={e['uuid']:e for e in m['elements'] if e['uuid'] in ids};edges=[];grid={};step=.15
+for id,e in E.items():
+ c,h,R=obb(e);p0=c+R[:,2]*h[2];x,y=R[:,:2].T
+ q=np.array([p0-x*h[0]-y*h[1],p0+x*h[0]-y*h[1],p0+x*h[0]+y*h[1],p0-x*h[0]+y*h[1]])
+ for i in range(4):
+  a,b=q[i],q[(i+1)%4];mid=(a+b)/2;d=(b-a)/np.linalg.norm(b-a)
+  edge={'id':id,'i':i,'q':q,'a':a,'b':b,'mid':mid,'d':d,'n':R[:,2],'depth':h[2]*2}
+  key=tuple(np.floor(mid/step).astype(int));grid.setdefault(key,[]).append(len(edges));edges.append(edge)
+poss=[]
+for ii,a in enumerate(edges):
+ key=np.floor(a['mid']/step).astype(int)
+ for shift in itertools.product([-1,0,1],repeat=3):
+  for jj in grid.get(tuple(key+shift),[]):
+   b=edges[jj]
+   if jj<=ii or a['id']==b['id'] or np.linalg.norm(a['mid']-b['mid'])>.095:continue
+   if abs(a['d']@b['d'])<.99:continue
+   n1,n2=a['n'],b['n'];line=np.cross(n1,n2);length=np.linalg.norm(line)
+   if abs(n1@n2)<.94:continue
+   origin=(a['mid']+b['mid'])/2
+   line=a['d']+b['d']*np.sign(a['d']@b['d']);line/=np.linalg.norm(line)
+   on=origin
+   ia=a['q'].mean(0)-a['mid'];ib=b['q'].mean(0)-b['mid'];ia-=line*(ia@line);ib-=line*(ib@line)
+   if ia@ib>0:continue
+   ranges=[sorted([(e['a']-on)@line,(e['b']-on)@line]) for e in [a,b]]
+   if max(abs(np.array(ranges[0])-ranges[1]))>.10:continue
+   # Use the union, not the mean, so endpoint matching cannot shorten a strip
+   # and open a new hole at the next corner.
+   limits=[min(t[0] for t in ranges),max(t[1] for t in ranges)];joint=[on+line*t for t in limits];updates=[];moves=[]
+   for e in [a,b]:
+    q=e['q'];i=e['i'];ja,jb=(joint if line@e['d']>0 else joint[::-1]);inward=q[(i+3)%4]-q[i];inward-=line*(inward@line);inward/=np.linalg.norm(inward)
+    width=max((q-ja)@inward);nq=q.copy();nq[i]=ja;nq[(i+1)%4]=jb;nq[(i+2)%4]=jb+inward*width;nq[(i+3)%4]=ja+inward*width
+    move=float(np.max(np.linalg.norm(nq-q,axis=1)))
+    if move>.07 or width<.02:break
+    updates.append((e,nq));moves.append(move)
+   if len(updates)==2:poss.append((sum(moves),updates,joint))
+used=set();records=[]
+for score,updates,joint in sorted(poss,key=lambda x:x[0]):
+ if any(e['id'] in used for e,q in updates):continue
+ for ed,q in updates:
+  x=q[1]-q[0];y=q[3]-q[0];w=np.linalg.norm(x);h=np.linalg.norm(y);x/=w;y/=h;n=np.cross(x,y);R=np.stack([x,y,n],1);depth=ed['depth'];c=q.mean(0)-n*depth/2;size=np.array([w,h,depth])
+  E[ed['id']].update({'from':(c-size/2).tolist(),'to':(c+size/2).tolist(),'origin':c.tolist(),'rotation':euler_zyx(R)})
+  used.add(ed['id'])
+ records.append({'cubes':[e['id'] for e,q in updates],'edge_indices':[e['i'] for e,q in updates],'shared_endpoints':[v.tolist() for v in joint]})
+max_error=0.
+for r in records:
+ endsets=[]
+ for id,edge in zip(r['cubes'],r['edge_indices']):
+  c,h,R=obb(E[id]);p0=c+R[:,2]*h[2];x,y=R[:,:2].T;q=np.array([p0-x*h[0]-y*h[1],p0+x*h[0]-y*h[1],p0+x*h[0]+y*h[1],p0-x*h[0]+y*h[1]])
+  endsets.append(q[[edge,(edge+1)%4]])
+ error=min(np.linalg.norm(endsets[0]-endsets[1],axis=1).max(),np.linalg.norm(endsets[0]-endsets[1][::-1],axis=1).max());max_error=max(max_error,float(error))
+assert max_error<1e-8
+plan['approximation_edge_pairs']=len(records);plan['exact_edge_pairs']=len(records);plan['max_endpoint_error']=max_error
+(W/'完整脸部Cube_近似接缝记录.json').write_text(json.dumps(records,ensure_ascii=False,indent=2),'utf8')
+(W/'完整脸部Cube_计划.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),'utf8')
+p.write_text(json.dumps(m,ensure_ascii=False,separators=(',',':')),'utf8')
+print({'shared_edges':len(records),'adjusted_cubes':len(used),'max_endpoint_error':max_error})

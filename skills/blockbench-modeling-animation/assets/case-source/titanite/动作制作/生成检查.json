@@ -1,0 +1,15 @@
+{
+  "source_actions": 52,
+  "output_actions": 52,
+  "sampled_frames": 4480,
+  "fps": 30,
+  "cubes": 88,
+  "groups": 88,
+  "original_textures_and_geometry_unchanged": true,
+  "raw_keyframes": 712575,
+  "keyframes": 120659,
+  "max_local_rotation_error_deg": 0.017999339615949395,
+  "max_local_position_error_units": 0.000499725341796875,
+  "bytes": 23357239,
+  "hierarchy_repairs": 32
+}

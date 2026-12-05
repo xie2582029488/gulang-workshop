@@ -1,0 +1,167 @@
+[
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\bbmodel_tools.py",
+    "sha256": "1069de3824678a88799fb9c480a9715989f0a65167c2270f692e8423bbc2b552",
+    "target": "scripts/bbmodel_tools.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\cube_math.py",
+    "sha256": "f3ffb0af9a0775362ad4c5fcb511f24efd5d813d76d71e60b402ecbe8af6b438",
+    "target": "scripts/cube_math.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\mcp_client.py",
+    "sha256": "39fe942a174df9fbd48c2539bd7ea987504d3eff19684cab92dc671f7461d241",
+    "target": "scripts/mcp_client.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\model_audit.py",
+    "sha256": "9650f0d34f0742795b11d684a5ddafffbafd1a65de3328a47ab673fb2eb90adf",
+    "target": "scripts/model_audit.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\package_skill.py",
+    "sha256": "969c8744519d64504e51255f9ee8e00fc400da2167eae06c6bca4b9d41408aaa",
+    "target": "scripts/package_skill.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\pixel_material.py",
+    "sha256": "628441a399d4bb04872deb918f30b4c005c5ad4ecfc0dabdbc3452c49d6deeca",
+    "target": "scripts/pixel_material.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\requirements.txt",
+    "sha256": "67a9c15a6fa737b3ea8f2920b6f8cf51cdbbbdaee9ee4545db64e21fa15ae7ac",
+    "target": "scripts/requirements.txt"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\simplify_mesh_regions.py",
+    "sha256": "8cf55b2e93b570cf7e794ae4dd88e7d62704e2aabf6cd37b268c1a488798cb17",
+    "target": "scripts/simplify_mesh_regions.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\surface_tools.py",
+    "sha256": "1bdc227cbeeac712d5a71f0643c552914b2223ee309893f5c55a42e973917b3e",
+    "target": "scripts/surface_tools.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\test_surfaces.py",
+    "sha256": "eccd375a91b312d4df6c3572a08a63539d41252f590bfb23d938264073c21dc8",
+    "target": "scripts/test_surfaces.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\blockbench-cube-pixel-workflow\\scripts\\test_tools.py",
+    "sha256": "cf51da15c595baa36380eee346909aa1388223628beb89088a771d002035470d",
+    "target": "scripts/test_tools.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\weapon-mesh-to-cube\\scripts\\compact_model.py",
+    "sha256": "b12aeb50754baef4750b4a86b155dab67bd000bee46dfb52aadaf5d9b95e0224",
+    "target": "scripts/compact_model.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\weapon-mesh-to-cube\\scripts\\compare_snapshots.py",
+    "sha256": "bd8bcc553e2ebccc9803308777d9797655f0d502622e931cbfa4de9a2cafd0c7",
+    "target": "scripts/compare_snapshots.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\weapon-mesh-to-cube\\scripts\\cube_math.py",
+    "sha256": "f3ffb0af9a0775362ad4c5fcb511f24efd5d813d76d71e60b402ecbe8af6b438",
+    "target": "scripts/cube_math.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\weapon-mesh-to-cube\\scripts\\material_inventory.py",
+    "sha256": "36b31fa3bcd5eb136421afcfb20ec905a62325015461ae4e147258efaa34bc20",
+    "target": "scripts/material_inventory.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\weapon-mesh-to-cube\\scripts\\mcp_client.py",
+    "sha256": "39fe942a174df9fbd48c2539bd7ea987504d3eff19684cab92dc671f7461d241",
+    "target": "scripts/mcp_client.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\weapon-mesh-to-cube\\scripts\\model_audit.py",
+    "sha256": "9650f0d34f0742795b11d684a5ddafffbafd1a65de3328a47ab673fb2eb90adf",
+    "target": "scripts/model_audit.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\weapon-mesh-to-cube\\scripts\\self_check.py",
+    "sha256": "c5f1ec871ddd04ccd98b789c7220a99abfbd23611e2413004a82121a9bf5fdef",
+    "target": "scripts/self_check.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\weapon-mesh-to-cube\\scripts\\weapon_audit.py",
+    "sha256": "cdfc0213274459323161de6cfaf4d3407b8d3e5f82bed21b83f8b7546993fa9d",
+    "target": "scripts/weapon_audit.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\check_protected_region.py",
+    "sha256": "e628c301a09c37777a2b21442fa513875eb4e02e96768b9b024d900fd87c1114",
+    "target": "scripts/check_protected_region.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\compact_model.py",
+    "sha256": "b12aeb50754baef4750b4a86b155dab67bd000bee46dfb52aadaf5d9b95e0224",
+    "target": "scripts/compact_model.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\compare_native.py",
+    "sha256": "96b2a97fb256c1a020d883a4c2fc4936f7ca713d5039f1b7f66c3689ddae1cc4",
+    "target": "scripts/compare_native.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\compare_snapshots.py",
+    "sha256": "bd8bcc553e2ebccc9803308777d9797655f0d502622e931cbfa4de9a2cafd0c7",
+    "target": "scripts/compare_snapshots.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\creature_audit.py",
+    "sha256": "13db6662dfda436d206bbeafa79c630a16c1c46e97df2c9315f2a72e1af1c5b3",
+    "target": "scripts/creature_audit.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\cube_math.py",
+    "sha256": "f3ffb0af9a0775362ad4c5fcb511f24efd5d813d76d71e60b402ecbe8af6b438",
+    "target": "scripts/cube_math.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\mcp_client.py",
+    "sha256": "39fe942a174df9fbd48c2539bd7ea987504d3eff19684cab92dc671f7461d241",
+    "target": "scripts/mcp_client.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\model_audit.py",
+    "sha256": "9650f0d34f0742795b11d684a5ddafffbafd1a65de3328a47ab673fb2eb90adf",
+    "target": "scripts/model_audit.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\prune_hidden_cubes.py",
+    "sha256": "94976153cbe43b6df7195fb84f90c5b619cf59c4f2c8c46653234e21f37dee98",
+    "target": "scripts/prune_hidden_cubes.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\test_dragon_tools.py",
+    "sha256": "319cd347860016bef03b413b468cc13800a7605df937fde47eb52f9b1ea780d2",
+    "target": "scripts/test_dragon_tools.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\test_prune_hidden_cubes.py",
+    "sha256": "e82e16698d186428b5e4daa144f28f08937a8020dde6fa203eba8695ce565943",
+    "target": "scripts/test_prune_hidden_cubes.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\weapon_audit.py",
+    "sha256": "cdfc0213274459323161de6cfaf4d3407b8d3e5f82bed21b83f8b7546993fa9d",
+    "target": "scripts/weapon_audit.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\.codex\\skills\\creature-mesh-to-cube\\scripts\\wing_surface_utils.py",
+    "sha256": "8d8b489134f8239f5d231c76d5dda7f8d7102aaf945ea1b90c420e1f17cd39b2",
+    "target": "scripts/wing_surface_utils.py"
+  },
+  {
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\楔形石恶魔_c2300_Cube\\动作制作\\motion_math.py",
+    "sha256": "fc072518bb174a6ca96c89f52eb65b053a527eb45ed98696d11add5f508b1674",
+    "target": "scripts/motion_math.py"
+  }
+]

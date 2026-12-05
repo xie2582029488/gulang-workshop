@@ -1,0 +1,130 @@
+from pathlib import Path
+import sys,json,copy,uuid,re,collections
+import numpy as np
+class cKDTree:
+ def __init__(self,v):self.v=v
+ def query(self,p,k=8):
+  d=((self.v-p)**2).sum(1);ix=np.argpartition(d,k-1)[:k];ix=ix[np.argsort(d[ix])];return np.sqrt(d[ix]),ix
+W=Path(__file__).resolve().parent;ROOT=W.parents[1];BASE=W.parents[3];OLD=W.parent/'卡莉果_c4901'
+sys.path.insert(0,str(BASE/'skill/weapon-mesh-to-cube/scripts'));from cube_math import obb,face_frame,euler_zyx
+read=lambda p:json.loads(p.read_text('utf8'));cfg=read(OLD/'绑定配置.json');m=read(OLD/'动作绑定.bbmodel');old=copy.deepcopy(m);names=cfg['source_names'];P=np.array(cfg['source_bind_p']);parents=cfg['source_parents'];byname={n:i for i,n in enumerate(names)};elems={e['uuid']:e for e in m['elements']};skin=np.load(OLD/'对齐蒙皮.npz');v=skin['v'];inds=skin['indices'];weights=skin['weights'];trees={};anchorcache={}
+uid=lambda s:str(uuid.uuid5(uuid.NAMESPACE_URL,'caligo-repaired/'+s))
+def allowed(group,p):
+ side='L' if p[0]>0 else 'R'
+ if '翼' in group:
+  pre=side+('_F_Wing' if '前翼' in group or ('翼腕' in group and p[2]<-180) else '_B_Wing');return tuple(i for i,n in enumerate(names) if n.startswith(pre))
+ if '前肢' in group:return tuple(i for i,n in enumerate(names) if n.startswith(side+'_') and any(t in n for t in ['Clavicle','Shoulder','UpperArm','Forearm','Elbow','Hand','Finger','ForeArmTwist','UpArmTwist']) and 'Target' not in n)
+ if '后肢' in group:return tuple(i for i,n in enumerate(names) if n.startswith(side+'_') and any(t in n for t in ['Hip','Thigh','Calf','Foot','Toe','Knee']) and not any(t in n for t in ['Target','Skirt']))
+ return tuple(i for i,n in enumerate(names) if n in ['Pelvis','Spine','Spine1','Spine2','Head'] or n.startswith(('Neck_','Tail_Line')))
+def field(point,group):
+ allow=allowed(group,point);key=(allow,tuple(np.round(point,5)))
+ if key in anchorcache:return copy.deepcopy(anchorcache[key])
+ if allow not in trees:
+  valid=np.isin(inds,allow)&(weights>0);sel=np.flatnonzero((weights*valid).sum(1)>.5);trees[allow]=(cKDTree(v[sel]),sel,valid)
+ tree,sel,valid=trees[allow];d,j=tree.query(point,k=8);idx=sel[j];factor=1/np.maximum(d*d,.03)**1.5;acc=np.zeros(len(names));np.add.at(acc,inds[idx].ravel(),(weights[idx]*valid[idx]*factor[:,None]).ravel());acc/=max(acc.sum(),1e-12);order=np.argsort(-acc)[:8];order=order[acc[order]>1e-5];ww=acc[order];ww/=ww.sum();a={'indices':order.tolist(),'weights':ww.tolist(),'nearest_distance':float(d.min())};anchorcache[key]=a;return copy.deepcopy(a)
+def ancestor(bones):
+ chains=[]
+ for b in bones:
+  c=[]
+  while b>=0:c.append(b);b=parents[b]
+  chains.append(c)
+ return next(b for b in chains[0] if all(b in c for c in chains))
+def sampleuv(e,pts):
+ c,h,R=obb(e);f=e['faces']['south'];a,u,vv=face_frame('south',h);q=(np.array(pts)-c)@R;frac=np.stack([(q-a)@u/(u@u),(q-a)@vv/(vv@vv)],1);uv=np.array(f['uv']);return uv[:2]+frac*(uv[2:]-uv[:2])
+def mesh_triangle(e,points,uvs,ident,label):
+ c=np.mean(points,0);keys=['a','b','c'];return {'name':label,'type':'mesh','uuid':ident,'origin':c.tolist(),'rotation':[0,0,0],'visibility':True,'export':True,'vertices':{k:(p-c).tolist() for k,p in zip(keys,points)},'faces':{'surface':{'vertices':keys,'uv':{k:uv.tolist() for k,uv in zip(keys,uvs)},'texture':e['faces']['south']['texture']}}}
+new=[];rigid=[];planes=[];segments=[];report={'wing_shared_nodes':[],'torso_rebindings':[],'split_blocks':[]};replacement={}
+# Use the original parameter-grid coordinate as a canonical shared-vertex ID.
+meta=read(ROOT/'制作过程/卡莉果检查/材质分区.json');wingnodes={};point_keys=[]
+for w in cfg['wings']:
+ rec=meta['wingmeta'][w['original_uuid']];wr=meta['wingrecords'][rec['wi']];pc=np.array(wr['C']);pr=np.array(wr['R']);keys=[]
+ for p in w['points']:
+  xy=(np.array(p)-pc)@pr;key=(rec['wi'],*np.round(xy[:2],3));keys.append(key);wingnodes.setdefault(key,[]).append(p)
+ point_keys.append(keys)
+canonical={k:np.mean(ps,0) for k,ps in wingnodes.items()};wing_anchor={k:field(p,cfg['wings'][next(i for i,ks in enumerate(point_keys) if k in ks)]['group']) for k,p in canonical.items()}
+for key,ps in wingnodes.items():
+ if len(ps)>1:report['wing_shared_nodes'].append({'key':[float(x) for x in key],'count':len(ps),'old_spread':float(np.linalg.norm(np.array(ps)-canonical[key],axis=1).max())})
+def addplane(e,pts,anchors,ident,label,uvs,kind):
+ pts=np.array(pts);center=pts.mean(0);x=pts[1]-pts[0];x/=np.linalg.norm(x);z=np.cross(x,pts[2]-pts[0]);z/=np.linalg.norm(z);R=np.column_stack([x,np.cross(z,x),z]);local=(pts-center)@R;ne=mesh_triangle(e,pts,uvs,ident,label);new.append(ne)
+ planes.append({'uuid':ident,'name':label,'group':kind,'parent_source_index':ancestor([i for a in anchors for i in a['indices']]),'center':center.tolist(),'R':R.tolist(),'points':pts.tolist(),'anchors':anchors,'fit_inverse':np.linalg.inv(np.c_[local[:,:2],np.ones(3)]).tolist(),'outer_uuid':uid(ident+'/deform'),'inner_uuid':uid(ident+'/axes'),'kind':kind})
+for w,keys in zip(cfg['wings'],point_keys):
+ e=elems[w['uuid']];pts=np.array([canonical[k] for k in keys]);addplane(e,pts,[wing_anchor[k] for k in keys],w['uuid'],e['name']+'_共边Mesh',sampleuv(e,w['points']),'翼膜');planes[-1]['shared_keys']=[list(k) for k in keys]
+# The four corner points of each horn card are two existing rendered triangles.
+# Skin weights at the root follow the same simplified torso surface, not a single centre bone.
+for r in cfg['rigid']:
+ e=elems[r['uuid']];c,h,R=obb(e)
+ if r['group']=='颈背与长尾_原版角群':
+  a,u,vv=face_frame('south',h);pts=np.array([a,a+u,a+u+vv,a+vv])@R.T+c;uv=sampleuv(e,pts);aa=[field(p,r['group']) for p in pts]
+  for j,ix in enumerate([[0,1,2],[0,2,3]]):addplane(e,pts[ix],[aa[k] for k in ix],uid(e['uuid']+'/'+str(j)),e['name']+'_贴体Mesh'+str(j+1),uv[ix],'角群')
+  continue
+ # Fix inconsistent attachment of pieces belonging to the same torso cross-section.
+ match=re.search(r'胸腹骨盆_实测_(\d+)_',e['name'])
+ if match:
+  station=int(match[1]);bone={5:'Spine2',6:'Spine2',7:'Spine1',8:'Spine1',9:'Pelvis',10:'Pelvis',11:'Tail_Line_01'}[station]
+  if r['bone']!=bone:report['torso_rebindings'].append({'name':e['name'],'before':r['bone'],'after':bone});r=copy.deepcopy(r);r['bone']=bone
+ # Long articulated members are constrained at both ends instead of the midpoint.
+ dynamic=any(t in e['name'] for t in ['长颈主节','颈侧斜面','渐细长尾','胸腹骨盆_实测_11_','实测承重翼骨','弯曲翼指','重建肢段','_肢段_'])
+ if not dynamic:new.append(copy.deepcopy(e));rigid.append(copy.deepcopy(r));continue
+ split=2 if 2*h[1]>46 and '翼' not in r['group'] else 1
+ ends=np.stack([c-R[:,1]*h[1],c+R[:,1]*h[1]])
+ cuts=np.linspace(0,1,split+1)
+ for j,(t0,t1) in enumerate(zip(cuts[:-1],cuts[1:])):
+  p0=ends[0]*(1-t0)+ends[1]*t0;p1=ends[0]*(1-t1)+ends[1]*t1;cc=(p0+p1)/2;hh=h.copy();hh[1]=np.linalg.norm(p1-p0)/2
+  ne=copy.deepcopy(e);ne['uuid']=uid(e['uuid']+'/segment/'+str(j));ne['name']=e['name']+('_过渡分段'+str(j+1) if split>1 else '_两端约束');ne['origin']=cc.tolist();ne['from']=(cc-hh).tolist();ne['to']=(cc+hh).tolist();ne['rotation']=euler_zyx(R)
+  for face,f in ne['faces'].items():
+   if f.get('texture') is None or face in ['up','down']:continue
+   uv=f['uv'];v0,v1=uv[1],uv[3];f['uv']=[uv[0],v0+(1-t1)*(v1-v0),uv[2],v0+(1-t0)*(v1-v0)]
+  a0=field(p0,r['group']);a1=field(p1,r['group']);ac=field(cc,r['group']);new.append(ne);segments.append({'uuid':ne['uuid'],'original_uuid':e['uuid'],'name':ne['name'],'group':r['group'],'center':cc.tolist(),'R':R.tolist(),'points':[p0.tolist(),p1.tolist()],'anchors':[a0,a1],'axis_anchor':ac,'length':float(2*hh[1]),'parent_source_index':ancestor(a0['indices']+a1['indices']+ac['indices']),'outer_uuid':uid(ne['uuid']+'/orient'),'inner_uuid':uid(ne['uuid']+'/local')})
+ if split>1:report['split_blocks'].append(e['name'])
+# Weld adjacent beam endpoints when they represent the same anatomical joint.
+# Limit distance relative to section width; keep distinct fingers and wing branches separate.
+endpoints=[]
+for i,s in enumerate(segments):
+ for j,p in enumerate(s['points']):endpoints.append((i,j,np.array(p)))
+welded=[]
+for i,j,p in endpoints:
+ s=segments[i]
+ if '翼' in s['group']:limit=3.0
+ elif '长颈' in s['group']:limit=4.5
+ else:limit=3.0
+ for ii,jj,q in endpoints:
+  if ii<=i or s['group']!=segments[ii]['group']:continue
+  if '长颈' in s['group']:
+   def layer(n):
+    if '侧面' not in n and '侧斜面' not in n:return 'core'
+    return 'left' if '_-1' in n else 'right'
+   if layer(s['name'])!=layer(segments[ii]['name']):continue
+  if np.linalg.norm(p-q)>limit:continue
+  # Do not collapse two neighboring parallel side surfaces into the core.
+  ax=np.array(s['R'])[:,1];bx=np.array(segments[ii]['R'])[:,1]
+  if abs(ax@bx)<.45:continue
+  if (p-np.array(s['center']))@(q-np.array(segments[ii]['center']))>0:continue
+  mid=(p+q)/2;aa=field(mid,s['group']);s['points'][j]=mid.tolist();segments[ii]['points'][jj]=mid.tolist();s['anchors'][j]=aa;segments[ii]['anchors'][jj]=copy.deepcopy(aa);welded.append([s['name'],segments[ii]['name']])
+# Rebuild segment rest geometry after endpoint welding and add a small embedded cap overlap.
+byid={e['uuid']:e for e in new}
+for s in segments:
+ e=byid[s['uuid']];p0,p1=np.array(s['points']);c=(p0+p1)/2;y=(p1-p0);L=np.linalg.norm(y);y/=L;x=np.array(s['R'])[:,0];x-=y*(x@y);x/=np.linalg.norm(x);R=np.column_stack([x,y,np.cross(x,y)]);h=(np.array(e['to'])-e['from'])/2;overlap=min(.65,min(h[0],h[2])*.14);h[1]=L/2+overlap
+ e['origin']=c.tolist();e['from']=(c-h).tolist();e['to']=(c+h).tolist();e['rotation']=euler_zyx(R);s.update(center=c.tolist(),R=R.tolist(),length=float(L),overlap=overlap)
+report['welded_segment_endpoints']=welded
+from rebuild_membranes import rebuild
+new,planes,rigid,attached=rebuild(W,m,new,planes,segments,rigid,cfg,field)
+# Rebuild hierarchy with only required source ancestors and deformation groups.
+used={byname[r['bone']] for r in rigid}|{s['parent_source_index'] for s in planes+segments}
+for b in list(used):
+ while b>=0:used.add(b);b=parents[b]
+selected=sorted(used);groups=[];nodes={};outliner=[];targetnames=[];tp=[];bp=[]
+def group(name,ident,c,pa,nodeparent):
+ idx=len(groups);groups.append({'uuid':ident,'name':name,'origin':list(c),'rotation':[0,0,0]});node={'uuid':ident,'children':[]};nodeparent.append(node);targetnames.append(name);tp.append(pa);bp.append(list(c));return idx,node
+for b in selected:
+ pa=parents[b];idx,node=group(names[b],cfg['groups'].get(names[b],uid('source/'+names[b])),P[b],selected.index(pa) if pa>=0 else -1,outliner if pa<0 else nodes[pa]['children']);nodes[b]=node
+for r in rigid:nodes[byname[r['bone']]]['children'].append(r['uuid'])
+for j,s in enumerate(planes+segments):
+ b=s['parent_source_index'];prefix='共边表面' if j<len(planes) else '关节过渡';oi,on=group(prefix+f'_{j:03}_形变',s['outer_uuid'],s['center'],selected.index(b),nodes[b]['children']);ii,inn=group(prefix+f'_{j:03}_局部轴',s['inner_uuid'],s['center'],oi,on['children']);inn['children'].append(s['uuid']);s['target_outer']=oi;s['target_inner']=ii
+ for a in attached:
+  if a['segment_uuid']==s['uuid']:inn['children'].append(a['uuid']);a['target_inner']=ii
+m['elements']=new;m['groups']=groups;m['outliner']=outliner;m['animations']=[];m['name']='卡莉果_共边Mesh与关节修复'
+newcfg={**cfg,'source_selected':selected,'names':targetnames,'parents':tp,'bind_points':bp,'groups':{g['name']:g['uuid'] for g in groups},'rigid':rigid,'wings':planes,'segments':segments,'attached':attached,'retained_source_bones':len(selected),'deformation_groups':2*(len(planes)+len(segments))}
+def tris(mm):return sum(sum(max(0,len(f['vertices'])-2) if e.get('type')=='mesh' else 2 for f in e['faces'].values() if f.get('texture') is not None) for e in mm['elements'])
+report.update(cubes=sum(e.get('type','cube')=='cube' for e in new),meshes=sum(e.get('type')=='mesh' for e in new),groups=len(groups),source_bones=len(selected),planes=len(planes),segments=len(segments),old_triangles=tris(old),new_triangles=tris(m),old_converted_surface_triangles=2*(96+72),new_converted_surface_triangles=len(planes))
+assert report['new_converted_surface_triangles']<=report['old_converted_surface_triangles']
+(W/'动作绑定.bbmodel').write_text(json.dumps(m,ensure_ascii=False,separators=(',',':')),'utf8');(W/'绑定配置.json').write_text(json.dumps(newcfg,ensure_ascii=False,indent=2),'utf8');(W/'几何修改核验.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),'utf8');print({k:v for k,v in report.items() if not isinstance(v,list)},flush=True);print('welds',len(welded),'torso rebindings',len(report['torso_rebindings']),'split',len(report['split_blocks']))

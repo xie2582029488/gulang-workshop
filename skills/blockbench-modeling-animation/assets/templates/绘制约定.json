@@ -1,0 +1,11 @@
+{
+  "purpose": "人工绘制约定；示例值须按当前参考和已认可基线校准，不由脚本自动执行",
+  "part": "当前部位",
+  "baseline": "baseline.bbmodel",
+  "pixel": {"model_units_per_block": 16, "logical_texels_per_block": 16, "logical_edge_model_units": 1, "png_integer_scale": 1, "relative_numeric_tolerance": 0.0001},
+  "lighting": {"type": "directional", "direction_to_light": [0.18, 0.32, -1], "color_srgb": "#ffcb8c", "exposure_locked": true, "note": "仅为暖光试验示例；方向使用前归一化，按项目填写强度/环境/相机"},
+  "material": {"name": "哑光皮肤示例", "base_ramp_steps": 6, "accessory_colors_separate": true},
+  "measurements": {"mask": "effective-faces.png", "roi": "editable-region.png", "dark_oklab_L": 0.25, "highlight_oklab_L": 0.85, "statistics_are_atlas_occupancy": true},
+  "revision": {"variable_family": "chroma", "first_trial_multiplier": 1.05, "protect_outside_roi": true, "do_not_repeat_without_comparison": true},
+  "review": {"baseline_metrics": null, "candidate_metrics": null, "same_camera_images": [], "numeric_result": "not_checked", "visual_result": "not_checked", "user_accepted": false}
+}

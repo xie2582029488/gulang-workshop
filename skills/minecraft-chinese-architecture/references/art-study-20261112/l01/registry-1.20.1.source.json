@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.1-summary/blocks/data.json",
+      "sha256": "06e99cc190051e09462691db3a0ce4b034f8e78d09279258978a92b98cc74c54",
+      "bytes": 196037
+    },
+    {
+      "url": "https://raw.githubusercontent.com/misode/mcmeta/1.20.1-summary/registries/data.json",
+      "sha256": "2b7eecf4b2827dea0a5732a440a38004ee911494269fbe7c59e42e9572b125b7",
+      "bytes": 551371
+    }
+  ],
+  "version": "1.20.1",
+  "data_version": 3465,
+  "sha256": "f24e69992dc4c7482f085112d5025642250ab6e02831b8a3d12363098b98181d",
+  "block_ids": 1003,
+  "stateful_table_entries": 642,
+  "normalization": "Complete block ID registry joined with properties; omitted propertyless entries use empty properties/defaults.",
+  "provenance": "misode/mcmeta version-tagged summary of Minecraft game data, not a live game test"
+}

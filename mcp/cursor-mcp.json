@@ -1,0 +1,13 @@
+{
+  "_说明": "Cursor 用。放项目 .cursor\\mcp.json，或全局 MCP 设置里粘贴。令牌与路径按本机改。",
+  "mcpServers": {
+    "conceptbox": {
+      "type": "http",
+      "url": "http://127.0.0.1:38743/mcp?token=<本机令牌>"
+    },
+    "blockbench": {
+      "type": "http",
+      "url": "http://localhost:3000/bb-mcp"
+    }
+  }
+}

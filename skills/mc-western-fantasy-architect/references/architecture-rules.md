@@ -1,0 +1,16 @@
+# Architecture rules
+
+| Decision | Construction check |
+| --- | --- |
+| Site | Mark footprints, high points and approach. Keep the landmark visible beyond the nearest wing. Contrast walls and caps. [Site](https://www.youtube.com/watch?v=kUlJBRceh-8&t=537s) · [Materials](https://www.youtube.com/watch?v=kUlJBRceh-8&t=605s) |
+| Settlement assembly | Draw the roads, tiers, walls and plazas. Finish, validate and inspect standalone hero landmarks before placing them. Build 5–8 reusable house and shop archetypes, vary them along the roads, then connect districts and walk the routes. [City planning](city-planning.md) |
+| Bearings | Set ridge and entrance axes. Odd spans have one center cell, even spans two. Carry shared posts and buttresses to their footings. [Footprint](https://www.youtube.com/watch?v=pJkcGE8Gaso&t=184s) · [Silhouette](https://www.youtube.com/watch?v=pJkcGE8Gaso&t=255s) |
+| Roof | Set eaves and crests on both end sections before joining courses. Add full blocks between stair courses for a steeper pitch. Inspect valleys in plan. [Section](https://www.youtube.com/watch?v=u9mJcQ79AQ8&t=225s) · [Roof field](https://www.youtube.com/watch?v=u9mJcQ79AQ8&t=270s) |
+| Facade | Set a solid bay and a recessed window on one post spacing. Project the sill below the eave. Weather valleys, openings and soil along runoff paths. [Bays](https://www.youtube.com/watch?v=LVB9n5FbPKI&t=1338s) · [Walls](https://www.youtube.com/watch?v=pJkcGE8Gaso&t=553s) · [Valleys](https://www.youtube.com/watch?v=pJkcGE8Gaso&t=615s) |
+| Block budget | Use hollow retaining shells first (`backfill_solid=False`). Inspect each completed building for ≥18% architectural detail and three depths across its exposed bays. Finish all roofs, rooms, furnishings and visible lights before allocating surplus to solid backfill (`backfill_solid=True`). [Counting architectural detail](city-planning.md#architecture-first-block-budget) |
+| Lighting | Always place visible, style-authentic interior light fixtures (lanterns, chandeliers, wall sconces, fireplaces, stained-glass clerestories) first. When total occupied blocks exceed **10,000** and lofty vaults or deep interiors remain dim, supplement with Creative invisible light blocks (`minecraft:light[level=12..15]`, native in 1.19.2–1.21.4) in upper air space while preserving all visible fixtures. |
+| Fantasy float | Grounded medieval, castle and realistic Gothic builds must keep zero accidental detached blocks. High-fantasy or arcane builds **may intentionally float decorative magical elements** (hovering amethyst/prismarine crystals, orbiting spire rings, floating rock islets, suspended rune orbs or glowing accents); keep them purposeful and visually anchored to a focal spire or sanctuary, and validate with `validate(canvas, allow_floating_decor=True)`. |
+
+A route needs a supporting block and two clear body cells. Check the last stair treads, ladder backing and hatch exits. Keep brackets, lanterns and furniture clear.
+
+Ground and canopy can hide different interiors behind the same outline. Compare elevations, column heights and slices through floors, walls and roof shoulders. Count fittings by band and check block IDs for turf, crops and foliage. Trace bridges and climbs separately from the validator’s doorway count.

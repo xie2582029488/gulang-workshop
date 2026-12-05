@@ -1,0 +1,13 @@
+{
+  "cubes": 369,
+  "meshes": 2,
+  "mesh_faces": 1103,
+  "mesh_triangles": 2168,
+  "total_faces": 3317,
+  "total_triangles": 6596,
+  "bytes": 583680,
+  "sha256": "3b8a67f7a8a117fda465c713e50b6b1285298f6c55f6d77340473eb0fcd70827",
+  "reference_geometry_used": false,
+  "reference_textures_used": false,
+  "topology_unchanged": true
+}

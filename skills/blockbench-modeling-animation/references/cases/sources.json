@@ -1,0 +1,202 @@
+[
+  {
+    "case": "titanite",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\楔形石恶魔_c2300_Cube\\制作过程\\refine_texture.py",
+    "target": "assets/case-source/titanite/制作过程/refine_texture.py.txt",
+    "sha256": "fbc8502519375d2e8a0ad448acf6f9bef72bbdf6b3f42fb49b81f55e23e43e2b",
+    "bytes": 8075,
+    "bundled": true
+  },
+  {
+    "case": "titanite",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\楔形石恶魔_c2300_Cube\\制作过程\\局部材质融合核验.json",
+    "target": "assets/case-source/titanite/制作过程/局部材质融合核验.json",
+    "sha256": "f16749fa28da22d539e9b7fa1561ad81ab6736bfc971e9669a3ba25d6e78f427",
+    "bytes": 2576,
+    "bundled": true
+  },
+  {
+    "case": "titanite",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\楔形石恶魔_c2300_Cube\\动作制作\\build_animations.py",
+    "target": "assets/case-source/titanite/动作制作/build_animations.py.txt",
+    "sha256": "4796b706ad7646032f13abb9dc53e4a46b4b59973d486c8898d748b254c8aa6a",
+    "bytes": 7302,
+    "bundled": true
+  },
+  {
+    "case": "titanite",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\楔形石恶魔_c2300_Cube\\动作制作\\verify_animations.py",
+    "target": "assets/case-source/titanite/动作制作/verify_animations.py.txt",
+    "sha256": "aca32311f409bb404adb45184e7d5053eebdd41a12fe963f70823fa31e3c6e36",
+    "bytes": 2662,
+    "bundled": true
+  },
+  {
+    "case": "titanite",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\楔形石恶魔_c2300_Cube\\动作制作\\生成检查.json",
+    "target": "assets/case-source/titanite/动作制作/生成检查.json",
+    "sha256": "6dca599e8facef705040a55e798851991cf77a79d5d22c57d980db471d3d1bea",
+    "bytes": 398,
+    "bundled": true
+  },
+  {
+    "case": "titanite",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\楔形石恶魔_c2300_Cube\\动作制作\\逐帧回放验证.json",
+    "target": "assets/case-source/titanite/动作制作/逐帧回放验证.json",
+    "sha256": "d4316340ea6d94c8819fb484bf23018f72b59a5f3f07cec81889366bb2205f01",
+    "bytes": 7745,
+    "bundled": true
+  },
+  {
+    "case": "caligo",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\角色模型提取\\黑夜君临_角色Cube\\动作制作\\卡莉果_c4901_翼膜重建\\rebuild_membranes.py",
+    "target": "assets/case-source/caligo/rebuild_membranes.py.txt",
+    "sha256": "038f1d4476c1044c38ea7c7d19082ca9f2f6fc6c15572a49496806f74f997a62",
+    "bytes": 13775,
+    "bundled": true
+  },
+  {
+    "case": "caligo",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\角色模型提取\\黑夜君临_角色Cube\\动作制作\\卡莉果_c4901_翼膜重建\\prepare_revision.py",
+    "target": "assets/case-source/caligo/prepare_revision.py.txt",
+    "sha256": "d5852daac65f10d0f20c395ac1c1f293143e6dda74548d4bb4af64af9cb84443",
+    "bytes": 12812,
+    "bundled": true
+  },
+  {
+    "case": "caligo",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\角色模型提取\\黑夜君临_角色Cube\\动作制作\\卡莉果_c4901_翼膜重建\\build_actions.py",
+    "target": "assets/case-source/caligo/build_actions.py.txt",
+    "sha256": "8c21e4a910479de0cbe45301e6757e18aa4a6375aa7276d8adcc474551d96ad2",
+    "bytes": 12103,
+    "bundled": true
+  },
+  {
+    "case": "caligo",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\角色模型提取\\黑夜君临_角色Cube\\动作制作\\卡莉果_c4901_翼膜重建\\audit_contacts.py",
+    "target": "assets/case-source/caligo/audit_contacts.py.txt",
+    "sha256": "f697f864bfaa5fab80126c5e18785409b0a2153a55f1e64ca0717c6a44a1c7d3",
+    "bytes": 2448,
+    "bundled": true
+  },
+  {
+    "case": "caligo",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\角色模型提取\\黑夜君临_角色Cube\\动作制作\\卡莉果_c4901_翼膜重建\\check_live_vertices.py",
+    "target": "assets/case-source/caligo/check_live_vertices.py.txt",
+    "sha256": "09cca00f1cf1bb195be7f399dbc6c9b52cd71b06c275639069fba6f7828d7523",
+    "bytes": 1522,
+    "bundled": true
+  },
+  {
+    "case": "caligo",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\角色模型提取\\黑夜君临_角色Cube\\动作制作\\卡莉果_c4901_翼膜重建\\最终交付结果.json",
+    "target": "assets/case-source/caligo/最终交付结果.json",
+    "sha256": "4337861ababdee4480d3a89fd04e61b86e06fa5b14a3636dba349ffd37d96999",
+    "bytes": 1235,
+    "bundled": true
+  },
+  {
+    "case": "ranni",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\菈妮_c2050_二次元重建\\制作过程\\refine_existing_ranni_face.py",
+    "target": "assets/case-source/ranni/refine_existing_ranni_face.py.txt",
+    "sha256": "e20895fd80cd87b7402dfafa23ccb7f4ec26d39e9079c581deea6458c41a77df",
+    "bytes": 3997,
+    "bundled": true
+  },
+  {
+    "case": "ranni",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\菈妮_c2050_二次元重建\\制作过程\\smooth_hair_junctions.py",
+    "target": "assets/case-source/ranni/smooth_hair_junctions.py.txt",
+    "sha256": "09c4d15ced2de2a8fb60e35b63920cef0d97c6d431a73d578c27399409384868",
+    "bytes": 5350,
+    "bundled": true
+  },
+  {
+    "case": "ranni",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\菈妮_c2050_二次元重建\\制作过程\\approximate_complete_face_seams.py",
+    "target": "assets/case-source/ranni/approximate_complete_face_seams.py.txt",
+    "sha256": "1384d730da4d004da757bac6b9bf53181ab439c3e249370fa7a16715a495a310",
+    "bytes": 4039,
+    "bundled": true
+  },
+  {
+    "case": "ranni",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\菈妮_c2050_二次元重建\\制作过程\\严格接缝面带_计划.json",
+    "target": "assets/case-source/ranni/严格接缝面带_计划.json",
+    "sha256": "8672e016372a29281452af10a128898d33891dc3939f0cfa9dc6c85bc9d298f0",
+    "bytes": 9168,
+    "bundled": true
+  },
+  {
+    "case": "ranni",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\菈妮_c2050_二次元重建\\制作过程\\实边捕捉_检查记录.json",
+    "target": "assets/case-source/ranni/实边捕捉_检查记录.json",
+    "sha256": "c1efb7854b52491ee2fe1dae8a5b482e9397770da0cf762c535888bc2cc149a5",
+    "bytes": 28031,
+    "bundled": true
+  },
+  {
+    "case": "ranni",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\菈妮_c2050_二次元重建\\制作过程\\横斜接缝_共同接点.json",
+    "target": "assets/case-source/ranni/横斜接缝_共同接点.json",
+    "sha256": "d7289b0d07902c5dbe149dd45ac6554d7bca458ae01e47f3d1146b2378e52f67",
+    "bytes": 3014,
+    "bundled": true
+  },
+  {
+    "case": "ranni",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\菈妮_c2050_二次元重建\\制作过程\\菈妮原脸微雕_交付报告.json",
+    "target": "assets/case-source/ranni/菈妮原脸微雕_交付报告.json",
+    "sha256": "2f6f42e8ef88443464618170dd5162dad279b0642dea5e69b5979f00ec6741f2",
+    "bytes": 344,
+    "bundled": true
+  },
+  {
+    "case": "ranni",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\菈妮_c2050_二次元重建\\制作过程\\卷发顺接_交付报告.json",
+    "target": "assets/case-source/ranni/卷发顺接_交付报告.json",
+    "sha256": "0bc753003be58dd563dcb737f5071bc7309a2af634dd34d83f11a59ed91de783",
+    "bytes": 426,
+    "bundled": true
+  },
+  {
+    "case": "frost",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\独立玩家_波尔多大锤极简版\\制作过程\\build_frost.py",
+    "target": "assets/case-source/frost/build_frost.py.txt",
+    "sha256": "28ca01ca740066a4c7e662865c8d73a0794bbe12ecb79763c1e0a433bcf9bc6d",
+    "bytes": 8448,
+    "bundled": true
+  },
+  {
+    "case": "frost",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\独立玩家_波尔多大锤极简版\\制作过程\\clean_frost_shell.py",
+    "target": "assets/case-source/frost/clean_frost_shell.py.txt",
+    "sha256": "92e6b6bb6d6267fa94ca5c7f55016f6aaee4fe7cafe94180dea2a3909d7ab2e2",
+    "bytes": 2261,
+    "bundled": true
+  },
+  {
+    "case": "frost",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\独立玩家_波尔多大锤极简版\\制作过程\\制作报告.json",
+    "target": "assets/case-source/frost/制作报告.json",
+    "sha256": "97b27d402232b33f901f82a50080fe5c5ace7601df3d60e3b0758daae9e5173c",
+    "bytes": 375,
+    "bundled": true
+  },
+  {
+    "case": "metyr",
+    "source": "C:\\Users\\zoblexcv\\Pictures\\new\\史诗战斗\\委托模型整理\\指头之母_c5200_极简Cube\\使用说明.md",
+    "target": "assets/case-source/metyr/使用说明.md.txt",
+    "sha256": "6ae16f37740a959fce1c87129e16f4b3c04fe0f1eb7a4bfc10656ff2401766c5",
+    "bytes": 5119,
+    "bundled": true
+  },
+  {
+    "case": "aldrich",
+    "source": "委托模型整理/吞噬神明的埃尔德里奇_c5150/12_毛根衔接与低像素材质/04_检查/最终交付检查.json",
+    "target": "assets/case-source/aldrich/最终交付检查.json",
+    "sha256": "777b089f681d311e48dbbcfef553801f70e1a850a8b2bf703017152d99998912",
+    "bytes": 8734,
+    "bundled": true
+  }
+]
